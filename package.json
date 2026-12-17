@@ -4,6 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "pnpm --parallel --filter web --filter studio dev",
+    "dev:web": "pnpm --filter web dev",
+    "dev:studio": "pnpm --filter studio dev",
+    "build": "pnpm --filter web --filter studio build",
+    "build:web": "pnpm --filter web build",
+    "build:studio": "pnpm --filter studio build",
+    "schema:validate": "pnpm --filter studio exec sanity schemas validate",
+    "schema:deploy": "pnpm --filter studio exec sanity schemas validate && pnpm --filter studio exec sanity schemas deploy",
+    "lint": "pnpm --filter web lint",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

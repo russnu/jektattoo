@@ -1,0 +1,573 @@
+# PRD — Solo Tattoo Artist Portfolio, Inquiry, Booking & Payment Website
+
+## 1. Overview
+
+- **Purpose:** Build a professional, mobile-first website that serves as an independent tattoo artist's official online presence, portfolio, and customer inquiry entry point. The website provides a streamlined workflow for handling tattoo inquiries, coordinating appointments, and collecting deposits through established third-party services.
+- **Target users:**
+  - **Prospective clients:** Browse the artist's work, explore services and policies, and submit tattoo inquiries.
+  - **Tattoo artist:** Manage website content, review inquiries, communicate with clients, coordinate appointments, and request deposits.
+- **Problem:** The artist relies primarily on social media and manual communication to showcase work and handle customer inquiries. This can make portfolio management, inquiry collection, appointment coordination, and payment handling fragmented and less professional.
+- **Platform:** Responsive web application, primarily optimized for mobile devices.
+
+The website should provide a cohesive customer experience while delegating business operations to specialized third-party services.
+
+## 2. Scope
+
+### Features
+
+- **Public Portfolio:** Showcase tattoo designs, styles, featured works, and individual portfolio entries.
+- **Artist Information:** Present the artist's biography, location, social links, and contact information.
+- **Services & Pricing:** Display available tattoo services, descriptions, estimated durations, and starting prices where applicable.
+- **Inquiry Submission:** Collect tattoo requirements, client information, and reference images through an integrated inquiry form.
+- **FAQ & Aftercare:** Provide information about booking policies, preparation, and post-tattoo care.
+- **Content Management:** Allow the artist to manage portfolio entries, services, artist information, and other website content through Sanity CMS.
+- **Appointment Coordination:** Support the manual coordination of appointment dates and times through Google Calendar.
+- **Deposit Collection:** Allow the artist to request deposits through PayMongo Payment Links.
+- **Confirmation & Communication:** Use Gmail and existing communication channels for appointment coordination and customer correspondence.
+
+### Out of Scope
+
+The initial implementation will not include:
+
+- Custom client-management system or CRM.
+- Custom authentication or user accounts.
+- Custom messaging or chat functionality.
+- Public appointment availability calendar or automated booking engine.
+- Custom appointment database or scheduling backend.
+- Custom payment processing or checkout.
+- Automated payment-to-appointment synchronization.
+- Inventory, staff, or multi-artist management.
+- Custom email inbox or email management system.
+- Full Instagram synchronization or automated social media publishing.
+- Advanced business analytics and reporting.
+
+Features may be reconsidered if future business requirements justify additional complexity.
+
+## 3. Functional Requirements
+
+### 3.1 Public Website & Navigation
+
+- **Description:** Provide a cohesive public-facing website where visitors can explore the artist's work, services, information, and booking process.
+- **Requirements:**
+  - Provide navigation to Home, Portfolio, Services, About, FAQ, Aftercare, and Inquiry pages.
+  - Display consistent branding, navigation, and footer elements.
+  - Include prominent inquiry calls-to-action.
+  - Support responsive layouts across mobile, tablet, and desktop.
+  - Provide appropriate page metadata and social sharing previews.
+- **Acceptance Criteria:**
+  - Visitors can navigate between all public pages.
+  - Inquiry calls-to-action direct visitors to the inquiry form.
+  - Navigation remains usable across supported screen sizes.
+  - Public pages display their respective content and metadata.
+
+### 3.2 Artist Portfolio
+
+- **Description:** Showcase the artist's completed tattoo work through an organized, image-focused gallery.
+- **Requirements:**
+  - Display published portfolio entries.
+  - Organize entries by tattoo style or category.
+  - Support individual portfolio detail pages.
+  - Display images, descriptions, body placement, and relevant tags.
+  - Support featured portfolio entries.
+  - Retrieve portfolio content from Sanity CMS.
+  - Optimize images for responsive display and efficient loading.
+- **Acceptance Criteria:**
+  - Published portfolio entries appear on the public website.
+  - Selecting an entry opens its corresponding detail page.
+  - Portfolio categories allow visitors to browse relevant work.
+  - Unpublished entries are not publicly displayed.
+  - Images display correctly across supported screen sizes.
+
+### 3.3 Artist Information & Services
+
+- **Description:** Present the artist's background, available services, and relevant pricing information.
+- **Requirements:**
+  - Display artist name, biography, profile image, location, and social links.
+  - Display available tattoo services and descriptions.
+  - Support optional starting prices and estimated durations.
+  - Allow the artist to update information through Sanity CMS.
+  - Avoid presenting variable tattoo quotations as fixed prices.
+- **Acceptance Criteria:**
+  - Artist information and service listings are retrieved from Sanity.
+  - Updated CMS content is reflected on the website.
+  - Services display their applicable pricing and descriptions.
+  - Unpublished or unavailable content is handled appropriately.
+
+### 3.4 Tattoo Inquiry Form
+
+- **Description:** Collect structured tattoo requests from prospective clients through an embedded Tally form.
+- **Requirements:**
+  - Provide a prominent inquiry entry point.
+  - Embed or integrate the Tally form within the website.
+  - Collect relevant information, including:
+    - Name
+    - Email
+    - Phone number
+    - Tattoo concept or idea
+    - Preferred tattoo style
+    - Body placement
+    - Approximate size
+    - Preferred date
+    - Alternative date
+    - Optional budget
+    - Reference images
+    - Additional notes
+  - Provide appropriate required-field validation through Tally.
+  - Ensure the form remains usable on mobile devices.
+- **Acceptance Criteria:**
+  - Visitors can access and submit the inquiry form.
+  - Required information is validated before submission.
+  - Reference image uploads are supported according to Tally's configured limits.
+  - Submitted inquiries are stored and accessible through Tally.
+  - The artist receives inquiry notifications through the configured notification channel.
+
+### 3.5 Inquiry Handling & Communication
+
+- **Description:** Allow the artist to review inquiries and communicate with prospective clients through familiar communication channels.
+- **Requirements:**
+  - Use Tally as the inquiry collection service.
+  - Use Gmail or existing communication channels for discussions.
+  - The artist reviews requests before providing quotations or confirming appointments.
+  - Communication may take place through email, Instagram, WhatsApp, or Messenger.
+  - Do not implement custom messaging functionality.
+- **Acceptance Criteria:**
+  - The artist can access submitted inquiry information through Tally.
+  - The artist can contact clients using their provided contact information.
+  - An inquiry does not automatically create an appointment.
+  - The artist retains control over whether to accept or decline a request.
+
+### 3.6 Appointment Coordination
+
+- **Description:** Allow the artist to coordinate agreed appointment schedules using Google Calendar.
+- **Requirements:**
+  - Use Google Calendar as the appointment scheduling system.
+  - The artist manually creates calendar events after agreeing on a date and time with the client.
+  - Include relevant appointment details, such as client name, tattoo description, date, duration, and location.
+  - Allow the artist to invite clients through Google Calendar where appropriate.
+  - Do not implement a public availability calendar or automated slot selection.
+- **Acceptance Criteria:**
+  - The artist can create and manage appointments through Google Calendar.
+  - Agreed appointment details can be recorded in calendar events.
+  - Clients can receive calendar invitations when added as guests.
+  - Scheduling remains under the artist's control.
+
+### 3.7 Deposit & Payment
+
+- **Description:** Provide a professional deposit collection process through PayMongo.
+- **Requirements:**
+  - Use PayMongo Payment Links.
+  - The artist manually creates a payment request after agreeing on appointment details.
+  - Payment requests should indicate the deposit amount and relevant transaction description.
+  - Clients complete payment through PayMongo's hosted payment experience.
+  - Support payment methods made available by the artist's PayMongo account, such as GCash, Maya, and cards.
+  - Do not implement a custom checkout or payment processing backend.
+- **Acceptance Criteria:**
+  - The artist can generate and share a PayMongo Payment Link.
+  - Clients can access the hosted payment page.
+  - Successful payments are processed by PayMongo.
+  - Payment confirmations and receipts are handled by PayMongo.
+  - The artist can monitor transactions through the PayMongo dashboard.
+
+### 3.8 Confirmation & Appointment Communication
+
+- **Description:** Provide clear communication after payment and appointment coordination.
+- **Requirements:**
+  - Use PayMongo for payment confirmation and receipts.
+  - Use Gmail for appointment correspondence and manual confirmations.
+  - The artist sends appointment confirmation after verifying the required deposit.
+  - Confirmation details may include service description, appointment date, time, deposit status, and location.
+- **Acceptance Criteria:**
+  - Payment confirmation is handled by PayMongo.
+  - The artist can send appointment confirmation through Gmail.
+  - Appointment confirmation is not automatically triggered by an inquiry submission.
+  - The artist can verify payment through the PayMongo dashboard before confirming the appointment.
+
+### 3.9 Content Management System
+
+- **Description:** Allow the artist to manage public website content without modifying application code.
+- **Requirements:**
+  - Use Sanity as the headless CMS.
+  - Support the following content types:
+
+  **Artist**
+  - Name
+  - Biography
+  - Profile image
+  - Location
+  - Social media links
+  - Contact information
+
+  **Portfolio**
+  - Title
+  - Slug
+  - Description
+  - Images
+  - Tattoo style/category
+  - Body placement
+  - Optional tags
+  - Date
+  - Featured status
+
+  **Services**
+  - Name
+  - Description
+  - Starting price
+  - Estimated duration
+
+  **FAQ**
+  - Question
+  - Answer
+
+  **Aftercare**
+  - Title
+  - Instructions
+  - Optional images
+
+  **Testimonials**
+  - Client name or display name
+  - Testimonial content
+  - Optional associated portfolio entry
+
+  **Site Settings**
+  - Site Name
+  - Logo
+  - Social links
+  - Email
+  - Location
+  - Inquiry CTA
+  - Footer content
+
+  - Use Sanity's image management and CDN capabilities for portfolio media.
+  - Sanity must manage website content only, not operational transactions or appointments.
+
+- **Acceptance Criteria:**
+  - The artist can create, edit, publish, and unpublish supported content.
+  - Updated content is reflected on the public website.
+  - Portfolio images can be uploaded and managed through Sanity.
+  - Content is displayed according to its publication status.
+  - The artist does not need access to the application source code to update website content.
+
+## 4. Users & Permissions
+
+- **Public Visitor:** Can browse public website content, view portfolio entries, access services and information, and submit tattoo inquiries. Cannot access CMS or administrative services.
+- **Tattoo Artist / Administrator:** Has full control over website content through Sanity CMS and independently manages inquiries, communication, appointments, and payments through the respective third-party platforms.
+
+**External service access:**
+
+The artist will maintain accounts for:
+
+- Sanity — Website content management.
+- Gmail / Google Workspace — Client communication.
+- Google Calendar — Appointment scheduling.
+- PayMongo — Payment requests and transaction monitoring.
+- Tally — Inquiry submissions and responses.
+
+No custom application authentication or role-based access control is required initially.
+
+## 5. Tech Stack
+
+- **Frontend:** Next.js, React, TypeScript.
+- **Styling:** Tailwind CSS.
+- **Backend:** None initially. Use Next.js primarily as the frontend framework, with its rendering, routing, and image optimization capabilities.
+- **Database:** None. External services act as the source of truth for their respective data.
+- **Authentication:** No custom authentication. Administrative access is handled through the authentication mechanisms of individual third-party platforms.
+- **Storage:** Sanity image storage and CDN.
+- **Deployment:** Vercel.
+- **CMS:** Sanity.
+- **Inquiry:** Tally.
+- **Communication:** Gmail / Google Workspace.
+- **Scheduling:** Google Calendar.
+- **Payments:** PayMongo Payment Links.
+- **SEO:** Next.js metadata and sitemap capabilities.
+
+## 6. Architecture & Data
+
+### Structure
+
+- **Architecture:** Single Next.js deployment integrated with external SaaS services.
+- No separate NestJS or Express backend.
+- No dedicated application database.
+- No custom operational data storage.
+
+### Main Components
+
+- **Public Website:** Displays artist information, portfolio, services, FAQs, aftercare, and inquiry entry points.
+- **Sanity CMS:** Stores and manages public website content and portfolio images.
+- **Tally:** Collects tattoo inquiries and reference images.
+- **Gmail:** Handles customer communication and appointment correspondence.
+- **Google Calendar:** Stores and manages agreed appointment schedules.
+- **PayMongo:** Processes deposits and manages payment transactions.
+- **Vercel:** Hosts and deploys the Next.js application.
+
+### Data Flow
+
+**Website Content**
+
+Artist → Sanity CMS → Next.js Website → Public Visitors
+
+**Inquiry**
+
+Visitor → Website → Tally → Artist Notification → Artist Review
+
+**Communication**
+
+Artist ↔ Client → Gmail / Social Messaging
+
+**Appointment**
+
+Artist and Client Agree on Schedule → Google Calendar → Appointment Invitation (if applicable)
+
+**Payment**
+
+Artist → PayMongo Payment Link → Client Payment → PayMongo Confirmation / Receipt
+
+**Appointment Confirmation**
+
+Artist Verifies Payment → Gmail → Client Receives Appointment Confirmation
+
+### Data Models
+
+Sanity manages the following content entities:
+
+- Artist
+- Portfolio Item
+- Service
+- FAQ
+- Aftercare
+- Testimonial
+- Site Settings
+
+Operational records remain within their respective external services:
+
+- Inquiry submissions — Tally
+- Email conversations — Gmail
+- Appointments — Google Calendar
+- Transactions — PayMongo
+
+There is no centralized application database.
+
+### Integrations
+
+- **Sanity:** Content querying, management, and image delivery.
+- **Tally:** Embedded inquiry form and submission handling.
+- **Google Workspace:** Business email and Google Calendar.
+- **PayMongo:** Hosted payment links and payment processing.
+- **Vercel:** Hosting and deployment.
+
+### Key Constraints
+
+- Do not introduce a custom backend or database without a clear business requirement.
+- Do not use Sanity to store operational records.
+- Do not duplicate data unnecessarily across external platforms.
+- External services remain responsible for their own records and transaction processing.
+- Keep the artist's administrative workflow simple and familiar.
+- Do not automatically confirm appointments based solely on inquiry submissions or payment notifications.
+- Keep third-party service integrations isolated so they can be replaced if necessary.
+
+## 7. UI/UX Requirements
+
+### Design Direction
+
+**Primary inspiration: Vincent van Gogh's _The Starry Night_.**
+
+The visual identity should draw inspiration from the painting's expressive night sky, swirling movement, luminous stars, and deep blue color palette.
+
+The website should feel artistic, atmospheric, premium, and slightly mysterious while maintaining a professional presentation suitable for a tattoo artist.
+
+The design should interpret the painting's visual characteristics rather than reproduce the artwork directly.
+
+**Visual characteristics:**
+
+- Deep midnight and ultramarine blue as primary colors.
+- Muted navy and blue-gray for secondary surfaces.
+- Warm golden yellow for stars, highlights, and selected accents.
+- Subtle gradients and organic curves inspired by the painting's swirling sky.
+- Expressive typography paired with clean, readable body text.
+- Subtle textures or brushstroke-inspired decorative elements.
+- Strong, high-quality tattoo photography as the primary visual content.
+
+**Suggested palette:**
+
+- Midnight Blue — `#101B3D`
+- Deep Ultramarine — `#243B75`
+- Starry Blue — `#4169A8`
+- Muted Blue Gray — `#8498B7`
+- Warm Golden Yellow — `#F4C95D`
+- Soft Cream — `#F3EBD8`
+
+Use the palette consistently. Golden accents should be used selectively rather than applied to every button or element.
+
+### Layout & Navigation
+
+- **Home:** Atmospheric hero section, featured portfolio, artist introduction, services preview, and inquiry CTA.
+- **Portfolio:** Image-focused gallery with category filtering and individual portfolio detail pages.
+- **Services:** Available services, descriptions, pricing guidance, and inquiry CTA.
+- **About:** Artist biography, background, and social links.
+- **FAQ:** Common questions about deposits, booking, preparation, and policies.
+- **Aftercare:** Tattoo care instructions.
+- **Inquiry:** Embedded Tally form presented within the website's visual identity.
+
+### Homepage Structure
+
+Recommended section order:
+
+1. Hero / Artist Introduction
+2. Featured Portfolio
+3. Tattoo Styles
+4. About the Artist
+5. Services and Starting Prices
+6. Booking Process
+7. Testimonials
+8. FAQ Preview
+9. Aftercare Preview
+10. Inquiry CTA
+11. Social Links and Footer
+
+### Components
+
+- Responsive navigation and mobile menu.
+- Image-focused portfolio gallery.
+- Portfolio category filters.
+- Individual portfolio detail layouts.
+- Service cards or sections.
+- Artist profile section.
+- FAQ accordion.
+- Inquiry form integration.
+- Social media links.
+- Reusable buttons, typography, and layout components.
+
+### Accessibility & Responsiveness
+
+- Mobile-first implementation.
+- Touch-friendly navigation and interactive elements.
+- Sufficient text/background contrast.
+- Semantic HTML.
+- Descriptive image alt text.
+- Keyboard-accessible navigation and controls.
+- Visible focus states.
+- Readable typography and appropriate text sizing.
+- Respect reduced-motion preferences.
+
+### Visual Experience
+
+- Use subtle motion and transitions to reinforce the artistic direction.
+- Avoid excessive animations that interfere with browsing.
+- Prioritize tattoo photography over decorative graphics.
+- Maintain clear visual hierarchy and readable content.
+- Ensure the website feels cohesive even when embedded third-party services are used.
+- Style the inquiry experience to blend naturally with the website.
+
+### References
+
+- **Primary visual reference:** Vincent van Gogh — _The Starry Night_.
+- **Color and atmosphere:** Deep blue night sky, luminous stars, swirling forms, and expressive textures.
+- **Photography direction:** High-quality tattoo photography with minimal visual distractions.
+
+## 8. Nonfunctional Requirements
+
+### Security
+
+- Use HTTPS for all website traffic.
+- Keep API tokens and private integration credentials out of client-side code.
+- Use environment variables for sensitive configuration.
+- Use official integration mechanisms provided by third-party services.
+- Rely on the respective platforms' authentication and access controls.
+- Avoid collecting unnecessary personal information.
+- Ensure inquiry information and uploaded reference images are handled according to the selected service's privacy and access settings.
+
+### Performance
+
+- Prioritize fast initial page loading.
+- Use Next.js rendering and image optimization capabilities.
+- Use Sanity's image CDN for responsive image delivery.
+- Implement lazy loading for below-the-fold images.
+- Avoid unnecessarily large image files.
+- Minimize client-side JavaScript where practical.
+
+### SEO
+
+- Provide unique page titles and meta descriptions.
+- Implement Open Graph metadata.
+- Configure canonical URLs.
+- Generate a sitemap and robots.txt.
+- Use semantic HTML and descriptive image alt text.
+- Include appropriate structured data where applicable.
+- Provide individual metadata for portfolio detail pages.
+- Include relevant business location information where appropriate.
+
+### Reliability
+
+- Handle unavailable external services gracefully.
+- Provide appropriate loading, error, and empty states.
+- Ensure third-party embedded forms remain usable on mobile.
+- Avoid presenting unverified payment or appointment statuses as confirmed.
+- Provide clear fallback contact information if an embedded service becomes unavailable.
+
+### Maintainability
+
+- Use reusable components and consistent project organization.
+- Use TypeScript for application code.
+- Keep content separate from presentation through Sanity.
+- Keep external service integrations clearly separated.
+- Avoid unnecessary dependencies and architectural complexity.
+- Document environment variables, deployment configuration, and integration setup.
+
+## 9. Constraints & Assumptions
+
+### Constraints
+
+- The application is intended for a single independent tattoo artist.
+- Initial development should prioritize simplicity and low operating costs.
+- The artist should not need technical knowledge to manage website content.
+- The application will rely on external services for inquiry collection, communication, scheduling, and payments.
+- Third-party service availability, pricing, API permissions, and usage limits may affect functionality.
+- PayMongo availability depends on the artist's account eligibility and enabled payment methods.
+- Instagram integration is not part of the initial implementation.
+
+### Assumptions
+
+- The artist has or can create accounts for Sanity, Tally, Google Workspace, and PayMongo.
+- The artist has access to a Google Calendar account.
+- The artist will manually review inquiries and communicate with clients.
+- The artist will manually coordinate appointments and create calendar events.
+- The artist will manually generate and send payment links.
+- The artist will verify deposits before confirming appointments.
+- The artist will provide the initial website content, portfolio images, service information, and business details.
+- Sanity will be the primary source of truth for public website content.
+- Tally will be the primary source of truth for submitted inquiries.
+
+### Open Questions
+
+- What is the artist's preferred display name, branding, and logo?
+- What is the artist's primary location and studio address?
+- Which social media and communication channels should be displayed?
+- What tattoo styles and categories should be included?
+- Which services and pricing information should be published?
+- What is the artist's deposit amount and cancellation/refund policy?
+- Should testimonials be included at launch?
+- Should the inquiry form be embedded directly or open as a separate page?
+- What are the final domain and business email addresses?
+- Which PayMongo payment methods will be enabled?
+- Should the artist have a separate business email for inquiries?
+
+## 10. Definition of Done
+
+- Public website pages are implemented and responsive.
+- Navigation and inquiry calls-to-action function correctly.
+- Portfolio entries and detail pages retrieve content from Sanity.
+- Artist information, services, FAQs, and aftercare content are manageable through Sanity CMS.
+- Portfolio images are optimized for responsive delivery.
+- Tally inquiry form is integrated and successfully accepts submissions.
+- Inquiry submissions and reference image uploads are accessible to the artist.
+- The artist can manage agreed appointments through Google Calendar.
+- PayMongo Payment Links can be generated and used to collect deposits.
+- Payment confirmations are handled by PayMongo.
+- The artist can manually communicate appointment confirmations through Gmail.
+- Website metadata, sitemap, robots.txt, and basic SEO requirements are implemented.
+- UI follows the approved _Starry Night_-inspired design direction.
+- Accessibility and mobile responsiveness requirements are verified.
+- Environment variables and sensitive credentials are configured securely.
+- Production deployment on Vercel is successful.
+- Relevant tests, type checks, linting, and production builds pass.
+- Setup and integration documentation is available.
+- No unintended functionality or known critical issues remain.
