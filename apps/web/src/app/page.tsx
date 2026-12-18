@@ -25,6 +25,8 @@ import ArtistPortrait from "@/components/image/ArtistPortrait";
 import RichText from "@/components/ui/RichText";
 
 import OpeningHeading from "@/components/ui/OpeningHeading";
+
+import Testimonials from "@/components/ui/Testimonials";
 /*
  * Home: five movements. Content slots are placeholders until Sanity is
  * connected. Testimonials join between "How booking works" and the close
@@ -230,6 +232,7 @@ export default async function Home() {
         </div>
       </Section>
 
+      <Testimonials />
       {/* 5. Close: a moon rising over a warm horizon. */}
       <section
         aria-labelledby="close-heading"

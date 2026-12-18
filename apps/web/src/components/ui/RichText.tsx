@@ -8,7 +8,7 @@ type RichTextProps = {
 export default function RichText({ value, className }: RichTextProps) {
   return (
     <div
-      className={`space-y-5 text-lg leading-[1.6] text-mist text-pretty [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 ${className || ""}`}
+      className={`space-y-5 text-lg leading-[1.6] text-mist text-pretty [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&_li+li]:mt-2 ${className || ""}`}
     >
       <PortableText
         value={value}

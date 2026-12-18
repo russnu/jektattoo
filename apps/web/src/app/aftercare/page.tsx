@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { MoonPhase } from "@/components/sky/Moon";
 import Container from "@/components/ui/Container";
 import PageHeading from "@/components/ui/PageHeading";
-import TextPlaceholder from "@/components/ui/TextPlaceholder";
+import RichText from "@/components/ui/RichText";
+import { getAftercare } from "@/sanity/content";
 import { getSite } from "@/sanity/site";
 import { subtitleClass, titleClass } from "@/lib/typography";
 
@@ -12,15 +13,10 @@ export const metadata: Metadata = {
     "How to care for your new tattoo so it heals well and stays sharp.",
 };
 
-/* Healing told as the moon filling: crescent, half, full. */
-const stages = [
-  { name: "First hours", phase: 0.25 },
-  { name: "First days", phase: 0.5 },
-  { name: "First weeks", phase: 1 },
-] as const;
+const phases = [0.25, 0.5, 1] as const;
 
 export default async function Aftercare() {
-  const site = await getSite();
+  const [site, stages] = await Promise.all([getSite(), getAftercare()]);
   return (
     <>
       <PageHeading
@@ -33,16 +29,12 @@ export default async function Aftercare() {
         <ol className="grid gap-16 lg:grid-cols-3 lg:gap-12">
           {stages.map((stage, i) => (
             <li
-              key={stage.name}
+              key={stage._id}
               className={`reveal ${i === 1 ? "lg:mt-16" : i === 2 ? "lg:mt-32" : ""}`}
             >
-              <MoonPhase phase={stage.phase} className="size-20" />
-              <h2 className={`mt-8 ${subtitleClass}`}>{stage.name}</h2>
-              <TextPlaceholder
-                label="Care instructions"
-                lines={5}
-                className="mt-6"
-              />
+              <MoonPhase phase={phases[i] ?? 1} className="size-20" />
+              <h2 className={`mt-8 ${subtitleClass}`}>{stage.title}</h2>
+              <RichText value={stage.instructions ?? []} className="mt-6" />
             </li>
           ))}
         </ol>

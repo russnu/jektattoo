@@ -179,6 +179,24 @@ export type SiteSettings = {
     address?: string;
     mapUrl?: string;
   };
+  bookingPolicies?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
   footerText?: string;
 };
 
@@ -497,12 +515,90 @@ export type ARTIST_QUERY_RESULT =
     }
   | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: SERVICES_QUERY
+// Query: *[_type == "service"] | order(coalesce(startingPrice, 9999999) asc, name asc){    _id, name, description, startingPrice  }
+export type SERVICES_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  description: string | null;
+  startingPrice: number | null;
+}>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: BOOKING_QUERY
+// Query: {  "faqs": *[_type == "faq"] | order(_createdAt asc){ _id, question, answer },  "policies": *[_id == "siteSettings"][0].bookingPolicies}
+export type BOOKING_QUERY_RESULT = {
+  faqs: Array<{
+    _id: string;
+    question: string | null;
+    answer: string | null;
+  }>;
+  policies: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+};
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: AFTERCARE_QUERY
+// Query: *[_type == "aftercare"] | order(_createdAt asc){ _id, title, instructions }
+export type AFTERCARE_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  instructions: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+}>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: TESTIMONIALS_QUERY
+// Query: *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }
+export type TESTIMONIALS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  content: string | null;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
     '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    headline,\n    tagline,\n    logo{\n      asset,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
     '\n  *[_id == "artist"][0]{\n    name,\n    bio,\n    "portrait": profileImage{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }': ARTIST_QUERY_RESULT;
+    '\n  *[_type == "service"] | order(coalesce(startingPrice, 9999999) asc, name asc){\n    _id, name, description, startingPrice\n  }\n': SERVICES_QUERY_RESULT;
+    '{\n  "faqs": *[_type == "faq"] | order(_createdAt asc){ _id, question, answer },\n  "policies": *[_id == "siteSettings"][0].bookingPolicies\n}': BOOKING_QUERY_RESULT;
+    '\n  *[_type == "aftercare"] | order(_createdAt asc){ _id, title, instructions }\n': AFTERCARE_QUERY_RESULT;
+    '\n  *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }\n': TESTIMONIALS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

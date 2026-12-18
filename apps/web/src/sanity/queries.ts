@@ -50,3 +50,22 @@ export const ARTIST_QUERY = defineQuery(`
       "hasAlpha": asset->metadata.hasAlpha
     }
   }`);
+
+export const SERVICES_QUERY = defineQuery(`
+  *[_type == "service"] | order(coalesce(startingPrice, 9999999) asc, name asc){
+    _id, name, description, startingPrice
+  }
+`);
+
+export const BOOKING_QUERY = defineQuery(`{
+  "faqs": *[_type == "faq"] | order(_createdAt asc){ _id, question, answer },
+  "policies": *[_id == "siteSettings"][0].bookingPolicies
+}`);
+
+export const AFTERCARE_QUERY = defineQuery(`
+  *[_type == "aftercare"] | order(_createdAt asc){ _id, title, instructions }
+`);
+
+export const TESTIMONIALS_QUERY = defineQuery(`
+  *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }
+`);
