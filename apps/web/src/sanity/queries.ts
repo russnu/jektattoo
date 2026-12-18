@@ -22,6 +22,13 @@ export const PORTFOLIO_QUERY = defineQuery(`
 export const SITE_QUERY = defineQuery(`{
   "settings": *[_id == "siteSettings"][0]{
     siteName,
+    headline,
+    tagline,
+    logo{
+      asset,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    },
     email,
     location{ city, address, mapUrl },
     footerText

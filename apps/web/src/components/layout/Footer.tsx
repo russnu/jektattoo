@@ -19,7 +19,11 @@ export default function Footer({ site }: { site: SiteInfo }) {
       </SkyCanvas>
       <Container className="grid gap-12 pt-12 pb-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] lg:pt-16">
         <div>
-          <Wordmark name={site.name} className="mb-5 text-ink" />
+          <Wordmark
+            logo={site.logo}
+            name={site.name}
+            className="mb-5 text-ink"
+          />
           <p className="max-w-xs">{site.footerText}</p>
         </div>
 

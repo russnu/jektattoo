@@ -16,6 +16,7 @@ export default defineCliConfig({
      * Enable auto-updates for studios.
      * Learn more at https://www.sanity.io/docs/studio/latest-version-of-sanity#k47faf43faf56
      */
+    appId: 'mcglzrmr4fv8ircmfuhantw3',
     autoUpdates: true,
   },
 })

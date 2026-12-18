@@ -164,6 +164,8 @@ export type SiteSettings = {
   _updatedAt: string;
   _rev: string;
   siteName?: string;
+  headline?: string;
+  tagline?: string;
   logo?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -411,17 +413,27 @@ export type PORTFOLIO_QUERY_RESULT = Array<{
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: SITE_QUERY
-// Query: {  "settings": *[_id == "siteSettings"][0]{    siteName,    email,    location{ city, address, mapUrl },    footerText  },  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }}
+// Query: {  "settings": *[_id == "siteSettings"][0]{    siteName,    headline,    tagline,    logo{      asset,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height    },    email,    location{ city, address, mapUrl },    footerText  },  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }}
 export type SITE_QUERY_RESULT = {
   settings:
     | {
         siteName: null;
+        headline: null;
+        tagline: null;
+        logo: null;
         email: null;
         location: null;
         footerText: null;
       }
     | {
         siteName: string | null;
+        headline: string | null;
+        tagline: string | null;
+        logo: {
+          asset: SanityImageAssetReference | null;
+          width: number | null;
+          height: number | null;
+        } | null;
         email: string | null;
         location: {
           city: string | null;
@@ -489,7 +501,7 @@ export type ARTIST_QUERY_RESULT =
 declare global {
   interface SanityQueries {
     '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
-    '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
+    '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    headline,\n    tagline,\n    logo{\n      asset,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
     '\n  *[_id == "artist"][0]{\n    name,\n    bio,\n    "portrait": profileImage{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }': ARTIST_QUERY_RESULT;
   }
 }
