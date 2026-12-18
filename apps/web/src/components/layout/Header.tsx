@@ -73,7 +73,11 @@ export default function Header({ site }: { site: SiteInfo }) {
         className="absolute inset-0 -z-10 bg-midnight/90 backdrop-blur-md supports-[backdrop-filter]:bg-midnight/72"
       />
       <Container className="flex h-(--header-h) items-center justify-between gap-6">
-        <Wordmark name={site.name} onClick={() => closeMenu()} />
+        <Wordmark
+          logo={site.logo}
+          name={site.name}
+          onClick={() => closeMenu()}
+        />
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-9">

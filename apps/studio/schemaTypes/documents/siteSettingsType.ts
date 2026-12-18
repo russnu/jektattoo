@@ -12,9 +12,24 @@ export const siteSettingsType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'headline',
+      type: 'string',
+      description:
+        'The large text that opens the home page. It splits into two lines and resizes to fit.',
+      validation: (rule) => rule.max(40).warning('Shorter headlines are set larger.'),
+    }),
+    defineField({
+      name: 'tagline',
+      type: 'string',
+      description: 'One sentence about the studio. Shown on the home page and in search results.',
+      validation: (rule) => rule.max(160).warning('Search results may cut off longer text.'),
+    }),
+    defineField({
       name: 'logo',
       type: 'image',
-      validation: (rule) => rule.required(),
+      description:
+        'Symbol shown beside the studio name. Use a light logo on a transparent background, cropped close. Leave empty to show the moon.',
+      options: {accept: 'image/svg+xml,image/png,image/webp'},
     }),
     defineField({
       name: 'email',

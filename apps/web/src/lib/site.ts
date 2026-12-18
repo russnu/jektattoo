@@ -5,7 +5,9 @@
 
 export type SiteInfo = {
   name: string;
+  headline: string;
   tagline: string;
+  logo?: { src: string; width: number; height: number };
   footerText: string;
   email: string;
   location: {
@@ -19,6 +21,7 @@ export type SiteInfo = {
 
 export const site = {
   name: "Kuro Tattoo",
+  headline: "Custom tattoos",
   tagline: "Custom tattoos, thoughtfully designed for you and your body.",
   email: "jekmnl@gmail.com",
   location: {

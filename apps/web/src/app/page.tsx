@@ -23,6 +23,8 @@ import { getArtist } from "@/sanity/artist";
 
 import ArtistPortrait from "@/components/image/ArtistPortrait";
 import RichText from "@/components/ui/RichText";
+
+import OpeningHeading from "@/components/ui/OpeningHeading";
 /*
  * Home: five movements. Content slots are placeholders until Sanity is
  * connected. Testimonials join between "How booking works" and the close
@@ -103,7 +105,7 @@ export default async function Home() {
         </div>
 
         <Container className="flex flex-1 flex-col pt-8 pb-10 lg:pt-20 lg:pb-16">
-          <h1
+          {/* <h1
             id="opening-heading"
             className="font-display text-[clamp(4.25rem,13vw,11rem)] leading-[0.86] tracking-[-0.035em]"
           >
@@ -114,7 +116,8 @@ export default async function Home() {
             >
               tattoos
             </span>
-          </h1>
+          </h1> */}
+          <OpeningHeading id="opening-heading" text={site.headline} />
 
           {/* Room for the cutout on phones; it sits beside the copy from lg. */}
           <div
