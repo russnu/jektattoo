@@ -4,12 +4,14 @@ import Container from "@/components/ui/Container";
 import PageHeading from "@/components/ui/PageHeading";
 import Star from "@/components/ui/Star";
 import { assets } from "@/lib/assets";
-import { bookingSteps, site } from "@/lib/site";
+import { bookingSteps } from "@/lib/site";
 import { subtitleClass } from "@/lib/typography";
+import { getSite } from "@/sanity/site";
 
 export const metadata: Metadata = {
   title: "Start an inquiry",
-  description: "Tell the artist about your tattoo idea, placement and references.",
+  description:
+    "Tell the artist about your tattoo idea, placement and references.",
 };
 
 const prepare = [
@@ -18,7 +20,8 @@ const prepare = [
   "A rough size, and a budget if you have one.",
 ];
 
-export default function Inquire() {
+export default async function Inquire() {
+  const site = await getSite();
   return (
     <>
       <PageHeading
@@ -36,14 +39,20 @@ export default function Inquire() {
               className="fade-in relative flex min-h-[34rem] flex-col justify-between overflow-hidden rounded-t-[12rem] border border-cyan/20 bg-[radial-gradient(80%_50%_at_50%_0%,color-mix(in_oklab,var(--ultramarine)_45%,transparent),transparent_70%),linear-gradient(180deg,var(--indigo),var(--midnight)_85%)] px-6 pt-28 pb-6 sm:px-10"
             >
               <div aria-hidden="true" className="space-y-7">
-                {["Your idea", "Placement and size", "Preferred dates"].map((label) => (
-                  <div key={label}>
-                    <p className="text-[0.8125rem] tracking-[0.01em] text-cyan">{label}</p>
-                    <div className="mt-2 h-11 border-b border-ink/20" />
-                  </div>
-                ))}
+                {["Your idea", "Placement and size", "Preferred dates"].map(
+                  (label) => (
+                    <div key={label}>
+                      <p className="text-[0.8125rem] tracking-[0.01em] text-cyan">
+                        {label}
+                      </p>
+                      <div className="mt-2 h-11 border-b border-ink/20" />
+                    </div>
+                  ),
+                )}
                 <div>
-                  <p className="text-[0.8125rem] tracking-[0.01em] text-cyan">Reference images</p>
+                  <p className="text-[0.8125rem] tracking-[0.01em] text-cyan">
+                    Reference images
+                  </p>
                   <div className="mt-3 grid h-24 place-items-center rounded-sm border border-dashed border-cyan/30 text-[0.8125rem] text-mist">
                     Drop images here
                   </div>

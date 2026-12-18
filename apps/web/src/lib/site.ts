@@ -2,6 +2,21 @@
  * Site-wide facts in one place until they come from Sanity Site Settings.
  * Only confirmed values live here; see PRODUCT.md for open questions.
  */
+
+export type SiteInfo = {
+  name: string;
+  tagline: string;
+  footerText: string;
+  email: string;
+  location: {
+    area: string;
+    country: string;
+    address?: string;
+    mapUrl?: string;
+  };
+  social: { label: string; href: string }[];
+};
+
 export const site = {
   name: "Kuro Tattoo",
   tagline: "Custom tattoos, thoughtfully designed for you and your body.",
