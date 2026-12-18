@@ -13,7 +13,7 @@ export default function NotFound() {
       />
       <Container>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button text="Work" href="/work" variant="secondary" />
+          <Button text="Gallery" href="/gallery" variant="secondary" />
           <Button text="Home" href="/" variant="secondary" />
         </div>
       </Container>

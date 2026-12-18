@@ -87,7 +87,7 @@ export default function Home() {
             </p>
             <div data-hero-actions className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button text="Inquire" href="/inquire" variant="primary" />
-              <Button text="See the work" href="/work" variant="secondary" />
+              <Button text="See the gallery" href="/gallery" variant="secondary" />
             </div>
           </div>
         </Container>
@@ -97,7 +97,7 @@ export default function Home() {
       <Section
         id="work"
         title="Recent work"
-        action={<Button text="View all work" href="/work" variant="text" />}
+        action={<Button text="Enter the gallery" href="/gallery" variant="text" />}
         className="pt-28 lg:pt-44"
       >
         <WorkGrid count={5} />

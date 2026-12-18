@@ -15,7 +15,7 @@ export const site = {
 };
 
 export const sections = [
-  { href: "/work", label: "Work" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/booking", label: "Booking" },
   { href: "/artist", label: "Artist" },
   { href: "/aftercare", label: "Aftercare" },

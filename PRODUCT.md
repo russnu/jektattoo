@@ -33,20 +33,20 @@ Undecided. The artist's identity, signature styles and approach have not been co
 
 ## Capabilities and Constraints
 
-- Mobile-first responsive site: Home, Work (style and placement filters, detail pages), Booking (services, starting prices, process, deposit policy, FAQ), Artist (about and contact), Aftercare, Inquire.
+- Mobile-first responsive site: Home, Gallery (style and placement filters, detail pages), Booking (services, starting prices, process, deposit policy, FAQ), Artist (about and contact), Aftercare, Inquire.
 - An inquiry never creates or confirms an appointment; payment and booking status are never shown as confirmed by the site.
 - No accounts, CRM, chat, public availability calendar, booking engine, custom checkout or database.
 - Tattoo quotes vary: show starting prices and estimated durations only, never as fixed prices.
 - Embedded third-party services (Tally) must feel continuous with the site and degrade to fallback contact info when unavailable.
 - Low operating cost and simplicity outweigh features; integrations stay isolated and replaceable.
-- **Terminology (decided):** the portfolio is "Work"; FAQ lives inside Booking; there is no separate Contact page.
+- **Terminology (decided):** the portfolio is the "Gallery" (renamed from "Work" 2026-12-18 for a museum feel; /work redirects); FAQ lives inside Booking; there is no separate Contact page.
 - **Open:** inquiry form embedded vs. separate page, deposit amount and cancellation/refund policy, whether testimonials ship at launch, final domain and business email, enabled PayMongo methods.
 
 ## Brand Commitments
 
 - Name: **Kuro Tattoo**. Working tagline in use: "Custom tattoos, thoughtfully designed for you and your body."
 - Visual direction (revised 2026-12-17 at the owner's request, replacing "The Black Book"): "Nocturne", a night-sky editorial inspired by the palette and atmosphere of Van Gogh's *The Starry Night* without reproducing it. Midnight, indigo, muted cyan, moon yellow and a warm ember accent; expressive serif headings; transparent PNG cutouts of the work and the artist composed in front of moons and painted strokes. The work still leads: decoration frames it, never competes with it. `apps/web/DESIGN.md` is the single source of truth for visuals; `docs/PRD` §7 may still describe the previous direction.
-- Information architecture (decided 2026-12-17): four sections (Work, Booking, Artist, Aftercare) plus Inquire as the one action; Contact folds into Artist; a shorter, work-led homepage; a pinned inquire bar on phones.
+- Information architecture (decided 2026-12-17): four sections (Gallery, Booking, Artist, Aftercare) plus Inquire as the one action; Contact folds into Artist; a shorter, work-led homepage; a pinned inquire bar on phones.
 - Calls to action say "Inquire" / "Start an inquiry", never "Book now", because an inquiry does not book.
 - A Kuro Tattoo logo exists but is not yet in the repo.
 

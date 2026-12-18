@@ -278,7 +278,7 @@ Image slots live in `src/lib/assets.ts` until they come from Sanity. Drop files 
 ### Don't:
 - **Don't** write "Book now" or any call to action that implies an inquiry confirms a booking.
 - **Don't** invent prices, durations, testimonials, quotes, credentials or artist history to fill a layout; use a placeholder that says it is to come.
-- **Don't** link to pages that don't exist; the routes are Home, Work, Booking, Artist, Aftercare and Inquire.
+- **Don't** link to pages that don't exist; the routes are Home, Gallery (/gallery), Booking, Artist, Aftercare and Inquire.
 - **Don't** put content in rounded cards or boxed tiles; use fields, plates and hairlines.
 - **Don't** use ember (#e08c4f) anywhere but the home close's horizon glow, or moon yellow as a large fill.
 - **Don't** add shadows to rectangular UI; shadows belong only to cutouts and the primary hover glow.

@@ -14,6 +14,7 @@ type Slot = { place: string; shape: PlateShape; aspect: string };
  * Ten placements on a 12-column grid, alternating rows of three and two
  * staggered plates, the second half mirroring the first. Shapes and
  * offsets vary so the work hangs like a salon wall, not a uniform grid.
+ * The gallery hangs the newest ten here and the rest in CollectionGrid.
  */
 const slots: Slot[] = [
   { place: "lg:col-start-1 lg:col-span-4", shape: "arch", aspect: "aspect-[4/5]" },

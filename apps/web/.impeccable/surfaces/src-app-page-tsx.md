@@ -7,7 +7,7 @@ related_targets: ["src/app/layout.tsx"]
 
 # Surface brief: Kuro Tattoo public site (all routes)
 
-Scope: whole apps/web public site redesigned to a new world ("Nocturne", replacing "The Black Book" at the user's request 2026-12-17). Mode: Persuade (home, booking, inquire), Experience (work, artist). Audience and product truth: see PRODUCT.md. Proof on hand: none in repo yet; content regions stay as shaped placeholder slots until Sanity is wired; image slots are built for transparent PNG cutouts supplied later through `src/lib/assets.ts`. Deferred with the Sanity task: work filters, /work/[slug], carousel, Tally embed. Constraints: no new packages, no invented prices/testimonials/bio, all CTAs say Inquire.
+Scope: whole apps/web public site redesigned to a new world ("Nocturne", replacing "The Black Book" at the user's request 2026-12-17). Mode: Persuade (home, booking, inquire), Experience (gallery, artist). Audience and product truth: see PRODUCT.md. Proof on hand: none in repo yet; content regions stay as shaped placeholder slots until Sanity is wired; image slots are built for transparent PNG cutouts supplied later through `src/lib/assets.ts`. Deferred with the Sanity task: gallery filters, /gallery/[slug], carousel, Tally embed. Constraints: no new packages, no invented prices/testimonials/bio, all CTAs say Inquire.
 
 ## Direction contract
 

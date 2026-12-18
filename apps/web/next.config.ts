@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   // Old addresses from the previous site structure (DESIGN.md › Navigation).
   async redirects() {
     return [
-      { source: "/gallery", destination: "/work", permanent: true },
+      { source: "/work", destination: "/gallery", permanent: true },
       { source: "/about", destination: "/artist", permanent: true },
       { source: "/contact", destination: "/artist#contact", permanent: true },
       { source: "/services", destination: "/booking", permanent: true },
