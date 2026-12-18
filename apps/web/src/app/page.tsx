@@ -1,5 +1,10 @@
 import CutoutStage from "@/components/image/CutoutStage";
-import { HaloStar, Ribbon, SkyCanvas, Spiral } from "@/components/sky/Brushwork";
+import {
+  HaloStar,
+  Ribbon,
+  SkyCanvas,
+  Spiral,
+} from "@/components/sky/Brushwork";
 import CurveEdge from "@/components/sky/CurveEdge";
 import { MoonHalo } from "@/components/sky/Moon";
 import Button from "@/components/ui/Button";
@@ -13,13 +18,15 @@ import WorkGrid from "@/components/ui/WorkGrid";
 import { assets } from "@/lib/assets";
 import { site } from "@/lib/site";
 import { leadClass, subtitleClass, titleClass } from "@/lib/typography";
+import { getPortfolio } from "@/sanity/portfolio";
 
 /*
  * Home: five movements. Content slots are placeholders until Sanity is
  * connected. Testimonials join between "How booking works" and the close
  * only once real client words exist.
  */
-export default function Home() {
+export default async function Home() {
+  const work = await getPortfolio();
   return (
     <>
       {/* 1. Opening: the name set across the sky, a piece standing on the moon. */}
@@ -32,12 +39,36 @@ export default function Home() {
           className="absolute inset-0 -z-20 overflow-hidden bg-[radial-gradient(70%_60%_at_72%_42%,color-mix(in_oklab,var(--ultramarine)_55%,transparent),transparent_70%),radial-gradient(60%_50%_at_10%_90%,color-mix(in_oklab,var(--indigo)_90%,transparent),transparent_70%)]"
         >
           <SkyCanvas>
-            <Spiral cx={1010} cy={360} r0={40} r1={430} turns={2.6} start={0.4} />
-            <Spiral cx={250} cy={150} r0={14} r1={120} turns={1.8} density={3} gap={9} start={2} />
+            <Spiral
+              cx={1010}
+              cy={360}
+              r0={40}
+              r1={430}
+              turns={2.6}
+              start={0.4}
+            />
+            <Spiral
+              cx={250}
+              cy={150}
+              r0={14}
+              r1={120}
+              turns={1.8}
+              density={3}
+              gap={9}
+              start={2}
+            />
             <g className="max-lg:hidden">
               <Ribbon y={868} amp={26} wavelength={1000} phase={0.6} />
             </g>
-            <Ribbon y={110} amp={28} wavelength={760} phase={2.4} density={2} from={360} to={1480} />
+            <Ribbon
+              y={110}
+              amp={28}
+              wavelength={760}
+              phase={2.4}
+              density={2}
+              from={360}
+              to={1480}
+            />
             <HaloStar x={640} y={120} size={0.8} delay={0} />
             <HaloStar x={120} y={460} size={0.55} rings={1} delay={2.2} />
             <HaloStar x={1340} y={90} size={0.65} delay={3.4} />
@@ -79,15 +110,28 @@ export default function Home() {
           </h1>
 
           {/* Room for the cutout on phones; it sits beside the copy from lg. */}
-          <div aria-hidden="true" className="h-[72vw] sm:h-[24rem] md:h-[22rem] lg:hidden" />
+          <div
+            aria-hidden="true"
+            className="h-[72vw] sm:h-[24rem] md:h-[22rem] lg:hidden"
+          />
 
           <div className="relative z-[3] mt-auto max-w-[30rem] pt-8 lg:pt-16">
-            <p className={`rise ${leadClass} text-ink`} style={{ "--i": 2 } as React.CSSProperties}>
+            <p
+              className={`rise ${leadClass} text-ink`}
+              style={{ "--i": 2 } as React.CSSProperties}
+            >
               {site.tagline}
             </p>
-            <div data-hero-actions className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div
+              data-hero-actions
+              className="mt-8 flex flex-col gap-3 sm:flex-row"
+            >
               <Button text="Inquire" href="/inquire" variant="primary" />
-              <Button text="See the gallery" href="/gallery" variant="secondary" />
+              <Button
+                text="See the gallery"
+                href="/gallery"
+                variant="secondary"
+              />
             </div>
           </div>
         </Container>
@@ -97,10 +141,12 @@ export default function Home() {
       <Section
         id="work"
         title="Recent work"
-        action={<Button text="Enter the gallery" href="/gallery" variant="text" />}
+        action={
+          <Button text="Enter the gallery" href="/gallery" variant="text" />
+        }
         className="pt-28 lg:pt-44"
       >
-        <WorkGrid count={5} />
+        <WorkGrid work={work} count={5} />
       </Section>
 
       {/* 3. The artist, stepping out of an indigo field. */}
@@ -131,13 +177,21 @@ export default function Home() {
             <h2 id="artist-heading" className={titleClass}>
               The artist
             </h2>
-            <TextPlaceholder label="Short biography, first paragraph" lines={5} className="mt-8 max-w-[34rem]" />
+            <TextPlaceholder
+              label="Short biography, first paragraph"
+              lines={5}
+              className="mt-8 max-w-[34rem]"
+            />
             <p className="mt-8 inline-flex items-center gap-2.5 text-[0.9375rem] text-mist">
               <Star className="size-2.5 fill-moon" />
               {site.location.area}, {site.location.country}
             </p>
             <div className="mt-8">
-              <Button text="More about the artist" href="/artist" variant="text" />
+              <Button
+                text="More about the artist"
+                href="/artist"
+                variant="text"
+              />
             </div>
           </div>
         </Container>
@@ -158,7 +212,11 @@ export default function Home() {
               Final quotes depend on size, placement and detail.
             </p>
             <div className="mt-6">
-              <Button text="Prices, policies and FAQ" href="/booking" variant="text" />
+              <Button
+                text="Prices, policies and FAQ"
+                href="/booking"
+                variant="text"
+              />
             </div>
           </div>
           <PriceList className="lg:col-span-7 lg:col-start-6" />
@@ -181,13 +239,22 @@ export default function Home() {
           <HaloStar x={980} y={120} size={0.4} rings={1} delay={4} />
         </SkyCanvas>
         <Container className="flex flex-col items-center">
-          <h2 id="close-heading" className="font-display text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] tracking-[-0.025em]">
+          <h2
+            id="close-heading"
+            className="font-display text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] tracking-[-0.025em]"
+          >
             Have an idea?
           </h2>
           <p className={`mt-6 max-w-[32rem] ${leadClass}`}>
-            Share your concept, placement and references, and the artist will reply personally.
+            Share your concept, placement and references, and the artist will
+            reply personally.
           </p>
-          <Button text="Start an inquiry" href="/inquire" variant="primary" className="mt-10" />
+          <Button
+            text="Start an inquiry"
+            href="/inquire"
+            variant="primary"
+            className="mt-10"
+          />
           <p className="mt-8 text-[0.9375rem] text-mist">
             Rather write?{" "}
             <a className="text-link" href={`mailto:${site.email}`}>
