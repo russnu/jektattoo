@@ -1,8 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
+  // Old addresses from the previous site structure (DESIGN.md › Navigation).
+  async redirects() {
+    return [
+      { source: "/gallery", destination: "/work", permanent: true },
+      { source: "/about", destination: "/artist", permanent: true },
+      { source: "/contact", destination: "/artist#contact", permanent: true },
+      { source: "/services", destination: "/booking", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

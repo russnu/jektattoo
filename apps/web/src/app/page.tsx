@@ -1,210 +1,201 @@
+import CutoutStage from "@/components/image/CutoutStage";
+import { HaloStar, Ribbon, SkyCanvas, Spiral } from "@/components/sky/Brushwork";
+import CurveEdge from "@/components/sky/CurveEdge";
+import { MoonHalo } from "@/components/sky/Moon";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import Eyebrow from "@/components/ui/Eyebrow";
-import Placeholder from "@/components/ui/Placeholder";
+import PriceList from "@/components/ui/PriceList";
 import Section from "@/components/ui/Section";
 import Star from "@/components/ui/Star";
+import Steps from "@/components/ui/Steps";
+import TextPlaceholder from "@/components/ui/TextPlaceholder";
+import WorkGrid from "@/components/ui/WorkGrid";
+import { assets } from "@/lib/assets";
+import { site } from "@/lib/site";
+import { leadClass, subtitleClass, titleClass } from "@/lib/typography";
 
 /*
- * Homepage follows the PRD §7 section order. Sections after the hero are
- * visual shells with placeholders until content is connected from Sanity.
+ * Home: five movements. Content slots are placeholders until Sanity is
+ * connected. Testimonials join between "How booking works" and the close
+ * only once real client words exist.
  */
 export default function Home() {
   return (
     <>
-      {/* 1. Hero / Artist Introduction */}
-      <section className="relative overflow-hidden">
-        <HeroSwirl />
-        <Container className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-center py-20">
-          <Eyebrow className="mb-6">Custom tattoo artistry</Eyebrow>
-          <h1 className="max-w-4xl text-6xl leading-[0.95] font-light text-cream sm:text-7xl lg:text-8xl">
-            Kuro <span className="italic text-gold">Tattoo</span>
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-bluegray sm:text-xl">
-            Custom tattoos, thoughtfully designed for you and your body.
-          </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button text="Start an inquiry" href="/inquire" variant="primary" />
-            <Button text="View the gallery" href="/gallery" variant="secondary" />
-          </div>
-        </Container>
-      </section>
-
-      {/* 2. Featured Portfolio */}
-      <Section
-        id="featured"
-        eyebrow="Portfolio"
-        title="Featured work"
-        action={<Button text="View gallery" href="/gallery" variant="ghost" />}
+      {/* 1. Opening: the name set across the sky, a piece standing on the moon. */}
+      <section
+        aria-labelledby="opening-heading"
+        className="relative isolate z-10 flex overflow-x-clip min-h-[calc(100svh-var(--header-h)-var(--bar-h)-env(safe-area-inset-bottom))] flex-col md:min-h-[calc(100svh-var(--header-h))]"
       >
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {Array.from({ length: 6 }, (_, i) => (
-            <li key={i}>
-              <Placeholder label="Portfolio image" className="aspect-[4/5]" />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* 3. Tattoo Styles */}
-      <Section id="styles" eyebrow="Styles" title="Tattoo styles">
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-          {Array.from({ length: 4 }, (_, i) => (
-            <li key={i}>
-              <Placeholder label="Style" className="aspect-square" />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* 4. About the Artist */}
-      <Section
-        id="about"
-        eyebrow="The artist"
-        title="About the artist"
-        action={<Button text="Read more" href="/about" variant="ghost" />}
-      >
-        <div className="grid items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
-          <Placeholder label="Artist portrait" className="aspect-[4/5]" />
-          <div className="space-y-4">
-            <Placeholder label="Artist biography" className="h-40" />
-            <Placeholder label="Location & social links" className="h-16" />
-          </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 overflow-hidden bg-[radial-gradient(70%_60%_at_72%_42%,color-mix(in_oklab,var(--ultramarine)_55%,transparent),transparent_70%),radial-gradient(60%_50%_at_10%_90%,color-mix(in_oklab,var(--indigo)_90%,transparent),transparent_70%)]"
+        >
+          <SkyCanvas>
+            <Spiral cx={1010} cy={360} r0={40} r1={430} turns={2.6} start={0.4} />
+            <Spiral cx={250} cy={150} r0={14} r1={120} turns={1.8} density={3} gap={9} start={2} />
+            <g className="max-lg:hidden">
+              <Ribbon y={868} amp={26} wavelength={1000} phase={0.6} />
+            </g>
+            <Ribbon y={110} amp={28} wavelength={760} phase={2.4} density={2} from={360} to={1480} />
+            <HaloStar x={640} y={120} size={0.8} delay={0} />
+            <HaloStar x={120} y={460} size={0.55} rings={1} delay={2.2} />
+            <HaloStar x={1340} y={90} size={0.65} delay={3.4} />
+            <g className="max-lg:hidden">
+              <HaloStar x={820} y={600} size={0.45} rings={1} delay={1.3} />
+            </g>
+          </SkyCanvas>
         </div>
-      </Section>
 
-      {/* 5. Services and Starting Prices */}
-      <Section
-        id="services"
-        eyebrow="Services"
-        title="Services & starting prices"
-        description="Final quotes depend on size, placement and detail."
-      >
-        <ul className="grid gap-4 md:grid-cols-3">
-          {Array.from({ length: 3 }, (_, i) => (
-            <li key={i}>
-              <Placeholder label="Service" className="h-48" />
-            </li>
-          ))}
-        </ul>
-      </Section>
+        {/* The horizon: the work section curves up into the opening sky. */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10">
+          <CurveEdge fill="var(--midnight)" />
+        </div>
 
-      {/* 6. Booking Process */}
-      <Section id="booking" eyebrow="How it works" title="Booking process">
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 4 }, (_, i) => (
-            <li
-              key={i}
-              className="rounded-2xl border border-starry/25 bg-ultramarine/15 p-6"
+        {/* The featured cutout stands between the two words of the heading. */}
+        <div className="absolute top-[8.5rem] -right-[6%] z-[2] w-[64vw] max-w-[22rem] sm:right-[6%] md:top-[6rem] lg:top-auto lg:right-[max(2rem,calc((100vw-80rem)/2+3rem))] lg:-bottom-28 lg:w-[min(38vw,33rem)] lg:max-w-none">
+          <CutoutStage
+            asset={assets.heroPiece}
+            kind="piece"
+            label="Featured piece"
+            haloClassName="left-[64%] -top-[22%] w-[104%] -translate-x-1/2"
+            priority
+            sizes="(min-width: 1024px) 38vw, 74vw"
+          />
+        </div>
+
+        <Container className="flex flex-1 flex-col pt-8 pb-10 lg:pt-20 lg:pb-16">
+          <h1
+            id="opening-heading"
+            className="font-display text-[clamp(4.25rem,13vw,11rem)] leading-[0.86] tracking-[-0.035em]"
+          >
+            <span className="rise relative z-[1] block">Custom</span>{" "}
+            <span
+              className="rise relative z-[3] block pl-[14%] lg:pl-[19%]"
+              style={{ "--i": 1 } as React.CSSProperties}
             >
-              <span className="font-display text-3xl font-light text-gold">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <Placeholder label="Step" className="mt-4 h-20" />
-            </li>
-          ))}
-        </ol>
-      </Section>
+              tattoos
+            </span>
+          </h1>
 
-      {/* 7. Testimonials */}
-      <Section id="testimonials" eyebrow="Kind words" title="Testimonials">
-        <ul className="grid gap-4 md:grid-cols-3">
-          {Array.from({ length: 3 }, (_, i) => (
-            <li key={i}>
-              <Placeholder label="Testimonial" className="h-44" />
-            </li>
-          ))}
-        </ul>
-      </Section>
+          {/* Room for the cutout on phones; it sits beside the copy from lg. */}
+          <div aria-hidden="true" className="h-[72vw] sm:h-[24rem] md:h-[22rem] lg:hidden" />
 
-      {/* 8. FAQ Preview */}
-      <Section id="faq" eyebrow="Questions" title="Frequently asked">
-        <ul className="divide-y divide-starry/20 border-y border-starry/20">
-          {Array.from({ length: 4 }, (_, i) => (
-            <li key={i} className="py-3">
-              <Placeholder label="Question" className="h-12" />
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* 9. Aftercare Preview */}
-      <Section
-        id="aftercare"
-        eyebrow="Healing"
-        title="Aftercare"
-        action={<Button text="Aftercare guide" href="/aftercare" variant="ghost" />}
-      >
-        <Placeholder label="Aftercare highlights" className="h-40" />
-      </Section>
-
-      {/* 10. Inquiry CTA */}
-      <section aria-labelledby="inquire-heading" className="py-16 sm:py-24">
-        <Container>
-          <div className="relative overflow-hidden rounded-3xl border border-starry/30 bg-gradient-to-br from-ultramarine/70 via-midnight to-midnight px-6 py-16 text-center sm:px-12 sm:py-20">
-            <HeroSwirl className="opacity-60" />
-            <div className="relative">
-              <Star className="mx-auto mb-6 size-5" />
-              <h2
-                id="inquire-heading"
-                className="text-4xl leading-tight font-light text-cream sm:text-5xl"
-              >
-                Have an idea in mind?
-              </h2>
-              <p className="mx-auto mt-4 max-w-lg text-bluegray">
-                Share your concept, placement and references, and let&apos;s
-                bring it to life.
-              </p>
-              <Button
-                text="Start an inquiry"
-                href="/inquire"
-                variant="primary"
-                className="mt-8"
-              />
+          <div className="relative z-[3] mt-auto max-w-[30rem] pt-8 lg:pt-16">
+            <p className={`rise ${leadClass} text-ink`} style={{ "--i": 2 } as React.CSSProperties}>
+              {site.tagline}
+            </p>
+            <div data-hero-actions className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button text="Inquire" href="/inquire" variant="primary" />
+              <Button text="See the work" href="/work" variant="secondary" />
             </div>
           </div>
         </Container>
       </section>
-      {/* 11. Social Links and Footer — rendered by the root layout. */}
-    </>
-  );
-}
 
-/** Decorative swirling strokes behind the hero and CTA. */
-function HeroSwirl({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 800 600"
-      preserveAspectRatio="xMidYMid slice"
-      className={`pointer-events-none absolute inset-0 h-full w-full ${className || ""}`}
-      fill="none"
-      strokeLinecap="round"
-    >
-      <g stroke="var(--starry)">
-        <path
-          d="M520 140c70-60 190-30 200 60s-90 140-160 100-60-130 10-140 110 40 80 90"
-          strokeWidth="2"
-          opacity="0.35"
+      {/* 2. Recent work, hung as a salon. */}
+      <Section
+        id="work"
+        title="Recent work"
+        action={<Button text="View all work" href="/work" variant="text" />}
+        className="pt-28 lg:pt-44"
+      >
+        <WorkGrid count={5} />
+      </Section>
+
+      {/* 3. The artist, stepping out of an indigo field. */}
+      <section
+        id="artist"
+        aria-labelledby="artist-heading"
+        className="field-indigo relative isolate mt-24 scroll-mt-24 pb-20 lg:mt-48 lg:pb-32"
+      >
+        <CurveEdge fill="var(--indigo)" flip />
+        <SkyCanvas className="-z-10 opacity-60">
+          <Ribbon y={760} amp={40} wavelength={1200} phase={2} density={3} />
+          <HaloStar x={1320} y={120} size={0.7} delay={1.6} />
+        </SkyCanvas>
+        <Container className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="-mt-28 lg:col-span-6 lg:-mt-56">
+            <CutoutStage
+              asset={assets.artist}
+              kind="artist"
+              label="Artist cutout, transparent PNG"
+              tone="cyan"
+              haloClassName="left-[46%] top-[-4%] w-[92%] -translate-x-1/2"
+              float={false}
+              className="mx-auto max-w-[30rem]"
+              sizes="(min-width: 1024px) 40vw, 90vw"
+            />
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8 lg:pb-10">
+            <h2 id="artist-heading" className={titleClass}>
+              The artist
+            </h2>
+            <TextPlaceholder label="Short biography, first paragraph" lines={5} className="mt-8 max-w-[34rem]" />
+            <p className="mt-8 inline-flex items-center gap-2.5 text-[0.9375rem] text-mist">
+              <Star className="size-2.5 fill-moon" />
+              {site.location.area}, {site.location.country}
+            </p>
+            <div className="mt-8">
+              <Button text="More about the artist" href="/artist" variant="text" />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 4. How booking works: a path of four stars. */}
+      <Section
+        id="booking"
+        title="How booking works"
+        description="Every request is read by the artist personally. An inquiry is not a booking: your date is confirmed only after the deposit."
+        backdrop={<CurveEdge fill="var(--midnight)" />}
+      >
+        <Steps />
+        <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h3 className={subtitleClass}>Starting prices</h3>
+            <p className="mt-3 max-w-xs leading-relaxed text-mist">
+              Final quotes depend on size, placement and detail.
+            </p>
+            <div className="mt-6">
+              <Button text="Prices, policies and FAQ" href="/booking" variant="text" />
+            </div>
+          </div>
+          <PriceList className="lg:col-span-7 lg:col-start-6" />
+        </div>
+      </Section>
+
+      {/* 5. Close: a moon rising over a warm horizon. */}
+      <section
+        aria-labelledby="close-heading"
+        className="relative isolate -mb-24 overflow-hidden pt-60 pb-52 text-center lg:-mb-32 lg:pt-80 lg:pb-72"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 bg-[radial-gradient(70%_40%_at_50%_92%,color-mix(in_oklab,var(--ember)_85%,transparent),color-mix(in_oklab,var(--ember)_25%,transparent)_45%,transparent_72%),radial-gradient(60%_45%_at_50%_100%,color-mix(in_oklab,var(--ultramarine)_50%,transparent),transparent_75%)]"
         />
-        <path
-          d="M490 130c90-90 260-50 270 70s-120 190-220 140"
-          strokeWidth="1"
-          opacity="0.25"
-        />
-        <path
-          d="M-20 420c120-80 220 40 360-30s240-130 480-40"
-          strokeWidth="1.5"
-          opacity="0.2"
-        />
-        <path
-          d="M-20 460c140-70 240 50 380-20s250-120 460-30"
-          strokeWidth="1"
-          opacity="0.15"
-        />
-      </g>
-      <circle cx="610" cy="200" r="70" fill="var(--gold)" opacity="0.06" />
-      <circle cx="610" cy="200" r="6" fill="var(--gold)" opacity="0.8" />
-    </svg>
+        <MoonHalo className="-top-10 left-1/2 -z-10 w-[17rem] -translate-x-1/2 lg:-top-6 lg:w-[20rem]" />
+        <SkyCanvas className="-z-10 opacity-70">
+          <HaloStar x={260} y={220} size={0.6} delay={0.8} />
+          <HaloStar x={1180} y={300} size={0.8} delay={2.6} />
+          <HaloStar x={980} y={120} size={0.4} rings={1} delay={4} />
+        </SkyCanvas>
+        <Container className="flex flex-col items-center">
+          <h2 id="close-heading" className="font-display text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] tracking-[-0.025em]">
+            Have an idea?
+          </h2>
+          <p className={`mt-6 max-w-[32rem] ${leadClass}`}>
+            Share your concept, placement and references, and the artist will reply personally.
+          </p>
+          <Button text="Start an inquiry" href="/inquire" variant="primary" className="mt-10" />
+          <p className="mt-8 text-[0.9375rem] text-mist">
+            Rather write?{" "}
+            <a className="text-link" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </p>
+        </Container>
+      </section>
+    </>
   );
 }

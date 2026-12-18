@@ -49,9 +49,11 @@ Features may be reconsidered if future business requirements justify additional 
 
 - **Description:** Provide a cohesive public-facing website where visitors can explore the artist's work, services, information, and booking process.
 - **Requirements:**
-  - Provide navigation to Home, Portfolio, Services, About, FAQ, Aftercare, and Inquiry pages.
-  - Display consistent branding, navigation, and footer elements.
-  - Include prominent inquiry calls-to-action.
+  - Provide navigation to Home and four sections: Work (portfolio), Booking (services, starting prices, booking process, deposit policy and FAQ), Artist (biography, location and contact details), and Aftercare, plus Inquire as the single primary action.
+  - Redirect legacy addresses permanently: `/gallery` → `/work`, `/about` → `/artist`, `/contact` → `/artist#contact`, `/services` → `/booking`.
+  - Display consistent branding, navigation, and footer elements. Every navigation and footer link must resolve to a real page or external profile.
+  - Include prominent inquiry calls-to-action, reachable within one tap on every page (a pinned inquire bar on mobile).
+  - Label calls-to-action "Inquire" or "Start an inquiry"; never "Book now", because an inquiry does not create an appointment.
   - Support responsive layouts across mobile, tablet, and desktop.
   - Provide appropriate page metadata and social sharing previews.
 - **Acceptance Criteria:**
@@ -64,9 +66,9 @@ Features may be reconsidered if future business requirements justify additional 
 
 - **Description:** Showcase the artist's completed tattoo work through an organized, image-focused gallery.
 - **Requirements:**
-  - Display published portfolio entries.
-  - Organize entries by tattoo style or category.
-  - Support individual portfolio detail pages.
+  - Display published portfolio entries on the Work page (`/work`), newest first.
+  - Organize entries by tattoo style or category, with an additional body-placement filter. Filters are reflected in the URL so a filtered view can be shared.
+  - Support individual portfolio detail pages (`/work/[slug]`) with an inquiry call-to-action and related work in the same style.
   - Display images, descriptions, body placement, and relevant tags.
   - Support featured portfolio entries.
   - Retrieve portfolio content from Sanity CMS.
@@ -114,6 +116,8 @@ Features may be reconsidered if future business requirements justify additional 
     - Additional notes
   - Provide appropriate required-field validation through Tally.
   - Ensure the form remains usable on mobile devices.
+  - Present the form on a dedicated Inquire page (`/inquire`), alongside a short "before you start" checklist (reference images, a photo of the placement, rough size and budget) and a "what happens next" sequence that states an inquiry is not a booking.
+  - Show the artist's email as a fallback if the embedded form fails to load.
 - **Acceptance Criteria:**
   - Visitors can access and submit the inquiry form.
   - Required information is validated before submission.
@@ -366,75 +370,66 @@ There is no centralized application database.
 
 ## 7. UI/UX Requirements
 
+> **Source of truth:** `apps/web/DESIGN.md` holds the complete visual and interaction specification (tokens, components, page-by-page layout, motion and states). This section records the requirements it must satisfy. Revised 2026-12-17: the earlier *Starry Night* direction and seven-page structure were replaced.
+
 ### Design Direction
 
-**Primary inspiration: Vincent van Gogh's _The Starry Night_.**
+**"The Black Book."** *Kuro* means black. The site is presented as the artist's black book of work and follows the conventions visitors already know from the best tattoo studio sites and from Instagram, executed at full craft rather than reinvented.
 
-The visual identity should draw inspiration from the painting's expressive night sky, swirling movement, luminous stars, and deep blue color palette.
+- Black ground, white type, and tattoo photography supplying all of the colour.
+- Heavy condensed capitals for headings (Big Shoulders Display) and a clean sans for reading text (Inter).
+- Square corners, hairline rules, no drop shadows, no decorative gradients or animated backgrounds.
+- The earlier night-sky mood survives only as a quiet trace: a faint night-blue tint in the black, one soft night-blue glow at the base of the home opening photo, and one small gold four-point star in the wordmark.
+- Strong, high-quality tattoo photography is the primary visual content; interface elements never compete with it.
 
-The website should feel artistic, atmospheric, premium, and slightly mysterious while maintaining a professional presentation suitable for a tattoo artist.
+**Palette:**
 
-The design should interpret the painting's visual characteristics rather than reproduce the artwork directly.
+- Kuro Black — `#07080B` (page ground)
+- Graphite — `#1A1B20` (panels, mobile inquire bar, image placeholders)
+- Hairline — `#2A2C33` (rules and borders)
+- Ash — `#8B8D94` (secondary text)
+- Paper White — `#F5F5F3` (text and the primary button)
+- Night Blue — `#1B2A5E` (the single home opening glow only)
+- Starlight — `#E9C46A` (the wordmark star only)
 
-**Visual characteristics:**
-
-- Deep midnight and ultramarine blue as primary colors.
-- Muted navy and blue-gray for secondary surfaces.
-- Warm golden yellow for stars, highlights, and selected accents.
-- Subtle gradients and organic curves inspired by the painting's swirling sky.
-- Expressive typography paired with clean, readable body text.
-- Subtle textures or brushstroke-inspired decorative elements.
-- Strong, high-quality tattoo photography as the primary visual content.
-
-**Suggested palette:**
-
-- Midnight Blue — `#101B3D`
-- Deep Ultramarine — `#243B75`
-- Starry Blue — `#4169A8`
-- Muted Blue Gray — `#8498B7`
-- Warm Golden Yellow — `#F4C95D`
-- Soft Cream — `#F3EBD8`
-
-Use the palette consistently. Golden accents should be used selectively rather than applied to every button or element.
+**Rejected directions:** flash-sheet or biker-grunge styling (skulls, distressed textures, blackletter), literal Van Gogh imagery, neon or cyberpunk glow, and generic SaaS card layouts.
 
 ### Layout & Navigation
 
-- **Home:** Atmospheric hero section, featured portfolio, artist introduction, services preview, and inquiry CTA.
-- **Portfolio:** Image-focused gallery with category filtering and individual portfolio detail pages.
-- **Services:** Available services, descriptions, pricing guidance, and inquiry CTA.
-- **About:** Artist biography, background, and social links.
-- **FAQ:** Common questions about deposits, booking, preparation, and policies.
-- **Aftercare:** Tattoo care instructions.
-- **Inquiry:** Embedded Tally form presented within the website's visual identity.
+- **Navigation:** Work, Booking, Artist, Aftercare, plus a primary Inquire button. On mobile, a Menu button opens a full-screen menu and a slim inquire bar is pinned to the bottom of the screen (hidden on the Inquire page).
+- **Home:** a short, work-led page (see Homepage Structure).
+- **Work:** a three-across square image grid with style filter chips and a placement filter; individual piece pages with a swipeable image carousel, style, placement and date, description, an inquiry call-to-action, and more work in the same style.
+- **Booking:** services with descriptions, estimated durations and starting prices ("From ₱X", with a note that final quotes depend on size, placement and detail); the four-step booking process; deposit and cancellation policies; and the FAQ as an accordion.
+- **Artist:** portrait, biography, studio location with a map link, email and social links. Replaces the separate About and Contact pages.
+- **Aftercare:** time-ordered care instructions, readable on a phone as a standalone link the artist sends after a session.
+- **Inquire:** checklist, "what happens next" sequence, the embedded Tally form styled to match the site, and an email fallback.
+- **Not found:** a branded 404 linking to Work and Home.
 
 ### Homepage Structure
 
-Recommended section order:
+Required section order:
 
-1. Hero / Artist Introduction
-2. Featured Portfolio
-3. Tattoo Styles
-4. About the Artist
-5. Services and Starting Prices
-6. Booking Process
-7. Testimonials
-8. FAQ Preview
-9. Aftercare Preview
-10. Inquiry CTA
-11. Social Links and Footer
+1. Opening: a full-bleed photo of a featured piece, the headline, tagline, Inquire and See the Work.
+2. Recent work: nine featured pieces in the square grid, linking to Work.
+3. The artist: portrait, short biography, location and social links.
+4. How booking works: the four steps (Inquire → Review and quote → Deposit via payment link → Session confirmed) and up to three services with starting prices, linking to Booking.
+5. Testimonials — only once real client testimonials exist; never shown with placeholder content.
+6. Closing inquiry call-to-action with the email address as a fallback.
+
+The FAQ and Aftercare previews and the separate Tattoo Styles section from the earlier structure are removed from the homepage; styles are browsed through the Work filters.
 
 ### Components
 
-- Responsive navigation and mobile menu.
-- Image-focused portfolio gallery.
-- Portfolio category filters.
-- Individual portfolio detail layouts.
-- Service cards or sections.
-- Artist profile section.
+- Responsive header, full-screen mobile menu and pinned mobile inquire bar.
+- Three-across square work grid with hover captions on desktop.
+- Style filter chips and placement filter.
+- Piece detail layout with image carousel.
+- Service and starting-price rows.
+- Numbered booking-process steps.
 - FAQ accordion.
-- Inquiry form integration.
-- Social media links.
-- Reusable buttons, typography, and layout components.
+- Inquiry form frame for the Tally embed.
+- Footer with sections, social links and contact details.
+- Reusable primary and secondary buttons, typography and layout components.
 
 ### Accessibility & Responsiveness
 
@@ -450,18 +445,18 @@ Recommended section order:
 
 ### Visual Experience
 
-- Use subtle motion and transitions to reinforce the artistic direction.
-- Avoid excessive animations that interfere with browsing.
-- Prioritize tattoo photography over decorative graphics.
+- Motion only responds to visitor actions: photos fade in once loaded, hover states change colour and scrims, the menu and FAQ open with short transitions. Nothing animates on its own, and reduced-motion preferences make all changes instant.
+- Prioritize tattoo photography over decorative graphics; nothing is overlaid on the tattoo itself.
 - Maintain clear visual hierarchy and readable content.
-- Ensure the website feels cohesive even when embedded third-party services are used.
-- Style the inquiry experience to blend naturally with the website.
+- Ensure the website feels cohesive even when embedded third-party services are used; style the inquiry experience to blend naturally with the website.
+- Loading, empty and error states use plain sentences and always offer the email fallback.
 
 ### References
 
-- **Primary visual reference:** Vincent van Gogh — _The Starry Night_.
-- **Color and atmosphere:** Deep blue night sky, luminous stars, swirling forms, and expressive textures.
+- **Design specification:** `apps/web/DESIGN.md`.
+- **Quality bar:** well-crafted independent tattoo artist and studio websites: full-bleed photography, an Instagram-style square grid, one obvious way to get in touch, fast on mobile.
 - **Photography direction:** High-quality tattoo photography with minimal visual distractions.
+
 
 ## 8. Nonfunctional Requirements
 
@@ -544,16 +539,20 @@ Recommended section order:
 - What tattoo styles and categories should be included?
 - Which services and pricing information should be published?
 - What is the artist's deposit amount and cancellation/refund policy?
-- Should testimonials be included at launch?
-- Should the inquiry form be embedded directly or open as a separate page?
 - What are the final domain and business email addresses?
 - Which PayMongo payment methods will be enabled?
 - Should the artist have a separate business email for inquiries?
 
+**Resolved (2026-12-17):**
+
+- Testimonials appear only once real client testimonials exist; none are shown at launch otherwise.
+- The inquiry form is embedded in a dedicated Inquire page (`/inquire`).
+- Visual direction and page structure: see Section 7 and `apps/web/DESIGN.md`.
+
 ## 10. Definition of Done
 
 - Public website pages are implemented and responsive.
-- Navigation and inquiry calls-to-action function correctly.
+- Navigation and inquiry calls-to-action function correctly, every link resolves, and legacy addresses redirect.
 - Portfolio entries and detail pages retrieve content from Sanity.
 - Artist information, services, FAQs, and aftercare content are manageable through Sanity CMS.
 - Portfolio images are optimized for responsive delivery.
@@ -564,7 +563,7 @@ Recommended section order:
 - Payment confirmations are handled by PayMongo.
 - The artist can manually communicate appointment confirmations through Gmail.
 - Website metadata, sitemap, robots.txt, and basic SEO requirements are implemented.
-- UI follows the approved _Starry Night_-inspired design direction.
+- UI follows the approved "Black Book" design direction specified in `apps/web/DESIGN.md`.
 - Accessibility and mobile responsiveness requirements are verified.
 - Environment variables and sensitive credentials are configured securely.
 - Production deployment on Vercel is successful.

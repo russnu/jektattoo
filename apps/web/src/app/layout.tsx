@@ -1,37 +1,53 @@
-import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Gloock, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import StarryBackdrop from "@/components/ui/StarryBackdrop";
+import MobileInquireBar from "@/components/layout/MobileInquireBar";
+import { site } from "@/lib/site";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const gloock = Gloock({
+  variable: "--font-gloock",
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
+  weight: "400",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Kuro Tattoo",
-  description: "Custom tattoos, thoughtfully designed for you and your body.",
+  title: {
+    default: site.name,
+    template: `%s | ${site.name}`,
+  },
+  description: site.tagline,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a1030",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
+      className={`${gloock.variable} ${schibsted.variable} h-full antialiased`}
     >
-      <body className="relative isolate flex min-h-full flex-col">
-        <StarryBackdrop />
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-full bg-moon px-5 py-3 text-sm font-semibold text-midnight focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         <Footer />
+        <MobileInquireBar />
       </body>
     </html>
   );

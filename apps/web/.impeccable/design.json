@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T18:11:15.973Z",
+  "title": "Design System: Kuro Tattoo",
+  "extensions": {
+    "colorMeta": {
+      "deep": {
+        "role": "neutral",
+        "displayName": "Deep",
+        "canonical": "#060a1f",
+        "oklch": "oklch(15.5% 0.045 270)",
+        "tonalRamp": [
+          "#070a16",
+          "#1c2130",
+          "#343a4d",
+          "#4d546c",
+          "#68718c",
+          "#868ea8",
+          "#b6bdd3",
+          "#e9eefe"
+        ]
+      },
+      "midnight": {
+        "role": "neutral",
+        "displayName": "Midnight",
+        "canonical": "#0a1030",
+        "oklch": "oklch(19.0% 0.064 271)",
+        "tonalRamp": [
+          "#060a1a",
+          "#1a2036",
+          "#313955",
+          "#495475",
+          "#647098",
+          "#828eb3",
+          "#b2bddd",
+          "#e9eefe"
+        ]
+      },
+      "indigo": {
+        "role": "neutral",
+        "displayName": "Indigo",
+        "canonical": "#1d2a6e",
+        "oklch": "oklch(32.0% 0.119 270)",
+        "tonalRamp": [
+          "#040626",
+          "#131d47",
+          "#28366a",
+          "#3f5090",
+          "#576cb7",
+          "#768bd0",
+          "#a8bcf6",
+          "#e8eefe"
+        ]
+      },
+      "ultramarine": {
+        "role": "secondary",
+        "displayName": "Ultramarine",
+        "canonical": "#3552b0",
+        "oklch": "oklch(47.1% 0.154 267)",
+        "tonalRamp": [
+          "#02032e",
+          "#0c1a52",
+          "#1f3378",
+          "#344ea0",
+          "#4a6aca",
+          "#6a8ae2",
+          "#a2bcfc",
+          "#e8eefe"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Muted Cyan",
+        "canonical": "#8fc4cc",
+        "oklch": "oklch(78.6% 0.056 207)",
+        "tonalRamp": [
+          "#000e11",
+          "#06272b",
+          "#1b4146",
+          "#315d64",
+          "#487b83",
+          "#6b989f",
+          "#a0c6cb",
+          "#d7f5f9"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#b4c0d8",
+        "oklch": "oklch(80.6% 0.036 264)",
+        "tonalRamp": [
+          "#070b14",
+          "#1c222e",
+          "#333b4a",
+          "#4c5568",
+          "#677287",
+          "#858fa4",
+          "#b5becf",
+          "#e8effd"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#f4f0e2",
+        "oklch": "oklch(95.4% 0.019 93)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#24221b",
+          "#3d3a32",
+          "#58554b",
+          "#757265",
+          "#928f84",
+          "#c0beb4",
+          "#f1eee7"
+        ]
+      },
+      "moon": {
+        "role": "primary",
+        "displayName": "Moon",
+        "canonical": "#f3e3a1",
+        "oklch": "oklch(91.3% 0.086 96)",
+        "tonalRamp": [
+          "#0f0b00",
+          "#292100",
+          "#453a07",
+          "#62551d",
+          "#807131",
+          "#9d8f58",
+          "#c9be91",
+          "#f8efcb"
+        ]
+      },
+      "star": {
+        "role": "primary",
+        "displayName": "Star",
+        "canonical": "#ffd970",
+        "oklch": "oklch(89.7% 0.131 89)",
+        "tonalRamp": [
+          "#100a00",
+          "#2b2001",
+          "#493800",
+          "#695204",
+          "#8b6d01",
+          "#ab8b2c",
+          "#d6bb75",
+          "#ffedbf"
+        ]
+      },
+      "ember": {
+        "role": "tertiary",
+        "displayName": "Ember",
+        "canonical": "#e08c4f",
+        "oklch": "oklch(71.6% 0.128 54)",
+        "tonalRamp": [
+          "#170600",
+          "#371801",
+          "#5b2c01",
+          "#824206",
+          "#a95a14",
+          "#c47b46",
+          "#edae84",
+          "#feeadd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home opening only, two staggered lines around the featured cutout."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The single h1 of inner pages and the home close."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section h2s; 2.5rem on phones, 3.75rem from lg."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "h3-level names: steps, services, aftercare stages."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Paragraph under a title, in mist."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and navigation."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Plate captions, form labels, footer headings, to-come notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cutout-drop",
+        "value": "drop-shadow(0 32px 40px rgb(3 6 24 / 0.6))",
+        "purpose": "Under real cutout PNGs so they stand off the halo."
+      },
+      {
+        "name": "cutout-placeholder-drop",
+        "value": "drop-shadow(0 30px 36px rgb(3 6 24 / 0.55))",
+        "purpose": "Under placeholder cutout silhouettes."
+      },
+      {
+        "name": "star-glow",
+        "value": "0 10px 30px -10px color-mix(in oklab, var(--star) 70%, transparent)",
+        "purpose": "Primary button hover only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition and authored entrance."
+      },
+      {
+        "name": "rise",
+        "value": "1100ms ease-out-expo, from opacity 0, blur(10px), translateY(0.35em); stagger 120ms",
+        "purpose": "The one authored entrance: opening lines and inner-page h1s."
+      },
+      {
+        "name": "brush-in",
+        "value": "2400ms ease-out-expo, stroke-dashoffset 400 to 0",
+        "purpose": "Brushwork draws in once."
+      },
+      {
+        "name": "brush-drift",
+        "value": "55s to 90s linear infinite, stroke-dashoffset to -1200",
+        "purpose": "Brushwork drifts along its dashes."
+      },
+      {
+        "name": "twinkle",
+        "value": "6s to 9s ease-in-out infinite, opacity 0.45 and scale 0.82 at midpoint",
+        "purpose": "Stars, offset so they never pulse together."
+      },
+      {
+        "name": "float",
+        "value": "11s ease-in-out infinite, translateY -10px",
+        "purpose": "Cutout stages."
+      },
+      {
+        "name": "spin-slow",
+        "value": "160s linear infinite",
+        "purpose": "Moon halo rings."
+      },
+      {
+        "name": "reveal",
+        "value": "scroll-driven view() entry 0% to 40%, translateY 56px",
+        "purpose": "Plates surfacing as they scroll in, where supported."
+      },
+      {
+        "name": "fade-in",
+        "value": "600ms ease-out-expo",
+        "purpose": "Image slots and placeholders appearing."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition duration 0.01ms, one iteration",
+        "purpose": "Everything stops under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "texture": {
+      "name": "grain",
+      "value": "fixed fractalNoise SVG (baseFrequency 0.85, 3 octaves) over the whole page, opacity 0.4, z-index 100, pointer-events none",
+      "purpose": "One shared grain across every field and edge."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Moon pill with a turning star; reserved for Inquire and Start an inquiry.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-primary\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" class=\"ds-star\"><path d=\"M12 0c.7 6.4 5 11 12 12-7 1-11.3 5.6-12 12-.7-6.4-5-11-12-12C7 11 11.3 6.4 12 0Z\"/></svg><span>Start an inquiry</span></a>",
+      "css": ":host{--deep:#060a1f;--midnight:#0a1030;--indigo:#1d2a6e;--ultramarine:#3552b0;--cyan:#8fc4cc;--mist:#b4c0d8;--ink:#f4f0e2;--moon:#f3e3a1;--star:#ffd970;--ember:#e08c4f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);display:block;background:#0a1030;padding:32px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;color:#f4f0e2;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border-radius:9999px;font:500 0.9375rem/1.5 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.01em;text-decoration:none;cursor:pointer;transition:background-color 300ms var(--ease-out-expo),color 300ms var(--ease-out-expo),border-color 300ms var(--ease-out-expo),box-shadow 300ms var(--ease-out-expo);} .ds-btn:focus-visible{outline:2px solid var(--moon);outline-offset:4px;} .ds-btn-primary{background:var(--moon);color:var(--midnight);border:0;} .ds-btn-primary:hover{background:var(--star);box-shadow:0 10px 30px -10px color-mix(in oklab,var(--star) 70%,transparent);} .ds-btn-primary:active{background:color-mix(in oklab,var(--moon) 85%,transparent);} .ds-star{width:12px;height:12px;fill:currentColor;transition:transform 500ms var(--ease-out-expo);} .ds-btn-primary:hover .ds-star{transform:rotate(90deg);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined ink pill for secondary routes.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-secondary\"><span>See the work</span></a>",
+      "css": ":host{--deep:#060a1f;--midnight:#0a1030;--indigo:#1d2a6e;--ultramarine:#3552b0;--cyan:#8fc4cc;--mist:#b4c0d8;--ink:#f4f0e2;--moon:#f3e3a1;--star:#ffd970;--ember:#e08c4f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);display:block;background:#0a1030;padding:32px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;color:#f4f0e2;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border-radius:9999px;font:500 0.9375rem/1.5 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.01em;text-decoration:none;cursor:pointer;transition:background-color 300ms var(--ease-out-expo),color 300ms var(--ease-out-expo),border-color 300ms var(--ease-out-expo),box-shadow 300ms var(--ease-out-expo);} .ds-btn:focus-visible{outline:2px solid var(--moon);outline-offset:4px;} .ds-btn-secondary{background:transparent;color:var(--ink);border:1px solid color-mix(in oklab,var(--ink) 35%,transparent);} .ds-btn-secondary:hover{border-color:var(--moon);color:var(--moon);} .ds-btn-secondary:active{background:color-mix(in oklab,var(--ink) 5%,transparent);}"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Underlined route link with a sliding arrow, used inside sections.",
+      "html": "<a href=\"#\" class=\"ds-btn-text\"><span>View all work</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" class=\"ds-arrow\"><path d=\"M1 8h13M9 3l5 5-5 5\" stroke-width=\"1.4\"/></svg></a>",
+      "css": ":host{--deep:#060a1f;--midnight:#0a1030;--indigo:#1d2a6e;--ultramarine:#3552b0;--cyan:#8fc4cc;--mist:#b4c0d8;--ink:#f4f0e2;--moon:#f3e3a1;--star:#ffd970;--ember:#e08c4f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);display:block;background:#0a1030;padding:32px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;color:#f4f0e2;} .ds-btn-text{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font:500 0.9375rem/1.5 'Schibsted Grotesk',ui-sans-serif,sans-serif;text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--cyan) 70%,transparent);text-decoration-thickness:1px;text-underline-offset:0.3em;transition:color 200ms var(--ease-out-expo);} .ds-btn-text:hover{color:var(--moon);text-decoration-color:var(--moon);} .ds-btn-text:focus-visible{outline:2px solid var(--moon);outline-offset:4px;border-radius:2px;} .ds-arrow{width:14px;height:14px;fill:none;stroke:currentColor;transition:transform 300ms var(--ease-out-expo);} .ds-btn-text:hover .ds-arrow{transform:translateX(4px);}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Wordmark, four mist section links with a moon star under the current page, and the Inquire pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-word\"><svg aria-hidden=\"true\" viewBox=\"0 0 32 32\" class=\"ds-moon\"><path d=\"M20 3.5A13 13 0 1 0 28.5 22 10.5 10.5 0 1 1 20 3.5Z\" fill=\"#f3e3a1\"/><path d=\"M25 4c.3 2.6 1.4 3.7 4 4-2.6.3-3.7 1.4-4 4-.3-2.6-1.4-3.7-4-4 2.6-.3 3.7-1.4 4-4Z\" fill=\"#ffd970\"/></svg>Kuro Tattoo</a><ul><li><a href=\"#\" class=\"ds-link\" aria-current=\"page\">Work<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" class=\"ds-cur\"><path d=\"M12 0c.7 6.4 5 11 12 12-7 1-11.3 5.6-12 12-.7-6.4-5-11-12-12C7 11 11.3 6.4 12 0Z\"/></svg></a></li><li><a href=\"#\" class=\"ds-link\">Booking</a></li><li><a href=\"#\" class=\"ds-link\">Artist</a></li><li><a href=\"#\" class=\"ds-link\">Aftercare</a></li></ul><a href=\"#\" class=\"ds-btn ds-btn-primary\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" class=\"ds-star\"><path d=\"M12 0c.7 6.4 5 11 12 12-7 1-11.3 5.6-12 12-.7-6.4-5-11-12-12C7 11 11.3 6.4 12 0Z\"/></svg><span>Inquire</span></a></nav>",
+      "css": ":host{--deep:#060a1f;--midnight:#0a1030;--indigo:#1d2a6e;--ultramarine:#3552b0;--cyan:#8fc4cc;--mist:#b4c0d8;--ink:#f4f0e2;--moon:#f3e3a1;--star:#ffd970;--ember:#e08c4f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);display:block;background:#0a1030;padding:32px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;color:#f4f0e2;} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border-radius:9999px;font:500 0.9375rem/1.5 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;letter-spacing:0.01em;text-decoration:none;cursor:pointer;transition:background-color 300ms var(--ease-out-expo),color 300ms var(--ease-out-expo),border-color 300ms var(--ease-out-expo),box-shadow 300ms var(--ease-out-expo);} .ds-btn:focus-visible{outline:2px solid var(--moon);outline-offset:4px;} .ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;border-bottom:1px solid color-mix(in oklab,var(--ink) 8%,transparent);} .ds-nav ul{display:flex;gap:36px;list-style:none;margin:0;padding:0;} .ds-word{display:inline-flex;align-items:center;gap:10px;font:400 1.625rem/1 Gloock,Georgia,serif;letter-spacing:-0.01em;color:var(--ink);text-decoration:none;} .ds-moon{width:24px;height:24px;} .ds-link{position:relative;display:inline-flex;padding:8px 0;color:var(--mist);font-size:0.9375rem;text-decoration:none;transition:color 200ms var(--ease-out-expo);} .ds-link:hover,.ds-link[aria-current]{color:var(--ink);} .ds-link:focus-visible{outline:2px solid var(--moon);outline-offset:4px;border-radius:2px;} .ds-cur{position:absolute;bottom:-6px;left:50%;width:8px;height:8px;transform:translateX(-50%);fill:var(--moon);} .ds-btn-primary{background:var(--moon);color:var(--midnight);} .ds-btn-primary:hover{background:var(--star);} .ds-star{width:12px;height:12px;fill:currentColor;}"
+    },
+    {
+      "name": "Cutout Stage",
+      "kind": "custom",
+      "description": "A cutout (here its placeholder silhouette) standing in front of a moon halo with turning broken rings.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-halo\"></div><svg class=\"ds-rings\" viewBox=\"0 0 200 200\"><circle cx=\"100\" cy=\"100\" r=\"96\" stroke=\"#8fc4cc\" stroke-width=\".7\" stroke-dasharray=\"1 5\" opacity=\".65\"/><circle cx=\"100\" cy=\"100\" r=\"86\" stroke=\"#f3e3a1\" stroke-width=\"1.1\" stroke-dasharray=\"14 6 3 6\" opacity=\".53\"/><circle cx=\"100\" cy=\"100\" r=\"76\" stroke=\"#8fc4cc\" stroke-width=\".7\" stroke-dasharray=\"6 8\" opacity=\".41\"/></svg><svg class=\"ds-cut\" viewBox=\"0 0 400 500\"><defs><linearGradient id=\"dsf\" x1=\"0\" y1=\"0\" x2=\".3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3552b0\"/><stop offset=\".65\" stop-color=\"#1d2a6e\"/><stop offset=\"1\" stop-color=\"#0a1030\"/></linearGradient></defs><path d=\"M200 22c96 8 164 86 158 196-5 100 34 176-26 236-58 54-176 48-238 0-62-50-56-148-46-232C60 120 108 14 200 22Z\" fill=\"url(#dsf)\"/><path d=\"M200 22c96 8 164 86 158 196-5 100 34 176-26 236-58 54-176 48-238 0-62-50-56-148-46-232C60 120 108 14 200 22Z\" fill=\"none\" stroke=\"#8fc4cc\" stroke-width=\"1.5\" stroke-dasharray=\"2 7\" stroke-linecap=\"round\" opacity=\".8\"/></svg><span class=\"ds-tag\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 0c.7 6.4 5 11 12 12-7 1-11.3 5.6-12 12-.7-6.4-5-11-12-12C7 11 11.3 6.4 12 0Z\"/></svg>Featured piece</span></div>",
+      "css": ":host{--deep:#060a1f;--midnight:#0a1030;--indigo:#1d2a6e;--ultramarine:#3552b0;--cyan:#8fc4cc;--mist:#b4c0d8;--ink:#f4f0e2;--moon:#f3e3a1;--star:#ffd970;--ember:#e08c4f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);display:block;background:#0a1030;padding:32px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;color:#f4f0e2;} .ds-stage{position:relative;width:260px;aspect-ratio:4/5;isolation:isolate;} .ds-halo,.ds-rings{position:absolute;left:50%;top:4%;width:96%;aspect-ratio:1;transform:translateX(-50%);z-index:-1;} .ds-halo{border-radius:50%;scale:.72;background:radial-gradient(circle at 50% 45%,color-mix(in oklab,var(--moon) 92%,white) 0%,color-mix(in oklab,var(--moon) 70%,transparent) 38%,color-mix(in oklab,var(--moon) 18%,transparent) 62%,transparent 71%);} .ds-rings{fill:none;animation:ds-spin 160s linear infinite;} .ds-cut{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 36px rgb(3 6 24/.55));} .ds-tag{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 12px;border-radius:9999px;border:1px solid color-mix(in oklab,var(--cyan) 30%,transparent);background:color-mix(in oklab,var(--midnight) 70%,transparent);color:var(--mist);font-size:0.75rem;letter-spacing:0.02em;} .ds-tag svg{width:10px;height:10px;fill:var(--moon);} @keyframes ds-spin{to{transform:translateX(-50%) rotate(360deg);}} @media (prefers-reduced-motion:reduce){.ds-rings{animation:none;}}"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "description": "One piece of work in an arch frame with its caption; placeholders say what is to come.",
+      "html": "<figure class=\"ds-plate\"><div class=\"ds-frame\"><span class=\"ds-cap\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 0c.7 6.4 5 11 12 12-7 1-11.3 5.6-12 12-.7-6.4-5-11-12-12C7 11 11.3 6.4 12 0Z\"/></svg>Tattoo photo</span></div><figcaption>Title and style to come</figcaption></figure>",
+      "css": ":host{--deep:#060a1f;--midnight:#0a1030;--indigo:#1d2a6e;--ultramarine:#3552b0;--cyan:#8fc4cc;--mist:#b4c0d8;--ink:#f4f0e2;--moon:#f3e3a1;--star:#ffd970;--ember:#e08c4f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);display:block;background:#0a1030;padding:32px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;color:#f4f0e2;} .ds-plate{margin:0;width:240px;} .ds-frame{position:relative;display:flex;align-items:flex-end;aspect-ratio:4/5;padding:16px;overflow:hidden;border-radius:999px 999px 0 0;background:radial-gradient(90% 70% at 70% 20%,color-mix(in oklab,var(--ultramarine) 45%,transparent),transparent 70%),linear-gradient(160deg,var(--indigo),var(--midnight));} .ds-cap{display:inline-flex;align-items:center;gap:8px;color:var(--mist);font-size:0.75rem;letter-spacing:0.02em;} .ds-cap svg{width:10px;height:10px;fill:var(--moon);} .ds-plate figcaption{margin-top:16px;color:color-mix(in oklab,var(--cyan) 80%,transparent);font-size:0.8125rem;letter-spacing:0.01em;}"
+    },
+    {
+      "name": "Text Placeholder",
+      "kind": "custom",
+      "description": "Caption naming copy to come, above ghost lines that hold the measure.",
+      "html": "<div class=\"ds-tp\"><p><svg viewBox=\"0 0 24 24\"><path d=\"M12 0c.7 6.4 5 11 12 12-7 1-11.3 5.6-12 12-.7-6.4-5-11-12-12C7 11 11.3 6.4 12 0Z\"/></svg>Short biography, first paragraph</p><div style=\"width:100%\"></div><div style=\"width:94%\"></div><div style=\"width:88%\"></div><div style=\"width:48%\"></div></div>",
+      "css": ":host{--deep:#060a1f;--midnight:#0a1030;--indigo:#1d2a6e;--ultramarine:#3552b0;--cyan:#8fc4cc;--mist:#b4c0d8;--ink:#f4f0e2;--moon:#f3e3a1;--star:#ffd970;--ember:#e08c4f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);display:block;background:#0a1030;padding:32px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;color:#f4f0e2;} .ds-tp{max-width:34rem;} .ds-tp p{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;color:var(--cyan);font-size:0.75rem;letter-spacing:0.02em;} .ds-tp svg{width:10px;height:10px;fill:var(--moon);} .ds-tp div{height:8px;margin-top:14px;border-radius:9999px;background:color-mix(in oklab,var(--cyan) 14%,transparent);}"
+    },
+    {
+      "name": "Curved Field Edge",
+      "kind": "custom",
+      "description": "The painted horizon where an indigo field rises out of the midnight ground.",
+      "html": "<div class=\"ds-edge\"><svg viewBox=\"0 0 1440 120\" preserveAspectRatio=\"none\"><path d=\"M0 120V78C180 30 380 8 620 30s470 82 700 50c48-7 88-20 120-34v74Z\" fill=\"#1d2a6e\"/><path d=\"M0 78C180 30 380 8 620 30s470 82 700 50c48-7 88-20 120-34\" fill=\"none\" stroke=\"#8fc4cc\" stroke-width=\"2\" stroke-dasharray=\"18 10 5 10\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" opacity=\".45\"/></svg><div class=\"ds-field\">The artist</div></div>",
+      "css": ":host{--deep:#060a1f;--midnight:#0a1030;--indigo:#1d2a6e;--ultramarine:#3552b0;--cyan:#8fc4cc;--mist:#b4c0d8;--ink:#f4f0e2;--moon:#f3e3a1;--star:#ffd970;--ember:#e08c4f;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);display:block;background:#0a1030;padding:32px;font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;color:#f4f0e2;} .ds-edge{padding-top:40px;} .ds-edge svg{display:block;width:100%;height:80px;margin-bottom:-1px;} .ds-field{padding:24px 32px 48px;background-color:var(--indigo);background-image:radial-gradient(90% 60% at 85% 75%,color-mix(in oklab,var(--ultramarine) 50%,transparent),transparent 70%);font:400 2.5rem/1.02 Gloock,Georgia,serif;letter-spacing:-0.015em;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Nocturne",
+    "overview": "The site is a night-sky editorial: the artist's work hung in a swirling nocturne, cutouts floating in front of moons and wind-curves like plates in a celestial atlas. A midnight ground runs under everything; indigo fields rise up to own whole sections and are entered through a painted, curved horizon rather than a ruled line. Light is scarce and meaningful: moon yellow marks the one action and the stars, and a single warm ember glow appears only at the close of the home page.\n\nThe sky is drawn, not photographed. Spirals, wind ribbons and haloed four-point stars are broken brush strokes (short dashes with round caps) that draw in once and then drift slowly, so they read as paint rather than vector lines. They sit behind the content, hidden from assistive technology, and always yield to the work: the Starry Night is recognisable in palette and gesture, never reproduced.\n\nThe site refuses the black-box tattoo template and the uniform square grid. Work hangs as an asymmetric salon of arched, rectangular and round plates; cutouts break out of their frames and their sections; and there are no cards.",
+    "keyCharacteristics": [
+      "Midnight ground, indigo fields that own whole sections, curved painted horizons between them.",
+      "Gloock serif headings in sentence case at one weight; Schibsted Grotesk for everything read.",
+      "Transparent PNG cutouts standing in front of moon halos, allowed to overflow their containers.",
+      "Recurring motifs: spiral brushwork, wind ribbons, four-point stars, moon halos and phases.",
+      "Pill buttons, hairline borders, a fine grain over the whole page, no cards.",
+      "Slow, ambient motion that stops completely under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Moon Rule",
+        "body": "Moon yellow is light, not paint: it fills only the primary action and small marks (stars, the active marker, focus, halos). It never fills a region or a secondary button.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ember Rule",
+        "body": "Ember appears exactly once, as the horizon glow at the close of the home page. If a second surface wants warmth, it uses moon or star.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Rule",
+        "body": "Colour changes happen at section scale: an indigo or deep field owns the whole width and is entered through a curved edge. Colour is never boxed into a card.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Weight Rule",
+        "body": "Gloock has one weight (400). Hierarchy comes from size, tracking and position, never from bold, italics or uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every heading, button and label is in sentence case. No uppercase, tracked-out labels anywhere.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light-Not-Lift Rule",
+        "body": "Nothing rectangular casts a shadow. The only shadows belong to cutouts (to stand them in the sky) and the primary button's hover glow (to make it shine); everything else gets depth from light and layering.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Three Frames Rule",
+        "body": "An image sits in an arch, a rectangle or a moon disc, or it is a cutout with no frame at all. No rounded-corner cards.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** reserve the moon (#f3e3a1) pill for \"Inquire\" and \"Start an inquiry\"; every page ends in a path to it.",
+      "**Do** let indigo (#1d2a6e) and deep (#060a1f) fields own whole sections, entered through a `CurveEdge` with its dashed cyan crest.",
+      "**Do** compose cutouts in a `CutoutStage` in front of a moon halo and let them overflow their section with negative margins.",
+      "**Do** hang work in arch, rectangle and moon-disc plates with the `WorkGrid` salon placements, not a uniform grid.",
+      "**Do** mark every empty slot with a moon star and a caption that says what is to come, keeping its designed placeholder.",
+      "**Do** draw decoration as broken, round-capped strokes inside an `aria-hidden` `SkyCanvas`, behind the content.",
+      "**Do** set headings in Gloock 400, sentence case, and reading text in Schibsted Grotesk in ink (#f4f0e2) or mist (#b4c0d8).",
+      "**Do** keep motion slow and ambient, and make sure it stops under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** write \"Book now\" or any call to action that implies an inquiry confirms a booking.",
+      "**Don't** invent prices, durations, testimonials, quotes, credentials or artist history to fill a layout; use a placeholder that says it is to come.",
+      "**Don't** link to pages that don't exist; the routes are Home, Work, Booking, Artist, Aftercare and Inquire.",
+      "**Don't** put content in rounded cards or boxed tiles; use fields, plates and hairlines.",
+      "**Don't** use ember (#e08c4f) anywhere but the home close's horizon glow, or moon yellow as a large fill.",
+      "**Don't** add shadows to rectangular UI; shadows belong only to cutouts and the primary hover glow.",
+      "**Don't** use uppercase, tracked-out labels or small kicker lines above headings, or bold Gloock.",
+      "**Don't** let brushwork, halos or stars compete with the work: they sit behind it, at reduced opacity, and never cover a piece.",
+      "**Don't** add icons from an icon set; the four-point star, crescent and arrow are the only glyphs."
+    ]
+  }
+}

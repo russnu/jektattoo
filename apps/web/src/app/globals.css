@@ -1,126 +1,235 @@
 @import "tailwindcss";
 
 /*
- * Kuro Tattoo — "Starry Night" visual identity.
- * Palette from the PRD (§7). Gold is an accent: use it sparingly
- * (primary CTA, focus, stars, small highlights).
+ * Kuro Tattoo — "Nocturne". Spec: apps/web/DESIGN.md.
+ * A night-sky editorial: midnight ground, indigo fields, muted cyan
+ * strokes, moon-yellow light, one warm ember glow at the close.
  */
 :root {
-  --midnight: #101b3d;
-  --ultramarine: #243b75;
-  --starry: #4169a8;
-  --bluegray: #8498b7;
-  --gold: #f4c95d;
-  --cream: #f3ebd8;
+  --deep: #060a1f;
+  --midnight: #0a1030;
+  --indigo: #1d2a6e;
+  --ultramarine: #3552b0;
+  --cyan: #8fc4cc;
+  --mist: #b4c0d8;
+  --ink: #f4f0e2;
+  --moon: #f3e3a1;
+  --star: #ffd970;
+  --ember: #e08c4f;
 
-  --background: var(--midnight);
-  --foreground: var(--cream);
-  --muted: var(--bluegray);
-  --surface: color-mix(in oklab, var(--ultramarine) 35%, transparent);
-  --border: color-mix(in oklab, var(--starry) 35%, transparent);
-  --accent: var(--gold);
+  --header-h: 4.5rem;
+  --bar-h: 4.5rem;
+
+  /* Fine grain, laid once over the whole page (body::after) so every field and curved edge shares it. */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .8 0 0 0 0 1 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   color-scheme: dark;
 }
 
 @theme inline {
+  --color-deep: var(--deep);
   --color-midnight: var(--midnight);
+  --color-indigo: var(--indigo);
   --color-ultramarine: var(--ultramarine);
-  --color-starry: var(--starry);
-  --color-bluegray: var(--bluegray);
-  --color-gold: var(--gold);
-  --color-cream: var(--cream);
+  --color-cyan: var(--cyan);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --color-moon: var(--moon);
+  --color-star: var(--star);
+  --color-ember: var(--ember);
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-surface: var(--surface);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
+  --font-sans: var(--font-schibsted);
+  --font-display: var(--font-gloock);
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-fraunces);
-
-  --animate-twinkle: twinkle 6s ease-in-out infinite;
-  --animate-drift: drift 40s ease-in-out infinite alternate;
-
-  @keyframes twinkle {
-    0%,
-    100% {
-      opacity: 0.35;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes drift {
-    from {
-      transform: translate3d(0, 0, 0) rotate(0deg);
-    }
-    to {
-      transform: translate3d(-1.5%, 1%, 0) rotate(2deg);
-    }
-  }
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
-    background-color: var(--background);
-    background-image:
-      radial-gradient(
-        ellipse 80% 50% at 85% 0%,
-        color-mix(in oklab, var(--starry) 30%, transparent),
-        transparent 70%
-      ),
-      radial-gradient(
-        ellipse 60% 40% at 0% 35%,
-        color-mix(in oklab, var(--ultramarine) 55%, transparent),
-        transparent 70%
-      ),
-      radial-gradient(
-        ellipse 70% 50% at 100% 100%,
-        color-mix(in oklab, var(--ultramarine) 45%, transparent),
-        transparent 70%
-      );
-    background-attachment: fixed;
-    color: var(--foreground);
+    background-color: var(--midnight);
+    overflow-x: clip;
+    color: var(--ink);
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    caret-color: var(--moon);
+    scrollbar-color: var(--indigo) var(--deep);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    background-image: var(--noise);
+    opacity: 0.4;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 400;
     text-wrap: balance;
   }
 
   ::selection {
-    background: var(--gold);
+    background: var(--moon);
     color: var(--midnight);
   }
 
   :focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
+    outline: 2px solid var(--moon);
+    outline-offset: 4px;
     border-radius: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+@layer components {
+  /* Colour fields that own whole regions (solid at the top, so curved edges meet them cleanly). */
+  .field-deep {
+    background-color: var(--deep);
+  }
+  .field-indigo {
+    background-color: var(--indigo);
+    background-image: radial-gradient(90% 60% at 85% 75%, color-mix(in oklab, var(--ultramarine) 50%, transparent), transparent 70%);
+  }
+
+  /* A link inside reading text. */
+  .text-link {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--cyan) 70%, transparent);
+    transition: color 200ms var(--ease-out-expo), text-decoration-color 200ms var(--ease-out-expo);
+  }
+  .text-link:hover {
+    color: var(--moon);
+    text-decoration-color: var(--moon);
+  }
+
+  /* Slots fade in once ready. */
+  .fade-in {
+    animation: fade-in 600ms var(--ease-out-expo) both;
+  }
+
+  /* The one authored entrance: lines of the opening rise out of a blur. */
+  .rise {
+    animation: rise 1100ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 120ms + 100ms);
+  }
+
+  /* Brushwork strokes: drawn in once, then drifting along their path. */
+  .brush {
+    stroke-linecap: round;
+    fill: none;
+    animation:
+      brush-in 2400ms var(--ease-out-expo) both,
+      brush-drift var(--drift, 60s) linear 2400ms infinite;
+  }
+
+  .twinkle {
+    animation: twinkle var(--t, 7s) ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .float {
+    animation: float 11s ease-in-out infinite;
+  }
+
+  .spin-slow {
+    animation: spin 160s linear infinite;
+  }
+
+  /* Plates surface as they scroll in, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes brush-in {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 400;
+  }
+}
+
+@keyframes brush-drift {
+  to {
+    stroke-dashoffset: -1200;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(56px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
