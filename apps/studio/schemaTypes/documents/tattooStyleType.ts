@@ -16,15 +16,15 @@ export const tattooStyleType = defineType({
       type: 'text',
       rows: 3,
       description: 'Optional. A short intro shown above this style in the gallery.',
-      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'slug',
       type: 'slug',
+      options: {source: 'name'},
       validation: (rule) => rule.required(),
     }),
   ],
   preview: {
-    select: {title: 'name', subtitle: 'slug.current'},
+    select: {title: 'name', subtitle: 'description'},
   },
 })

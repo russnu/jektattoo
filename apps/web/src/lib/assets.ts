@@ -56,17 +56,14 @@ export const assets = {
     width: 1000,
     height: 1250,
   } satisfies CutoutAsset,
-
-  /** Portfolio, newest first. Empty entries render placeholders. */
-  work: [] as WorkAsset[],
 };
 
 /** The portfolio padded with placeholders to `count` slots. */
-export function workSlots(count: number): WorkAsset[] {
+export function workSlots(work: WorkAsset[], count: number): WorkAsset[] {
   return Array.from(
     { length: count },
     (_, i) =>
-      assets.work[i] ?? {
+      work[i] ?? {
         src: null,
         alt: "Tattoo",
         kind: i % 3 === 1 ? "cutout" : "photo",

@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileInquireBar from "@/components/layout/MobileInquireBar";
 import { site } from "@/lib/site";
+import { SanityLive } from "@/sanity/live";
 
 const gloock = Gloock({
   variable: "--font-gloock",
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <MobileInquireBar />
+        <SanityLive />
       </body>
     </html>
   );

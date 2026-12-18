@@ -13,7 +13,8 @@
     "schema:validate": "pnpm --filter studio exec sanity schemas validate",
     "schema:deploy": "pnpm --filter studio exec sanity schemas validate && pnpm --filter studio exec sanity schemas deploy",
     "lint": "pnpm --filter web lint",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "typegen": "pnpm --filter studio exec sanity schemas extract --force && pnpm --filter studio exec sanity typegen generate"
   },
   "keywords": [],
   "author": "",
