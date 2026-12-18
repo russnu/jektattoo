@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ArtistPortrait from "@/components/image/ArtistPortrait";
+import StagedImage from "@/components/image/StagedImage";
 import RichText from "@/components/ui/RichText";
 import { getArtist } from "@/sanity/artist";
 import { getSite } from "@/sanity/site";
@@ -71,8 +71,9 @@ export default async function Artist() {
               className="mx-auto max-w-[34rem]"
               sizes="(min-width: 1024px) 45vw, 90vw"
             /> */}
-            <ArtistPortrait
+            <StagedImage
               asset={artist.portrait}
+              kind="artist"
               isPhoto={artist.isPhoto}
               haloClassName="left-1/2 top-[-2%] w-[100%] -translate-x-1/2"
               priority
@@ -94,7 +95,7 @@ export default async function Artist() {
             <h2 id="contact-heading" className={titleClass}>
               Contact
             </h2>
-            <p className={`mt-5 max-w-[30rem] ${leadClass}`}>
+            <p className={`mt-5 max-w-120 ${leadClass}`}>
               For a tattoo request, the inquiry form is the fastest way in: it
               collects everything the artist needs to quote.
             </p>

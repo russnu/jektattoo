@@ -19,6 +19,15 @@ export const siteSettingsType = defineType({
       validation: (rule) => rule.max(40).warning('Shorter headlines are set larger.'),
     }),
     defineField({
+      name: 'heroPiece',
+      title: 'Featured piece',
+      type: 'reference',
+      to: [{type: 'portfolioItem'}],
+      options: {filter: 'defined(images[0].asset)'},
+      description:
+        'The tattoo beside the headline on the home page. Leave empty to show the newest piece. A transparent PNG in the piece is used first.',
+    }),
+    defineField({
       name: 'tagline',
       type: 'string',
       description: 'One sentence about the studio. Shown on the home page and in search results.',

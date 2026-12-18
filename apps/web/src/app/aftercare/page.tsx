@@ -41,7 +41,7 @@ export default async function Aftercare() {
 
         <section
           aria-labelledby="help-heading"
-          className="mt-28 max-w-[40rem] border-t border-ink/10 pt-12 lg:mt-40"
+          className="mt-28 max-w-160 border-t border-ink/10 pt-12 lg:mt-40"
         >
           <h2 id="help-heading" className={titleClass}>
             When to get in touch

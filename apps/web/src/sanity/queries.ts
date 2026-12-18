@@ -69,3 +69,22 @@ export const AFTERCARE_QUERY = defineQuery(`
 export const TESTIMONIALS_QUERY = defineQuery(`
   *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }
 `);
+
+export const HERO_QUERY = defineQuery(`
+  coalesce(
+    *[_id == "siteSettings"][0].heroPiece->,
+    *[_type == "portfolioItem" && defined(images[0].asset)]
+      | order(coalesce(date, _createdAt) desc)[0]
+  ){
+    title,
+    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){
+      alt,
+      asset,
+      crop,
+      hotspot,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height,
+      "hasAlpha": asset->metadata.hasAlpha
+    }
+  }
+`);

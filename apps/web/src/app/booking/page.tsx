@@ -56,7 +56,7 @@ export default async function Booking() {
           <h2 id="process-heading" className={titleClass}>
             How it works
           </h2>
-          <p className={`mt-5 max-w-[38rem] ${leadClass}`}>
+          <p className={`mt-5 max-w-152 ${leadClass}`}>
             An inquiry is not a booking. Your date is confirmed only after the
             artist has reviewed your request and your deposit has cleared.
           </p>

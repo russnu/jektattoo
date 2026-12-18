@@ -80,11 +80,95 @@ export type Service = {
   startingPrice?: number;
 };
 
+export type TattooStyle = {
+  _id: string;
+  _type: "tattooStyle";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  description?: string;
+  slug?: Slug;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
+export type PortfolioItemReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "portfolioItem";
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type SiteSettings = {
+  _id: string;
+  _type: "siteSettings";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  siteName?: string;
+  headline?: string;
+  heroPiece?: PortfolioItemReference;
+  tagline?: string;
+  logo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  email?: string;
+  location?: {
+    city?: string;
+    address?: string;
+    mapUrl?: string;
+  };
+  bookingPolicies?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  footerText?: string;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
 };
 
 export type TattooStyleReference = {
@@ -122,82 +206,6 @@ export type PortfolioItem = {
   tags?: Array<string>;
   date?: string;
   featured?: boolean;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
-};
-
-export type TattooStyle = {
-  _id: string;
-  _type: "tattooStyle";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  description?: string;
-  slug?: Slug;
-};
-
-export type SiteSettings = {
-  _id: string;
-  _type: "siteSettings";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  siteName?: string;
-  headline?: string;
-  tagline?: string;
-  logo?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  email?: string;
-  location?: {
-    city?: string;
-    address?: string;
-    mapUrl?: string;
-  };
-  bookingPolicies?: Array<{
-    children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
-    listItem?: "bullet" | "number";
-    markDefs?: Array<{
-      href?: string;
-      _type: "link";
-      _key: string;
-    }>;
-    level?: number;
-    _type: "block";
-    _key: string;
-  }>;
-  footerText?: string;
 };
 
 export type Artist = {
@@ -381,14 +389,15 @@ export type AllSanitySchemaTypes =
   | Aftercare
   | Faq
   | Service
+  | TattooStyle
+  | Slug
+  | PortfolioItemReference
   | SanityImageAssetReference
-  | TattooStyleReference
-  | PortfolioItem
+  | SiteSettings
   | SanityImageCrop
   | SanityImageHotspot
-  | Slug
-  | TattooStyle
-  | SiteSettings
+  | TattooStyleReference
+  | PortfolioItem
   | Artist
   | SanityReleaseMetadata
   | SystemRelease
@@ -589,6 +598,22 @@ export type TESTIMONIALS_QUERY_RESULT = Array<{
   content: string | null;
 }>;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: HERO_QUERY
+// Query: coalesce(    *[_id == "siteSettings"][0].heroPiece->,    *[_type == "portfolioItem" && defined(images[0].asset)]      | order(coalesce(date, _createdAt) desc)[0]  ){    title,    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){      alt,      asset,      crop,      hotspot,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hasAlpha": asset->metadata.hasAlpha    }  }
+export type HERO_QUERY_RESULT = {
+  title: string | null;
+  image: {
+    alt: string | null;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    width: number | null;
+    height: number | null;
+    hasAlpha: boolean | null;
+  } | null;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -599,6 +624,7 @@ declare global {
     '{\n  "faqs": *[_type == "faq"] | order(_createdAt asc){ _id, question, answer },\n  "policies": *[_id == "siteSettings"][0].bookingPolicies\n}': BOOKING_QUERY_RESULT;
     '\n  *[_type == "aftercare"] | order(_createdAt asc){ _id, title, instructions }\n': AFTERCARE_QUERY_RESULT;
     '\n  *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }\n': TESTIMONIALS_QUERY_RESULT;
+    '\n  coalesce(\n    *[_id == "siteSettings"][0].heroPiece->,\n    *[_type == "portfolioItem" && defined(images[0].asset)]\n      | order(coalesce(date, _createdAt) desc)[0]\n  ){\n    title,\n    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': HERO_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

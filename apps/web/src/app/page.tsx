@@ -1,4 +1,3 @@
-import CutoutStage from "@/components/image/CutoutStage";
 import {
   HaloStar,
   Ribbon,
@@ -14,29 +13,30 @@ import Section from "@/components/ui/Section";
 import Star from "@/components/ui/Star";
 import Steps from "@/components/ui/Steps";
 import WorkGrid from "@/components/ui/WorkGrid";
-import { assets } from "@/lib/assets";
 import { leadClass, subtitleClass, titleClass } from "@/lib/typography";
 
-import { getPortfolio } from "@/sanity/portfolio";
+import { getPortfolio, getHeroPiece } from "@/sanity/portfolio";
 import { getSite } from "@/sanity/site";
 import { getArtist } from "@/sanity/artist";
 
-import ArtistPortrait from "@/components/image/ArtistPortrait";
+import StagedImage from "@/components/image/StagedImage";
 import RichText from "@/components/ui/RichText";
 
 import OpeningHeading from "@/components/ui/OpeningHeading";
 
 import Testimonials from "@/components/ui/Testimonials";
+
 /*
  * Home: five movements. Content slots are placeholders until Sanity is
  * connected. Testimonials join between "How booking works" and the close
  * only once real client words exist.
  */
 export default async function Home() {
-  const [work, site, artist] = await Promise.all([
+  const [work, site, artist, hero] = await Promise.all([
     getPortfolio(),
     getSite(),
     getArtist(),
+    getHeroPiece(),
   ]);
   return (
     <>
@@ -95,11 +95,11 @@ export default async function Home() {
         </div>
 
         {/* The featured cutout stands between the two words of the heading. */}
-        <div className="absolute top-[8.5rem] -right-[6%] z-[2] w-[64vw] max-w-[22rem] sm:right-[6%] md:top-[6rem] lg:top-auto lg:right-[max(2rem,calc((100vw-80rem)/2+3rem))] lg:-bottom-28 lg:w-[min(38vw,33rem)] lg:max-w-none">
-          <CutoutStage
-            asset={assets.heroPiece}
+        <div className="absolute top-34 right-[-6%] z-2 w-[64vw] max-w-88 sm:right-[6%] md:top-24 lg:top-auto lg:right-[max(2rem,calc((100vw-80rem)/2+3rem))] lg:-bottom-28 lg:w-[min(38vw,33rem)] lg:max-w-none">
+          <StagedImage
+            asset={hero.asset}
+            isPhoto={hero.isPhoto}
             kind="piece"
-            label="Featured piece"
             haloClassName="left-[64%] -top-[22%] w-[104%] -translate-x-1/2"
             priority
             sizes="(min-width: 1024px) 38vw, 74vw"
@@ -124,10 +124,10 @@ export default async function Home() {
           {/* Room for the cutout on phones; it sits beside the copy from lg. */}
           <div
             aria-hidden="true"
-            className="h-[72vw] sm:h-[24rem] md:h-[22rem] lg:hidden"
+            className="h-[72vw] sm:h-96 md:h-88 lg:hidden"
           />
 
-          <div className="relative z-[3] mt-auto max-w-[30rem] pt-8 lg:pt-16">
+          <div className="relative z-3 mt-auto max-w-120 pt-8 lg:pt-16">
             <p
               className={`rise ${leadClass} text-ink`}
               style={{ "--i": 2 } as React.CSSProperties}
@@ -174,7 +174,8 @@ export default async function Home() {
         </SkyCanvas>
         <Container className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="-mt-28 lg:col-span-6 lg:-mt-56">
-            <ArtistPortrait
+            <StagedImage
+              kind="artist"
               asset={artist.portrait}
               isPhoto={artist.isPhoto}
               tone="cyan"
