@@ -409,10 +409,88 @@ export type PORTFOLIO_QUERY_RESULT = Array<{
   } | null;
 }>;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: SITE_QUERY
+// Query: {  "settings": *[_id == "siteSettings"][0]{    siteName,    email,    location{ city, address, mapUrl },    footerText  },  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }}
+export type SITE_QUERY_RESULT = {
+  settings:
+    | {
+        siteName: null;
+        email: null;
+        location: null;
+        footerText: null;
+      }
+    | {
+        siteName: string | null;
+        email: string | null;
+        location: {
+          city: string | null;
+          address: string | null;
+          mapUrl: string | null;
+        } | null;
+        footerText: string | null;
+      }
+    | null;
+  social: Array<{
+    platform: "facebook" | "instagram" | "other" | "tiktok" | null;
+    label: string | null;
+    url: string | null;
+  }> | null;
+};
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: ARTIST_QUERY
+// Query: *[_id == "artist"][0]{    name,    bio,    "portrait": profileImage{      alt,      asset,      crop,      hotspot,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hasAlpha": asset->metadata.hasAlpha    }  }
+export type ARTIST_QUERY_RESULT =
+  | {
+      name: null;
+      bio: null;
+      portrait: null;
+    }
+  | {
+      name: string | null;
+      bio: null;
+      portrait: null;
+    }
+  | {
+      name: string | null;
+      bio: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }> | null;
+      portrait: {
+        alt: string | null;
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        width: number | null;
+        height: number | null;
+        hasAlpha: boolean | null;
+      } | null;
+    }
+  | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
+    '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
+    '\n  *[_id == "artist"][0]{\n    name,\n    bio,\n    "portrait": profileImage{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }': ARTIST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

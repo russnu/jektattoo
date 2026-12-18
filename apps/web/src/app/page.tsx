@@ -13,20 +13,27 @@ import PriceList from "@/components/ui/PriceList";
 import Section from "@/components/ui/Section";
 import Star from "@/components/ui/Star";
 import Steps from "@/components/ui/Steps";
-import TextPlaceholder from "@/components/ui/TextPlaceholder";
 import WorkGrid from "@/components/ui/WorkGrid";
 import { assets } from "@/lib/assets";
-import { site } from "@/lib/site";
 import { leadClass, subtitleClass, titleClass } from "@/lib/typography";
-import { getPortfolio } from "@/sanity/portfolio";
 
+import { getPortfolio } from "@/sanity/portfolio";
+import { getSite } from "@/sanity/site";
+import { getArtist } from "@/sanity/artist";
+
+import ArtistPortrait from "@/components/image/ArtistPortrait";
+import RichText from "@/components/ui/RichText";
 /*
  * Home: five movements. Content slots are placeholders until Sanity is
  * connected. Testimonials join between "How booking works" and the close
  * only once real client words exist.
  */
 export default async function Home() {
-  const work = await getPortfolio();
+  const [work, site, artist] = await Promise.all([
+    getPortfolio(),
+    getSite(),
+    getArtist(),
+  ]);
   return (
     <>
       {/* 1. Opening: the name set across the sky, a piece standing on the moon. */}
@@ -162,25 +169,22 @@ export default async function Home() {
         </SkyCanvas>
         <Container className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="-mt-28 lg:col-span-6 lg:-mt-56">
-            <CutoutStage
-              asset={assets.artist}
-              kind="artist"
-              label="Artist cutout, transparent PNG"
+            <ArtistPortrait
+              asset={artist.portrait}
+              isPhoto={artist.isPhoto}
               tone="cyan"
               haloClassName="left-[46%] top-[-4%] w-[92%] -translate-x-1/2"
-              float={false}
-              className="mx-auto max-w-[30rem]"
+              className="mx-auto max-w-120"
               sizes="(min-width: 1024px) 40vw, 90vw"
             />
           </div>
           <div className="lg:col-span-5 lg:col-start-8 lg:pb-10">
             <h2 id="artist-heading" className={titleClass}>
-              The artist
+              {artist.name}
             </h2>
-            <TextPlaceholder
-              label="Short biography, first paragraph"
-              lines={5}
-              className="mt-8 max-w-[34rem]"
+            <RichText
+              value={artist.bio.slice(0, 1)}
+              className="mt-8 max-w-136"
             />
             <p className="mt-8 inline-flex items-center gap-2.5 text-[0.9375rem] text-mist">
               <Star className="size-2.5 fill-moon" />
@@ -232,7 +236,7 @@ export default async function Home() {
           aria-hidden="true"
           className="absolute inset-0 -z-20 bg-[radial-gradient(70%_40%_at_50%_92%,color-mix(in_oklab,var(--ember)_85%,transparent),color-mix(in_oklab,var(--ember)_25%,transparent)_45%,transparent_72%),radial-gradient(60%_45%_at_50%_100%,color-mix(in_oklab,var(--ultramarine)_50%,transparent),transparent_75%)]"
         />
-        <MoonHalo className="-top-10 left-1/2 -z-10 w-[17rem] -translate-x-1/2 lg:-top-6 lg:w-[20rem]" />
+        <MoonHalo className="-top-10 left-1/2 -z-10 w-68 -translate-x-1/2 lg:-top-6 lg:w-[20rem]" />
         <SkyCanvas className="-z-10 opacity-70">
           <HaloStar x={260} y={220} size={0.6} delay={0.8} />
           <HaloStar x={1180} y={300} size={0.8} delay={2.6} />
@@ -241,11 +245,11 @@ export default async function Home() {
         <Container className="flex flex-col items-center">
           <h2
             id="close-heading"
-            className="font-display text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] tracking-[-0.025em]"
+            className="font-display text-[clamp(3rem,9vw,6.5rem)] leading-[0.95] tracking-tight"
           >
             Have an idea?
           </h2>
-          <p className={`mt-6 max-w-[32rem] ${leadClass}`}>
+          <p className={`mt-6 max-w-lg ${leadClass}`}>
             Share your concept, placement and references, and the artist will
             reply personally.
           </p>

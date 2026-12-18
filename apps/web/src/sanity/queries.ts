@@ -18,3 +18,28 @@ export const PORTFOLIO_QUERY = defineQuery(`
       }
     }
 `);
+
+export const SITE_QUERY = defineQuery(`{
+  "settings": *[_id == "siteSettings"][0]{
+    siteName,
+    email,
+    location{ city, address, mapUrl },
+    footerText
+  },
+  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }
+}`);
+
+export const ARTIST_QUERY = defineQuery(`
+  *[_id == "artist"][0]{
+    name,
+    bio,
+    "portrait": profileImage{
+      alt,
+      asset,
+      crop,
+      hotspot,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height,
+      "hasAlpha": asset->metadata.hasAlpha
+    }
+  }`);

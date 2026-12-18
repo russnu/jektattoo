@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileInquireBar from "@/components/layout/MobileInquireBar";
-import { site } from "@/lib/site";
+import { getSite } from "@/sanity/site";
 import { SanityLive } from "@/sanity/live";
 
 const gloock = Gloock({
@@ -18,19 +18,20 @@ const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: site.name,
-    template: `%s | ${site.name}`,
-  },
-  description: site.tagline,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: { default: site.name, template: `%s | ${site.name}` },
+    description: site.tagline,
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0a1030",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const site = await getSite();
   return (
     <html
       lang="en"
@@ -43,11 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
+        <Header site={site} />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer site={site} />
         <MobileInquireBar />
         <SanityLive />
       </body>

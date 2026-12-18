@@ -8,11 +8,12 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Star from "@/components/ui/Star";
 import Wordmark from "@/components/ui/Wordmark";
-import { sections, site } from "@/lib/site";
+import { sections, type SiteInfo } from "@/lib/site";
 
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export default function Header() {
+export default function Header({ site }: { site: SiteInfo }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -67,9 +68,12 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/8">
       {/* Blur lives on its own layer: a filter on <header> would trap the fixed menu. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-midnight/90 backdrop-blur-md supports-[backdrop-filter]:bg-midnight/72" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-midnight/90 backdrop-blur-md supports-[backdrop-filter]:bg-midnight/72"
+      />
       <Container className="flex h-(--header-h) items-center justify-between gap-6">
-        <Wordmark onClick={() => closeMenu()} />
+        <Wordmark name={site.name} onClick={() => closeMenu()} />
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-9">
@@ -146,7 +150,9 @@ export default function Header() {
                         }`}
                       >
                         {link.label}
-                        {isActive(link.href) && <Star className="size-3 fill-moon" />}
+                        {isActive(link.href) && (
+                          <Star className="size-3 fill-moon" />
+                        )}
                       </Link>
                     </li>
                   ))}
