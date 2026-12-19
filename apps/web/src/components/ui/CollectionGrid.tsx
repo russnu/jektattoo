@@ -13,14 +13,19 @@ type CollectionGridProps = {
  * same-size frames, like the stored collection behind an exhibition.
  * Two across on phones, three on tablets, four on desktop.
  */
-export default function CollectionGrid({ items, startIndex = 0, className }: CollectionGridProps) {
+export default function CollectionGrid({
+  items,
+  startIndex = 0,
+  className,
+}: CollectionGridProps) {
   return (
-    <ul className={`grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14 ${className || ""}`}>
+    <ul
+      className={`grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-14 ${className || ""}`}
+    >
       {items.map((item, i) => (
         <li key={startIndex + i} className="reveal">
           <Plate
             item={item}
-            shape="rect"
             aspect="aspect-[4/5]"
             index={startIndex + i}
             sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
