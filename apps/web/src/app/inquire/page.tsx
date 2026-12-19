@@ -7,6 +7,8 @@ import { assets } from "@/lib/assets";
 import { bookingSteps } from "@/lib/site";
 import { subtitleClass } from "@/lib/typography";
 import { getSite } from "@/sanity/site";
+import InquiryForm from "@/components/inquiry/InquiryForm";
+import { getStyleNames } from "@/sanity/content";
 
 export const metadata: Metadata = {
   title: "Start an inquiry",
@@ -21,7 +23,10 @@ const prepare = [
 ];
 
 export default async function Inquire() {
-  const site = await getSite();
+  const [site, styles] = await Promise.all([getSite(), getStyleNames()]);
+  const instagram = site.social.find(
+    ({ label }) => label === "Instagram",
+  )?.href;
   return (
     <>
       <PageHeading
@@ -32,36 +37,16 @@ export default async function Inquire() {
       <Container>
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:order-2 lg:col-span-7 lg:col-start-6">
-            {/* Tally embed goes here once the form ID exists (integration task). */}
             <div
               role="region"
               aria-label="Inquiry form"
-              className="fade-in relative flex min-h-[34rem] flex-col justify-between overflow-hidden rounded-t-[12rem] border border-cyan/20 bg-[radial-gradient(80%_50%_at_50%_0%,color-mix(in_oklab,var(--ultramarine)_45%,transparent),transparent_70%),linear-gradient(180deg,var(--indigo),var(--midnight)_85%)] px-6 pt-28 pb-6 sm:px-10"
+              className="fade-in relative overflow-hidden rounded-t-[12rem] border border-cyan/20 bg-[radial-gradient(80%_50%_at_50%_0%,color-mix(in_oklab,var(--ultramarine)_45%,transparent),transparent_70%),linear-gradient(180deg,var(--indigo),var(--midnight)_85%)] px-6 pt-28 pb-10 sm:px-10"
             >
-              <div aria-hidden="true" className="space-y-7">
-                {["Your idea", "Placement and size", "Preferred dates"].map(
-                  (label) => (
-                    <div key={label}>
-                      <p className="text-[0.8125rem] tracking-[0.01em] text-cyan">
-                        {label}
-                      </p>
-                      <div className="mt-2 h-11 border-b border-ink/20" />
-                    </div>
-                  ),
-                )}
-                <div>
-                  <p className="text-[0.8125rem] tracking-[0.01em] text-cyan">
-                    Reference images
-                  </p>
-                  <div className="mt-3 grid h-24 place-items-center rounded-sm border border-dashed border-cyan/30 text-[0.8125rem] text-mist">
-                    Drop images here
-                  </div>
-                </div>
-              </div>
-              <span className="mt-10 inline-flex items-center gap-2 text-[0.75rem] tracking-[0.02em] text-mist">
-                <Star className="size-2.5 fill-moon" />
-                Inquiry form to come (Tally)
-              </span>
+              <InquiryForm
+                styles={styles}
+                email={site.email}
+                instagram={instagram}
+              />
             </div>
             <p className="mt-5 text-[0.9375rem] text-mist">
               Form not loading? Email{" "}

@@ -3,6 +3,7 @@ import {
   AFTERCARE_QUERY,
   BOOKING_QUERY,
   SERVICES_QUERY,
+  STYLE_NAMES_QUERY,
   TESTIMONIALS_QUERY,
 } from "./queries";
 
@@ -27,5 +28,11 @@ export async function getAftercare() {
 /** The three newest testimonials. */
 export async function getTestimonials() {
   const { data } = await sanityFetch({ query: TESTIMONIALS_QUERY });
+  return data;
+}
+
+/** Tattoo style names, A to Z. */
+export async function getStyleNames() {
+  const { data } = await sanityFetch({ query: STYLE_NAMES_QUERY });
   return data;
 }
