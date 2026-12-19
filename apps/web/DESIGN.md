@@ -38,25 +38,31 @@ typography:
     lineHeight: 1.1
     letterSpacing: "0em"
   lead:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
   body:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   label:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: "0.01em"
+  nav:
+    fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: "0em"
   caption:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Jost, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.375
@@ -101,7 +107,7 @@ components:
     textColor: "{colors.moon}"
   nav-link:
     textColor: "{colors.mist}"
-    typography: "{typography.label}"
+    typography: "{typography.nav}"
   nav-link-active:
     textColor: "{colors.ink}"
   placeholder-tag:
@@ -126,7 +132,7 @@ The site refuses the black-box tattoo template and the uniform square grid. Work
 **Key Characteristics:**
 
 - Midnight ground, indigo fields that own whole sections, curved painted horizons between them.
-- Gloock serif headings in sentence case at one weight; Schibsted Grotesk for everything read.
+- Gloock serif headings in sentence case at one weight; Jost for everything read.
 - Transparent PNG cutouts standing in front of moon halos, allowed to overflow their containers.
 - Recurring motifs: spiral brushwork, wind ribbons, four-point stars, moon halos and phases.
 - Pill buttons, hairline borders, a fine grain over the whole page, no cards.
@@ -169,7 +175,7 @@ A nocturne palette: cool blue depths carry almost all of the surface, muted cyan
 ## Typography
 
 **Display Font:** Gloock (Georgia, serif fallback), loaded through `next/font` as `--font-gloock`. A high-contrast, single-weight serif that gives headings an engraved, atlas-plate voice.
-**Body Font:** Schibsted Grotesk (ui-sans-serif, system-ui fallback), loaded as `--font-schibsted`. Quiet and clear on the dark ground, so the headings carry the character.
+**Body Font:** Jost (ui-sans-serif, system-ui fallback), loaded as `--font-jost`. A geometric sans built on circles, like the moons and halos. Quiet and clear on the dark ground, so the headings carry the character.
 
 Class strings for the shared roles live in `src/lib/typography.ts` (`pageTitleClass`, `titleClass`, `subtitleClass`, `leadClass`, `captionClass`).
 
@@ -179,10 +185,11 @@ Class strings for the shared roles live in `src/lib/typography.ts` (`pageTitleCl
 - **Headline** (Gloock 400, clamp 3.25rem to 6.5rem, 0.95, -0.02em): the single h1 of each inner page, and the home page's closing line.
 - **Title** (Gloock 400, 2.5rem on phones to 3.75rem from lg, 1.02, -0.015em): section h2s.
 - **Subtitle** (Gloock 400, 1.75rem, 1.1): h3-level names such as booking steps, services and aftercare stages; also mobile menu links at 2.75rem.
-- **Lead** (Schibsted 400, 1.125rem, 1.6, mist, max about 38rem): the paragraph under a title.
-- **Body** (Schibsted 400, 1.0625rem, 1.5): reading text, held to about 34 to 38rem.
-- **Label** (Schibsted 500, 0.9375rem, 0.01em): buttons and navigation.
-- **Caption** (Schibsted 400, 0.8125rem, 0.01em, mist or cyan): plate captions, form labels, footer column headings, "to come" notes (0.75rem with 0.02em inside placeholders).
+- **Lead** (Jost 400, 1.125rem, 1.6, mist, max about 38rem): the paragraph under a title.
+- **Body** (Jost 400, 1.0625rem, 1.5): reading text, held to about 34 to 38rem.
+- **Label** (Jost 500, 0.9375rem, 0.01em): buttons.
+- **Nav** (Jost 700, 0.9375rem, normal tracking): the header section links. The header Inquire pill also goes to 700, keeping the label tracking.
+- **Caption** (Jost 400, 0.8125rem, 0.01em, mist or cyan): plate captions, form labels, footer column headings, "to come" notes (0.75rem with 0.02em inside placeholders).
 
 ### Named Rules
 
@@ -239,7 +246,7 @@ Moonlit pills; one shines, the others recede.
 ### Navigation
 
 - **Header:** sticky, midnight at 72 percent with a backdrop blur on its own layer, an 8 percent ink hairline below. Wordmark (Gloock 1.625rem with crescent and star) left, four section links centre, the primary Inquire pill right.
-- **Links:** mist, label size; hover and current page turn ink, and the current page gets a small moon star beneath it.
+- **Links:** mist, nav type (Jost 700); hover and current page turn ink, and the current page gets a small moon star beneath it.
 - **Mobile menu** (below 768px): a "Menu"/"Close" toggle with two hairlines; opens a full-screen deep field with its own spiral, section links in Gloock at 2.75rem (current one moon with a star), a full-width "Start an inquiry" pill, and contact details. Focus is trapped, Escape closes, page scroll locks.
 - **Mobile inquire bar:** a pinned deep bar with a full-width primary pill; hidden on /inquire and while the page's own opening actions (`[data-hero-actions]`) are on screen.
 - **Footer:** a deep field entered through a mirrored curved edge, faint spiral behind; wordmark and tagline, a "Sections" list ending in a moon "Inquire" link, and contact. Column headings are cyan captions.
@@ -309,7 +316,7 @@ Image slots live in `src/lib/assets.ts` until they come from Sanity. Drop files 
 - **Do** hang work in pebble plates with dotted edges, using the `WorkGrid` salon placements for the newest pieces and the even `CollectionGrid` for the rest.
 - **Do** mark every empty slot with a moon star and a caption that says what is to come, keeping its designed placeholder.
 - **Do** draw decoration as broken, round-capped strokes inside an `aria-hidden` `SkyCanvas`, behind the content.
-- **Do** set headings in Gloock 400, sentence case, and reading text in Schibsted Grotesk in ink (#f4f0e2) or mist (#b4c0d8).
+- **Do** set headings in Gloock 400, sentence case, and reading text in Jost in ink (#f4f0e2) or mist (#b4c0d8).
 - **Do** keep motion slow and ambient, and make sure it stops under `prefers-reduced-motion`.
 
 ### Don't:
