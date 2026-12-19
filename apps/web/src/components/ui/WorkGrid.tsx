@@ -1,4 +1,4 @@
-import Plate, { type PlateShape } from "@/components/image/Plate";
+import Plate from "@/components/image/Plate";
 import Star from "@/components/ui/Star";
 import { workSlots, type WorkAsset } from "@/lib/assets";
 
@@ -9,7 +9,7 @@ type WorkGridProps = {
   className?: string;
 };
 
-type Slot = { place: string; shape: PlateShape; aspect: string };
+type Slot = { place: string; aspect: string };
 
 /*
  * Ten placements on a 12-column grid, alternating rows of three and two
@@ -20,52 +20,42 @@ type Slot = { place: string; shape: PlateShape; aspect: string };
 const slots: Slot[] = [
   {
     place: "lg:col-start-1 lg:col-span-4",
-    shape: "arch",
     aspect: "aspect-[4/5]",
   },
   {
     place: "max-lg:mt-14 lg:col-start-6 lg:col-span-3 lg:mt-32",
-    shape: "rect",
     aspect: "aspect-square",
   },
   {
     place: "lg:col-start-10 lg:col-span-3 lg:mt-10",
-    shape: "round",
     aspect: "aspect-square",
   },
   {
     place: "max-lg:mt-14 lg:col-start-2 lg:col-span-5 lg:-mt-6",
-    shape: "rect",
     aspect: "aspect-[3/2]",
   },
   {
     place: "lg:col-start-8 lg:col-span-4 lg:-mt-28",
-    shape: "arch",
     aspect: "aspect-[4/5]",
   },
   {
     place: "max-lg:mt-14 lg:col-start-1 lg:col-span-3 lg:mt-10",
-    shape: "round",
     aspect: "aspect-square",
   },
   {
     place: "lg:col-start-5 lg:col-span-3 lg:mt-32",
-    shape: "rect",
     aspect: "aspect-square",
   },
   {
     place: "max-lg:mt-14 lg:col-start-9 lg:col-span-4",
-    shape: "arch",
     aspect: "aspect-[4/5]",
   },
   {
     place: "lg:col-start-2 lg:col-span-4 lg:-mt-28",
-    shape: "arch",
     aspect: "aspect-[4/5]",
   },
   {
     place: "max-lg:mt-14 lg:col-start-7 lg:col-span-5 lg:-mt-6",
-    shape: "rect",
     aspect: "aspect-[3/2]",
   },
 ];
@@ -85,12 +75,7 @@ export default function WorkGrid({ work, count, className }: WorkGridProps) {
             {i % 4 === 0 && (
               <Star className="twinkle absolute -top-5 -right-1 z-10 size-4 lg:-right-5" />
             )}
-            <Plate
-              item={item}
-              shape={slot.shape}
-              aspect={slot.aspect}
-              index={i}
-            />
+            <Plate item={item} aspect={slot.aspect} index={i} />
           </li>
         );
       })}

@@ -86,7 +86,7 @@ export default function Header({ site }: { site: SiteInfo }) {
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`relative inline-flex py-2 text-[0.9375rem] transition-colors duration-200 ease-out-expo hover:text-ink ${
+                  className={`relative inline-flex py-2 text-[0.9375rem] font-bold transition-colors duration-200 ease-out-expo hover:text-ink ${
                     isActive(link.href) ? "text-ink" : "text-mist"
                   }`}
                 >
@@ -101,7 +101,12 @@ export default function Header({ site }: { site: SiteInfo }) {
         </nav>
 
         <div className="hidden md:block">
-          <Button text="Inquire" href="/inquire" variant="primary" />
+          <Button
+            text="Inquire"
+            href="/inquire"
+            variant="primary"
+            className="font-bold!"
+          />
         </div>
 
         <div className="md:hidden" onKeyDown={onMenuKeyDown}>

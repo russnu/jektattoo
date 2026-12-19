@@ -38,7 +38,7 @@
   --color-star: var(--star);
   --color-ember: var(--ember);
 
-  --font-sans: var(--font-schibsted);
+  --font-sans: var(--font-jost);
   --font-display: var(--font-gloock);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -101,7 +101,11 @@
   }
   .field-indigo {
     background-color: var(--indigo);
-    background-image: radial-gradient(90% 60% at 85% 75%, color-mix(in oklab, var(--ultramarine) 50%, transparent), transparent 70%);
+    background-image: radial-gradient(
+      90% 60% at 85% 75%,
+      color-mix(in oklab, var(--ultramarine) 50%, transparent),
+      transparent 70%
+    );
   }
 
   /* A link inside reading text. */
@@ -109,7 +113,9 @@
     color: var(--ink);
     text-decoration-line: underline;
     text-decoration-color: color-mix(in oklab, var(--cyan) 70%, transparent);
-    transition: color 200ms var(--ease-out-expo), text-decoration-color 200ms var(--ease-out-expo);
+    transition:
+      color 200ms var(--ease-out-expo),
+      text-decoration-color 200ms var(--ease-out-expo);
   }
   .text-link:hover {
     color: var(--moon);

@@ -419,7 +419,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: PORTFOLIO_QUERY
-// Query: *[_type == "portfolioItem" && defined(images[0].asset)]    | order(coalesce(date, _createdAt) desc) {      _id,      title,      "slug": slug.current,      placement,      "styles": style[]->name,      "cover": images[0]{        alt,        asset,        crop,        hotspot,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height,        "hasAlpha": asset->metadata.hasAlpha      }    }
+// Query: *[_type == "portfolioItem" && defined(images[0].asset)]    | order(coalesce(date, _createdAt) desc) {      _id,      title,      "slug": slug.current,      placement,      "styles": style[]->{ name, "slug": slug.current, description },      "cover": images[0]{        alt,        asset,        crop,        hotspot,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height,        "hasAlpha": asset->metadata.hasAlpha      }    }
 export type PORTFOLIO_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -434,7 +434,11 @@ export type PORTFOLIO_QUERY_RESULT = Array<{
     | "Neck"
     | "Other"
     | null;
-  styles: Array<string | null> | null;
+  styles: Array<{
+    name: string | null;
+    slug: string | null;
+    description: string | null;
+  }> | null;
   cover: {
     alt: string | null;
     asset: SanityImageAssetReference | null;
@@ -668,7 +672,7 @@ export type PIECE_SLUGS_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      "slug": slug.current,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
+    '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      "slug": slug.current,\n      placement,\n      "styles": style[]->{ name, "slug": slug.current, description },\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
     '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    headline,\n    tagline,\n    logo{\n      asset,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    favicon{ asset, crop, hotspot },\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
     '\n  *[_id == "artist"][0]{\n    name,\n    bio,\n    "portrait": profileImage{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }': ARTIST_QUERY_RESULT;
     '\n  *[_type == "service"] | order(coalesce(startingPrice, 9999999) asc, name asc){\n    _id, name, description, startingPrice\n  }\n': SERVICES_QUERY_RESULT;

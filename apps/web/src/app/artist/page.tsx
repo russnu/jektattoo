@@ -123,7 +123,7 @@ export default async function Artist() {
             </div>
             <div className="border-t border-ink/15 pt-5">
               <dt className="text-[0.8125rem] tracking-[0.02em] text-cyan">
-                Studio
+                Home-based Studio
               </dt>
               <dd className="mt-2 font-display text-2xl">
                 {site.location.address && (

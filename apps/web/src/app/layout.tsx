@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Gloock, Schibsted_Grotesk } from "next/font/google";
+import { Gloock, Jost } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -13,8 +13,8 @@ const gloock = Gloock({
   weight: "400",
 });
 
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
 });
 
@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${gloock.variable} ${schibsted.variable} h-full antialiased`}
+      className={`${gloock.variable} ${jost.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a

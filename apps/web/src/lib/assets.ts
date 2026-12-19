@@ -19,6 +19,8 @@ export type CutoutAsset = {
   height: number;
 };
 
+export type WorkStyle = { name: string; slug: string; description?: string };
+
 export type WorkAsset = {
   src: string | null;
   alt: string;
@@ -29,6 +31,8 @@ export type WorkAsset = {
   height?: number;
   title?: string;
   style?: string;
+  /** The same styles as data, for filters and related pieces. */
+  styles?: WorkStyle[];
   placement?: string;
   /** CSS object-position that keeps the hotspot in view. */
   position?: string;
