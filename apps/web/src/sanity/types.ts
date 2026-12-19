@@ -419,10 +419,11 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: PORTFOLIO_QUERY
-// Query: *[_type == "portfolioItem" && defined(images[0].asset)]    | order(coalesce(date, _createdAt) desc) {      _id,      title,      placement,      "styles": style[]->name,      "cover": images[0]{        alt,        asset,        crop,        hotspot,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height,        "hasAlpha": asset->metadata.hasAlpha      }    }
+// Query: *[_type == "portfolioItem" && defined(images[0].asset)]    | order(coalesce(date, _createdAt) desc) {      _id,      title,      "slug": slug.current,      placement,      "styles": style[]->name,      "cover": images[0]{        alt,        asset,        crop,        hotspot,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height,        "hasAlpha": asset->metadata.hasAlpha      }    }
 export type PORTFOLIO_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
+  slug: string | null;
   placement:
     | "Arm"
     | "Back"
@@ -613,9 +614,10 @@ export type TESTIMONIALS_QUERY_RESULT = Array<{
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: HERO_QUERY
-// Query: coalesce(    *[_id == "siteSettings"][0].heroPiece->,    *[_type == "portfolioItem" && defined(images[0].asset)]      | order(coalesce(date, _createdAt) desc)[0]  ){    title,    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){      alt,      asset,      crop,      hotspot,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hasAlpha": asset->metadata.hasAlpha    }  }
+// Query: coalesce(    *[_id == "siteSettings"][0].heroPiece->,    *[_type == "portfolioItem" && defined(images[0].asset)]      | order(coalesce(date, _createdAt) desc)[0]  ){    title,    "slug": slug.current,    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){      alt,      asset,      crop,      hotspot,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hasAlpha": asset->metadata.hasAlpha    }  }
 export type HERO_QUERY_RESULT = {
   title: string | null;
+  slug: string | null;
   image: {
     alt: string | null;
     asset: SanityImageAssetReference | null;
@@ -627,17 +629,55 @@ export type HERO_QUERY_RESULT = {
   } | null;
 } | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: PIECE_QUERY
+// Query: *[_type == "portfolioItem" && slug.current == $slug][0]{    title,    description,    placement,    "styles": style[]->name,    "images": images[defined(asset)]{      _key,      alt,      asset,      crop,      hotspot,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hasAlpha": asset->metadata.hasAlpha    }  }
+export type PIECE_QUERY_RESULT = {
+  title: string | null;
+  description: string | null;
+  placement:
+    | "Arm"
+    | "Back"
+    | "Chest"
+    | "Forearm"
+    | "Hand"
+    | "Leg"
+    | "Neck"
+    | "Other"
+    | null;
+  styles: Array<string | null> | null;
+  images: Array<{
+    _key: string;
+    alt: string | null;
+    asset: SanityImageAssetReference;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    width: number | null;
+    height: number | null;
+    hasAlpha: boolean | null;
+  }> | null;
+} | null;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: PIECE_SLUGS_QUERY
+// Query: *[_type == "portfolioItem" && defined(slug.current)]{ "slug": slug.current }
+export type PIECE_SLUGS_QUERY_RESULT = Array<{
+  slug: string;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
+    '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      "slug": slug.current,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
     '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    headline,\n    tagline,\n    logo{\n      asset,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    favicon{ asset, crop, hotspot },\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
     '\n  *[_id == "artist"][0]{\n    name,\n    bio,\n    "portrait": profileImage{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }': ARTIST_QUERY_RESULT;
     '\n  *[_type == "service"] | order(coalesce(startingPrice, 9999999) asc, name asc){\n    _id, name, description, startingPrice\n  }\n': SERVICES_QUERY_RESULT;
     '{\n  "faqs": *[_type == "faq"] | order(_createdAt asc){ _id, question, answer },\n  "policies": *[_id == "siteSettings"][0].bookingPolicies\n}': BOOKING_QUERY_RESULT;
     '\n  *[_type == "aftercare"] | order(_createdAt asc){ _id, title, instructions }\n': AFTERCARE_QUERY_RESULT;
     '\n  *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }\n': TESTIMONIALS_QUERY_RESULT;
-    '\n  coalesce(\n    *[_id == "siteSettings"][0].heroPiece->,\n    *[_type == "portfolioItem" && defined(images[0].asset)]\n      | order(coalesce(date, _createdAt) desc)[0]\n  ){\n    title,\n    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': HERO_QUERY_RESULT;
+    '\n  coalesce(\n    *[_id == "siteSettings"][0].heroPiece->,\n    *[_type == "portfolioItem" && defined(images[0].asset)]\n      | order(coalesce(date, _createdAt) desc)[0]\n  ){\n    title,\n    "slug": slug.current,\n    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': HERO_QUERY_RESULT;
+    '\n  *[_type == "portfolioItem" && slug.current == $slug][0]{\n    title,\n    description,\n    placement,\n    "styles": style[]->name,\n    "images": images[defined(asset)]{\n      _key,\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': PIECE_QUERY_RESULT;
+    '\n  *[_type == "portfolioItem" && defined(slug.current)]{ "slug": slug.current }\n': PIECE_SLUGS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Cutout from "@/components/image/Cutout";
 import Placeholder from "@/components/ui/Placeholder";
 import type { WorkAsset } from "@/lib/assets";
+import Link from "next/link";
 
 export type PlateShape = "arch" | "rect" | "round";
 
@@ -25,7 +26,13 @@ const frames: Record<PlateShape, string> = {
  * plain frame or a moon disc. Photos fill the frame; cutouts float on
  * an indigo field and are allowed to break out of its top edge.
  */
-export default function Plate({ item, shape, aspect, index, sizes = "(min-width: 1024px) 40vw, 50vw" }: PlateProps) {
+export default function Plate({
+  item,
+  shape,
+  aspect,
+  index,
+  sizes = "(min-width: 1024px) 40vw, 50vw",
+}: PlateProps) {
   const frame = `relative overflow-hidden ${frames[shape]} ${aspect}`;
   const variant = (index % 3) as 0 | 1 | 2;
 
@@ -33,11 +40,18 @@ export default function Plate({ item, shape, aspect, index, sizes = "(min-width:
   if (item.kind === "cutout") {
     media = (
       <div className="relative">
-        <div className={`${frame} bg-[radial-gradient(70%_60%_at_50%_35%,color-mix(in_oklab,var(--ultramarine)_60%,transparent),transparent_75%),linear-gradient(170deg,var(--indigo),var(--midnight))]`} />
+        <div
+          className={`${frame} bg-[radial-gradient(70%_60%_at_50%_35%,color-mix(in_oklab,var(--ultramarine)_60%,transparent),transparent_75%),linear-gradient(170deg,var(--indigo),var(--midnight))]`}
+        />
         {/* The cutout rides above its frame, breaking out of the top. */}
-        <div className="absolute inset-x-[8%] bottom-[6%] -top-[10%] flex items-end justify-center">
+        <div className="absolute inset-x-[8%] bottom-[6%] top-[-10%] flex items-end justify-center">
           <Cutout
-            asset={{ src: item.src, alt: item.alt, width: item.width ?? 1000, height: item.height ?? 1250 }}
+            asset={{
+              src: item.src,
+              alt: item.alt,
+              width: item.width ?? 1000,
+              height: item.height ?? 1250,
+            }}
             kind="piece"
             variant={variant}
             label={item.src ? undefined : "Tattoo cutout"}
@@ -50,7 +64,14 @@ export default function Plate({ item, shape, aspect, index, sizes = "(min-width:
   } else if (item.src) {
     media = (
       <div className={frame}>
-        <Image src={item.src} alt={item.alt} fill sizes={sizes} className="fade-in object-cover" />
+        <Image
+          src={item.src}
+          alt={item.alt}
+          fill
+          sizes={sizes}
+          className="fade-in object-cover"
+          style={{ objectPosition: item.position }}
+        />
       </div>
     );
   } else {
@@ -63,18 +84,32 @@ export default function Plate({ item, shape, aspect, index, sizes = "(min-width:
   }
 
   return (
-    <figure>
+    <figure className="relative">
       {media}
       <figcaption className="mt-4 flex items-baseline justify-between gap-4">
         {item.title ? (
           <>
-            <span className="font-display text-xl leading-tight">{item.title}</span>
+            <span className="font-display text-xl leading-tight">
+              {item.href ? (
+                // The link's ::after covers the whole plate, so the photo is clickable too.
+                <Link
+                  href={item.href}
+                  className="transition-colors duration-200 after:absolute after:inset-0 hover:text-moon"
+                >
+                  {item.title}
+                </Link>
+              ) : (
+                item.title
+              )}
+            </span>
             <span className="text-right text-[0.8125rem] text-mist">
               {[item.style, item.placement].filter(Boolean).join(" · ")}
             </span>
           </>
         ) : (
-          <span className="text-[0.8125rem] tracking-[0.01em] text-cyan/80">Title and style to come</span>
+          <span className="text-[0.8125rem] tracking-[0.01em] text-cyan/80">
+            Title and style to come
+          </span>
         )}
       </figcaption>
     </figure>

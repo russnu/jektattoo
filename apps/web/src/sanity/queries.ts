@@ -5,6 +5,7 @@ export const PORTFOLIO_QUERY = defineQuery(`
     | order(coalesce(date, _createdAt) desc) {
       _id,
       title,
+      "slug": slug.current,
       placement,
       "styles": style[]->name,
       "cover": images[0]{
@@ -78,6 +79,7 @@ export const HERO_QUERY = defineQuery(`
       | order(coalesce(date, _createdAt) desc)[0]
   ){
     title,
+    "slug": slug.current,
     "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){
       alt,
       asset,
@@ -88,4 +90,27 @@ export const HERO_QUERY = defineQuery(`
       "hasAlpha": asset->metadata.hasAlpha
     }
   }
+`);
+
+export const PIECE_QUERY = defineQuery(`
+  *[_type == "portfolioItem" && slug.current == $slug][0]{
+    title,
+    description,
+    placement,
+    "styles": style[]->name,
+    "images": images[defined(asset)]{
+      _key,
+      alt,
+      asset,
+      crop,
+      hotspot,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height,
+      "hasAlpha": asset->metadata.hasAlpha
+    }
+  }
+`);
+
+export const PIECE_SLUGS_QUERY = defineQuery(`
+  *[_type == "portfolioItem" && defined(slug.current)]{ "slug": slug.current }
 `);

@@ -14,6 +14,7 @@ import Star from "@/components/ui/Star";
 import Steps from "@/components/ui/Steps";
 import WorkGrid from "@/components/ui/WorkGrid";
 import { leadClass, subtitleClass, titleClass } from "@/lib/typography";
+import Link from "next/link";
 
 import { getPortfolio, getHeroPiece } from "@/sanity/portfolio";
 import { getSite } from "@/sanity/site";
@@ -38,6 +39,17 @@ export default async function Home() {
     getArtist(),
     getHeroPiece(),
   ]);
+
+  const heroImage = (
+    <StagedImage
+      asset={hero.asset}
+      isPhoto={hero.isPhoto}
+      kind="piece"
+      haloClassName="left-[64%] -top-[22%] w-[104%] -translate-x-1/2"
+      priority
+      sizes="(min-width: 1024px) 38vw, 74vw"
+    />
+  );
   return (
     <>
       {/* 1. Opening: the name set across the sky, a piece standing on the moon. */}
@@ -96,14 +108,13 @@ export default async function Home() {
 
         {/* The featured cutout stands between the two words of the heading. */}
         <div className="absolute top-34 right-[-6%] z-2 w-[64vw] max-w-88 sm:right-[6%] md:top-24 lg:top-auto lg:right-[max(2rem,calc((100vw-80rem)/2+3rem))] lg:-bottom-28 lg:w-[min(38vw,33rem)] lg:max-w-none">
-          <StagedImage
-            asset={hero.asset}
-            isPhoto={hero.isPhoto}
-            kind="piece"
-            haloClassName="left-[64%] -top-[22%] w-[104%] -translate-x-1/2"
-            priority
-            sizes="(min-width: 1024px) 38vw, 74vw"
-          />
+          {hero.href ? (
+            <Link href={hero.href} className="block">
+              {heroImage}
+            </Link>
+          ) : (
+            heroImage
+          )}
         </div>
 
         <Container className="flex flex-1 flex-col pt-8 pb-10 lg:pt-20 lg:pb-16">
