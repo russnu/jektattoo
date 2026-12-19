@@ -8,6 +8,7 @@ export type SiteInfo = {
   headline: string;
   tagline: string;
   logo?: { src: string; width: number; height: number };
+  icon?: string;
   footerText: string;
   email: string;
   location: {

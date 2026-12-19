@@ -41,6 +41,13 @@ export const siteSettingsType = defineType({
       options: {accept: 'image/svg+xml,image/png,image/webp,image/jpeg'},
     }),
     defineField({
+      name: 'favicon',
+      type: 'image',
+      description:
+        'Small icon for browser tabs. Use a simple, square symbol. Leave empty to use the logo.',
+      options: {hotspot: true, accept: 'image/png,image/webp,image/jpeg'},
+    }),
+    defineField({
       name: 'email',
       type: 'string',
       validation: (rule) => rule.email(),

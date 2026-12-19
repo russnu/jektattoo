@@ -128,6 +128,13 @@ export type SiteSettings = {
     crop?: SanityImageCrop;
     _type: "image";
   };
+  favicon?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
   email?: string;
   location?: {
     city?: string;
@@ -440,7 +447,7 @@ export type PORTFOLIO_QUERY_RESULT = Array<{
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: SITE_QUERY
-// Query: {  "settings": *[_id == "siteSettings"][0]{    siteName,    headline,    tagline,    logo{      asset,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height    },    email,    location{ city, address, mapUrl },    footerText  },  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }}
+// Query: {  "settings": *[_id == "siteSettings"][0]{    siteName,    headline,    tagline,    logo{      asset,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height    },    favicon{ asset, crop, hotspot },    email,    location{ city, address, mapUrl },    footerText  },  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }}
 export type SITE_QUERY_RESULT = {
   settings:
     | {
@@ -448,6 +455,7 @@ export type SITE_QUERY_RESULT = {
         headline: null;
         tagline: null;
         logo: null;
+        favicon: null;
         email: null;
         location: null;
         footerText: null;
@@ -460,6 +468,11 @@ export type SITE_QUERY_RESULT = {
           asset: SanityImageAssetReference | null;
           width: number | null;
           height: number | null;
+        } | null;
+        favicon: {
+          asset: SanityImageAssetReference | null;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
         } | null;
         email: string | null;
         location: {
@@ -618,7 +631,7 @@ export type HERO_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
-    '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    headline,\n    tagline,\n    logo{\n      asset,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
+    '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    headline,\n    tagline,\n    logo{\n      asset,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    favicon{ asset, crop, hotspot },\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
     '\n  *[_id == "artist"][0]{\n    name,\n    bio,\n    "portrait": profileImage{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }': ARTIST_QUERY_RESULT;
     '\n  *[_type == "service"] | order(coalesce(startingPrice, 9999999) asc, name asc){\n    _id, name, description, startingPrice\n  }\n': SERVICES_QUERY_RESULT;
     '{\n  "faqs": *[_type == "faq"] | order(_createdAt asc){ _id, question, answer },\n  "policies": *[_id == "siteSettings"][0].bookingPolicies\n}': BOOKING_QUERY_RESULT;

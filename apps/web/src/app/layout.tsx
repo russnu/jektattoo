@@ -23,6 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: site.name, template: `%s | ${site.name}` },
     description: site.tagline,
+    icons: { icon: site.icon ?? "/favicon.ico", apple: site.icon },
   };
 }
 

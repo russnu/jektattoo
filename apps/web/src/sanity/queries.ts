@@ -29,6 +29,7 @@ export const SITE_QUERY = defineQuery(`{
       "width": asset->metadata.dimensions.width,
       "height": asset->metadata.dimensions.height
     },
+    favicon{ asset, crop, hotspot },
     email,
     location{ city, address, mapUrl },
     footerText

@@ -14,6 +14,7 @@ export async function getSite(): Promise<SiteInfo> {
   const { settings, social } = data;
   const tagline = settings?.tagline || defaults.tagline;
   const logo = settings?.logo;
+  const favicon = settings?.favicon;
 
   return {
     name: settings?.siteName || defaults.name,
@@ -26,6 +27,18 @@ export async function getSite(): Promise<SiteInfo> {
             width: logo.width,
             height: logo.height,
           }
+        : undefined,
+    icon: favicon?.asset
+      ? urlFor(favicon).width(192).height(192).fit("crop").format("png").url()
+      : logo?.asset
+        ? urlFor(logo)
+            .ignoreImageParams()
+            .width(192)
+            .height(192)
+            .fit("fill")
+            .bg("00000000")
+            .format("png")
+            .url()
         : undefined,
     footerText: settings?.footerText || tagline,
     email: settings?.email || defaults.email,
