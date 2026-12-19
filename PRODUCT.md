@@ -23,7 +23,7 @@ Undecided. The artist's identity, signature styles and approach have not been co
 
 ## Operating Context
 
-- Inquiry → Tally (embedded form, reference image uploads, notifications to the artist).
+- Inquiry → the site's own form, sent through a Google Apps Script to the artist's Google Sheet (inquiry details) and inbox (email alert with photos attached). Design: `docs/superpowers/specs/2026-12-19-inquiry-form-design.md`.
 - Review and conversation → Gmail, Instagram, WhatsApp or Messenger.
 - Appointments → Google Calendar, created manually by the artist after agreeing on a date.
 - Deposits → PayMongo Payment Links (GCash, Maya, cards as enabled), created manually after agreement.
@@ -37,10 +37,12 @@ Undecided. The artist's identity, signature styles and approach have not been co
 - An inquiry never creates or confirms an appointment; payment and booking status are never shown as confirmed by the site.
 - No accounts, CRM, chat, public availability calendar, booking engine, custom checkout or database.
 - Tattoo quotes vary: show starting prices and estimated durations only, never as fixed prices.
-- Embedded third-party services (Tally) must feel continuous with the site and degrade to fallback contact info when unavailable.
+- The inquiry form is part of the site's own design. It says "sent" only once the inquiry is saved, and falls back to the artist's email and Instagram when sending fails.
+- Inquiries do not ask for an Instagram handle; Instagram is offered beside the form for quick questions.
 - Low operating cost and simplicity outweigh features; integrations stay isolated and replaceable.
 - **Terminology (decided):** the portfolio is the "Gallery" (renamed from "Work" 2026-12-18 for a museum feel; /work redirects); FAQ lives inside Booking; there is no separate Contact page.
-- **Open:** inquiry form embedded vs. separate page, deposit amount and cancellation/refund policy, whether testimonials ship at launch, final domain and business email, enabled PayMongo methods.
+- **Inquiry form (decided 2026-12-19):** custom form on `/inquire` with Google Apps Script, replacing Tally.
+- **Open:** how long to keep inquiries and client photos, deposit amount and cancellation/refund policy, whether testimonials ship at launch, final domain and business email, enabled PayMongo methods.
 
 ## Brand Commitments
 
@@ -61,7 +63,7 @@ Undecided. The artist's identity, signature styles and approach have not been co
 2. **Every path ends at a good inquiry.** Make it easy, from any page and on a phone, to send a complete request with references.
 3. **Honest about process.** Prices are starting points, inquiries are requests, and the artist confirms everything personally.
 4. **The artist runs it alone.** Content must be editable in Sanity by a non-technical person; operations stay in tools they already use.
-5. **Simple and cheap to run.** No backend, database or feature that the business doesn't clearly need.
+5. **Simple and cheap to run.** No separate backend, database or feature that the business doesn't clearly need.
 
 ## Accessibility & Inclusion
 
