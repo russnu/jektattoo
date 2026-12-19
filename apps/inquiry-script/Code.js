@@ -163,7 +163,8 @@ function sendAlert(sheet, row, { inquiry, photos = [] }) {
       replyTo: inquiry.email,
       name: `${inquiry.name} via Kuro Tattoo`,
       subject: `New inquiry: ${inquiry.name}, ${inquiry.placement}`,
-      body: alertBody(inquiry),
+      body: alertText(inquiry),
+      htmlBody: alertHtml(inquiry),
       attachments: photos.map(({ name, data }) =>
         Utilities.newBlob(Utilities.base64Decode(data), "image/jpeg", name),
       ),
@@ -175,7 +176,8 @@ function sendAlert(sheet, row, { inquiry, photos = [] }) {
   }
 }
 
-function alertBody(inquiry) {
+/** The client's answers with their labels, in the order the email shows them. */
+function answers(inquiry) {
   return [
     ["Name", inquiry.name],
     ["Email", inquiry.email],
@@ -188,9 +190,28 @@ function alertBody(inquiry) {
     ["Budget", inquiry.budget],
     ["Preferred dates", inquiry.dates],
     ["Message", inquiry.message],
-  ]
-    .map(([label, value]) => `${label}: ${value || "Not given"}`)
+  ].map(([label, value]) => [label, value || "Not given"]);
+}
+
+function alertText(inquiry) {
+  return answers(inquiry)
+    .map(([label, value]) => `${label}: ${value}`)
     .join("\n\n");
+}
+
+function alertHtml(inquiry) {
+  return answers(inquiry)
+    .map(([label, value]) => `<p><b>${label}</b><br>${escapeHtml(value)}</p>`)
+    .join("");
+}
+
+/** Shows what a client typed as text, so it can never act as HTML. */
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\n/g, "<br>");
 }
 
 /** A leading ' makes Sheets keep the value exactly as typed. */

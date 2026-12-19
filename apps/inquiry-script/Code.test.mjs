@@ -230,3 +230,19 @@ test("saves and emails the Instagram handle and message", () => {
   assert.match(emails[0].body, /Instagram: @ana\.cruz/);
   assert.match(emails[0].body, /Message: Is parking nearby\?/);
 });
+
+test("formats the email without letting client text act as HTML", () => {
+  post({
+    inquiry: {
+      ...ana,
+      idea: 'A moon\n<a href="https://bad.example">& stars</a>',
+    },
+  });
+  const { htmlBody } = emails[0];
+  assert.ok(htmlBody.includes("<p><b>Placement</b><br>inner forearm</p>"));
+  assert.ok(
+    htmlBody.includes(
+      'A moon<br>&lt;a href="https://bad.example"&gt;&amp; stars&lt;/a&gt;',
+    ),
+  );
+});
