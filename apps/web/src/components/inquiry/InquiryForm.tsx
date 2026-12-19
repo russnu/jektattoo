@@ -101,9 +101,10 @@ export default function InquiryForm({
         />
         <Field
           name="idea"
-          label="Your idea"
+          label="Describe your idea"
           required
-          rows={4}
+          rows={5}
+          placeholder="Include the mood you want, anything to avoid, or any questions."
           className="sm:col-span-2"
           error={errors.idea}
         />
@@ -134,13 +135,6 @@ export default function InquiryForm({
           label="Preferred dates"
           className="sm:col-span-2"
           error={errors.dates}
-        />
-        <Field
-          name="message"
-          label="Message"
-          rows={3}
-          className="sm:col-span-2"
-          error={errors.message}
         />
       </div>
 
@@ -192,15 +186,6 @@ export default function InquiryForm({
         text={status === "sending" ? "Sending…" : "Send inquiry"}
         disabled={status === "sending" || photoPicker.preparing}
       />
-
-      {instagram && (
-        <p className="mt-6 text-center text-[0.9375rem] text-mist">
-          Just have a quick question?{" "}
-          <a className="text-link" href={instagram}>
-            Message me on Instagram
-          </a>
-        </p>
-      )}
     </form>
   );
 }

@@ -11,9 +11,8 @@ const PHONE = 5;
 const INSTAGRAM = 6;
 const IDEA = 7;
 const SIZE = 9;
-const MESSAGE = 13;
-const PHOTOS = 14;
-const ALERT = 15;
+const PHOTOS = 13;
+const ALERT = 14;
 
 let rows, emails, properties, cache, emailWorks, lockIsFree, doPost;
 
@@ -105,7 +104,6 @@ const ana = {
   budget: "",
   dates: "",
   instagram: "",
-  message: "",
 };
 const photo = (name) => ({ name, data: "/9j/" });
 
@@ -220,15 +218,11 @@ test("saves nothing when another inquiry holds the lock", () => {
   assert.equal(inquiries().length, 0);
 });
 
-test("saves and emails the Instagram handle and message", () => {
-  post({
-    inquiry: { ...ana, instagram: "@ana.cruz", message: "Is parking nearby?" },
-  });
+test("saves and emails the Instagram handle", () => {
+  post({ inquiry: { ...ana, instagram: "@ana.cruz" } });
   const [row] = inquiries();
   assert.equal(row[INSTAGRAM], "'@ana.cruz");
-  assert.equal(row[MESSAGE], "'Is parking nearby?");
   assert.match(emails[0].body, /Instagram: @ana\.cruz/);
-  assert.match(emails[0].body, /Message: Is parking nearby\?/);
 });
 
 test("formats the email without letting client text act as HTML", () => {

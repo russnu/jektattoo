@@ -28,6 +28,15 @@ export const siteSettingsType = defineType({
         'The tattoo beside the headline on the home page. Leave empty to show the newest piece. A transparent PNG in the piece is used first.',
     }),
     defineField({
+      name: 'inquirePiece',
+      title: 'Inquire page piece',
+      type: 'reference',
+      to: [{type: 'portfolioItem'}],
+      options: {filter: 'defined(images[0].asset)'},
+      description:
+        'The tattoo beside the inquiry form on large screens. Leave empty to show the newest piece that is not the Featured piece. A transparent PNG in the piece is used first.',
+    }),
+    defineField({
       name: 'tagline',
       type: 'string',
       description: 'One sentence about the studio. Shown on the home page and in search results.',

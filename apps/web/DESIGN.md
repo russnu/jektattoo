@@ -69,7 +69,6 @@ typography:
     letterSpacing: "0.01em"
 rounded:
   focus: "2px"
-  form-arch: "12rem"
   arch: "999px"
   full: "9999px"
 spacing:
@@ -222,7 +221,8 @@ The system is lit rather than lifted. Depth comes from radial ultramarine glows 
 ## Shapes
 
 - **Pills** (fully rounded) for every button and the placeholder tag.
-- **Pebble frames** for work: three irregular painted outlines (`PIECES`), used in rotation and stretched to fill their slot, each edged with a dotted cyan line (`2 7`, 80 percent opacity). The arch (top corners fully rounded, flat base) is kept for a photo of the artist, and the inquiry form panel repeats it at a 12rem top radius.
+- **Pebble frames** for work: three irregular painted outlines (`PIECES`), used in rotation and stretched to fill their slot, each edged with a dotted cyan line (`2 7`, 80 percent opacity). The arch (top corners fully rounded, flat base) is kept for a photo of the artist.
+- **Atlas plate** (`AtlasPlate`) for the inquiry form only: a rectangle with a scoop cut from each corner and a star in each scoop, edged with a fine cyan line (40 percent) and a broken one inside it. It is for holding a form, not a general card.
 - **Curved edges:** sections meet along a flowing wave (`CurveEdge`, 48px to 120px tall), mirrored between sections for variety, with a dashed cyan stroke riding the crest.
 - **Broken strokes:** decorative lines are dashed with round caps (patterns such as `18 10 5 10`), never solid vector lines. Dashed hairlines also draw sequences (the step path, the inquiry timeline) and drop zones.
 - **The four-point star** is the system's one glyph: in the primary button, beside placeholder captions, as the active navigation marker and list bullet, and as the wordmark's companion to a crescent moon.
@@ -238,7 +238,7 @@ The system is lit rather than lifted. Depth comes from radial ultramarine glows 
 
 Moonlit pills; one shines, the others recede.
 
-- **Primary** (moon fill, midnight text, 48px tall, 28px side padding, label type, a four-point star before the text that turns 90 degrees on hover): reserved for "Inquire" and "Start an inquiry". Hover warms to star with a soft star glow; active dims to 85 percent moon.
+- **Primary** (moon fill, midnight text, 48px tall, 28px side padding, label type, a four-point star before the text that turns 90 degrees on hover): reserved for "Inquire", "Start an inquiry", "Message on Instagram" and the form's "Send inquiry". Hover warms to star with a soft star glow; active dims to 85 percent moon.
 - **Secondary** (transparent, 1px ink border at 35 percent, ink text): secondary routes such as "See the work". Hover turns border and text moon; active adds a faint ink wash.
 - **Text** (ink, 1px cyan underline at 70 percent offset 0.3em, trailing arrow that slides 4px on hover): "View all" style routes inside sections. Hover turns text and underline moon.
 - **Focus:** every control shows a 2px moon outline offset 4px.
@@ -282,7 +282,25 @@ Every empty slot is visibly marked as to come, and still looks finished.
 - **Placeholder** (image): indigo-to-midnight field with an ultramarine glow, one dashed cyan spiral, and a moon star with a caption naming the image.
 - **TextPlaceholder:** a cyan caption with a moon star naming the copy to come, above rounded ghost lines (cyan at 14 percent) that hold the measure.
 - **PriceList:** a menu row with dotted cyan leaders ("Services ... from —") and a note that services, durations and starting prices are to come. No prices are invented.
-- **Inquiry form slot:** an arched indigo panel with a 20 percent cyan border, ghost field lines, a dashed drop zone, and a caption naming the form to come, followed by an email fallback. The custom inquiry form (`docs/superpowers/specs/2026-12-19-inquiry-form-design.md`) will replace it.
+
+### Instagram invite (signature)
+
+`InstagramInvite` is the first choice on `/inquire`: a full-width indigo field entered through a `CurveEdge`, with a moon `MoonHalo` rising over the horizon and Instagram's logo in front of it. Beside it are a title ("Send me a message"), a lead saying what to send, the primary "Message on Instagram" pill and the handle in mist.
+
+- **Logo:** one colour, midnight on the moon. Never Instagram's gradient, and never redrawn.
+- **Layout:** text left and moon right from lg (halo up to 416px); on phones a 176px moon sits above centred text and a full-width pill.
+- **Voice:** it speaks as "me", because it opens a personal message. The rest of the site says "the artist".
+- **Below it:** a mirrored midnight `CurveEdge`, then `OrDivider`, "Or send an inquiry through the form" in mist Gloock (1.25rem) between two broken cyan strokes, then the form. The line wraps to two on phones so the strokes stay visible. Without an Instagram link in Sanity, the section, curve and divider are all left out.
+
+### Inquiry form
+
+The second choice on `/inquire`, below the Instagram invite.
+
+An `AtlasPlate` filled indigo to midnight with an ultramarine glow at the top, holding underlined fields with cyan caption labels.
+
+- **Photo drop zone:** a small mist instruction above a deep, dashed box with the upload mark, "Drag photos here" and an underlined "browse your files". The whole box is the control. Touch screens read "Choose photos" instead.
+- **Dragging over it:** edge and text turn moon, and the text reads "Drop to add".
+- **With photos:** the box shrinks to one line saying how many more fit; when full it loses its dashed edge and says so.
 
 ### Sequences
 
@@ -295,7 +313,7 @@ Every empty slot is visibly marked as to come, and still looks finished.
 
 ### Populating images
 
-Image slots live in `src/lib/assets.ts` until they come from Sanity. Drop files in `apps/web/public/images/` and set `src` (for example `/images/artist.png`), with the file's real `width` and `height` and descriptive `alt`. Cutouts should be transparent PNG or WebP, trimmed close with no padding, at least 1600px on the long side, with a flat base (shoulders, the bottom of a piece). Slots: `heroPiece` (home opening), `artist` (head to waist or shoulders), `inquire` (a sketch, machine or piece beside the form), and `work` (newest first, each `kind: "cutout"` or `"photo"`, with optional title, style and placement). Empty slots keep rendering their designed placeholders.
+Image slots live in `src/lib/assets.ts` until they come from Sanity. Drop files in `apps/web/public/images/` and set `src` (for example `/images/artist.png`), with the file's real `width` and `height` and descriptive `alt`. Cutouts should be transparent PNG or WebP, trimmed close with no padding, at least 1600px on the long side, with a flat base (shoulders, the bottom of a piece). Slots: `heroPiece` (home opening), `artist` (head to waist or shoulders), `inquire` (a portfolio piece beside the form, chosen in Site Settings: a photo in a pebble or a cutout on the halo, both in a 4:5 slot), and `work` (newest first, each `kind: "cutout"` or `"photo"`, with optional title, style and placement). Empty slots keep rendering their designed placeholders.
 
 ### Motion
 
@@ -310,7 +328,7 @@ Image slots live in `src/lib/assets.ts` until they come from Sanity. Drop files 
 
 ### Do:
 
-- **Do** reserve the moon (#f3e3a1) pill for "Inquire" and "Start an inquiry"; every page ends in a path to it.
+- **Do** reserve the moon (#f3e3a1) pill for "Inquire", "Start an inquiry", "Message on Instagram" and "Send inquiry"; every page ends in a path to it.
 - **Do** let indigo (#1d2a6e) and deep (#060a1f) fields own whole sections, entered through a `CurveEdge` with its dashed cyan crest.
 - **Do** compose cutouts in a `CutoutStage` in front of a moon halo and let them overflow their section with negative margins.
 - **Do** hang work in pebble plates with dotted edges, using the `WorkGrid` salon placements for the newest pieces and the even `CollectionGrid` for the rest.
@@ -329,4 +347,4 @@ Image slots live in `src/lib/assets.ts` until they come from Sanity. Drop files 
 - **Don't** add shadows to rectangular UI; shadows belong only to cutouts and the primary hover glow.
 - **Don't** use uppercase, tracked-out labels or small kicker lines above headings, or bold Gloock.
 - **Don't** let brushwork, halos or stars compete with the work: they sit behind it, at reduced opacity, and never cover a piece.
-- **Don't** add icons from an icon set; the four-point star, crescent and arrow are the only glyphs.
+- **Don't** add icons from an icon set; the four-point star, crescent and arrow are the only glyphs, plus the hand-drawn upload mark in the photo drop zone and Instagram's own logo in the Instagram invite.

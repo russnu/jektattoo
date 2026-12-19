@@ -120,6 +120,7 @@ export type SiteSettings = {
   siteName?: string;
   headline?: string;
   heroPiece?: PortfolioItemReference;
+  inquirePiece?: PortfolioItemReference;
   tagline?: string;
   logo?: {
     asset?: SanityImageAssetReference;
@@ -634,6 +635,20 @@ export type HERO_QUERY_RESULT = {
 } | null;
 
 // Source: ../web/src/sanity/queries.ts
+// Variable: INQUIRE_PIECE_QUERY
+// Query: coalesce(    *[_id == "siteSettings"][0].inquirePiece->,    *[      _type == "portfolioItem"      && defined(images[0].asset)      && _id != *[_id == "siteSettings"][0].heroPiece._ref    ] | order(coalesce(date, _createdAt) desc)[0]  ){    title,    "image": coalesce(      images[asset->metadata.hasAlpha == true && asset->metadata.isOpaque != true][0],      images[0]    ){      alt,      asset,      crop,      hotspot,      "isCutout": asset->metadata.hasAlpha == true && asset->metadata.isOpaque != true    }  }
+export type INQUIRE_PIECE_QUERY_RESULT = {
+  title: string | null;
+  image: {
+    alt: string | null;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    isCutout: boolean | false;
+  } | null;
+} | null;
+
+// Source: ../web/src/sanity/queries.ts
 // Variable: PIECE_QUERY
 // Query: *[_type == "portfolioItem" && slug.current == $slug][0]{    title,    description,    placement,    "styles": style[]->name,    "images": images[defined(asset)]{      _key,      alt,      asset,      crop,      hotspot,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hasAlpha": asset->metadata.hasAlpha    }  }
 export type PIECE_QUERY_RESULT = {
@@ -685,6 +700,7 @@ declare global {
     '\n  *[_type == "aftercare"] | order(_createdAt asc){ _id, title, instructions }\n': AFTERCARE_QUERY_RESULT;
     '\n  *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }\n': TESTIMONIALS_QUERY_RESULT;
     '\n  coalesce(\n    *[_id == "siteSettings"][0].heroPiece->,\n    *[_type == "portfolioItem" && defined(images[0].asset)]\n      | order(coalesce(date, _createdAt) desc)[0]\n  ){\n    title,\n    "slug": slug.current,\n    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': HERO_QUERY_RESULT;
+    '\n  coalesce(\n    *[_id == "siteSettings"][0].inquirePiece->,\n    *[\n      _type == "portfolioItem"\n      && defined(images[0].asset)\n      && _id != *[_id == "siteSettings"][0].heroPiece._ref\n    ] | order(coalesce(date, _createdAt) desc)[0]\n  ){\n    title,\n    "image": coalesce(\n      images[asset->metadata.hasAlpha == true && asset->metadata.isOpaque != true][0],\n      images[0]\n    ){\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "isCutout": asset->metadata.hasAlpha == true && asset->metadata.isOpaque != true\n    }\n  }\n': INQUIRE_PIECE_QUERY_RESULT;
     '\n  *[_type == "portfolioItem" && slug.current == $slug][0]{\n    title,\n    description,\n    placement,\n    "styles": style[]->name,\n    "images": images[defined(asset)]{\n      _key,\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': PIECE_QUERY_RESULT;
     '\n  *[_type == "portfolioItem" && defined(slug.current)]{ "slug": slug.current }\n': PIECE_SLUGS_QUERY_RESULT;
     '\n  *[_type == "tattooStyle" && defined(name)] | order(name asc).name\n': STYLE_NAMES_QUERY_RESULT;
