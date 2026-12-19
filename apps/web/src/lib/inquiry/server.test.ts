@@ -85,7 +85,6 @@ test("passes a valid inquiry to the script", async () => {
       style: "",
       budget: "",
       dates: "",
-      message: "",
     },
     photos: [
       { name: "photo-1.jpg", data: "/9j/" },

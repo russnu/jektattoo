@@ -4,6 +4,7 @@ import { sanityFetch } from "./live";
 import { assets, type WorkAsset } from "@/lib/assets";
 import {
   HERO_QUERY,
+  INQUIRE_PIECE_QUERY,
   PIECE_QUERY,
   PIECE_SLUGS_QUERY,
   PORTFOLIO_QUERY,
@@ -93,6 +94,28 @@ export async function getHeroPiece() {
     },
     isPhoto,
     href: data?.slug ? `/gallery/${data.slug}` : undefined,
+  };
+}
+
+/** The piece beside the inquiry form: chosen in Site Settings, or the newest other piece. */
+export async function getInquirePiece() {
+  const { data } = await sanityFetch({ query: INQUIRE_PIECE_QUERY });
+  const image = data?.image;
+  if (!image?.asset) return { asset: assets.inquire, isPhoto: false };
+
+  const isPhoto = !image.isCutout;
+  const url = urlFor(image);
+  return {
+    asset: {
+      // Keeps the slot 4:5, so a tall or wide cutout can't stretch the column.
+      ...assets.inquire,
+      // Photos are cropped to the frame around the hotspot set in Studio.
+      src: isPhoto
+        ? url.width(1000).height(1250).fit("crop").url()
+        : url.width(1000).fit("max").url(),
+      alt: image.alt || data?.title || "Tattoo",
+    },
+    isPhoto,
   };
 }
 

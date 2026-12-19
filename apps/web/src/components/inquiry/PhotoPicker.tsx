@@ -1,6 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MAX_PHOTOS } from "@/lib/inquiry/fields";
 import { PhotoError, preparePhoto } from "@/lib/inquiry/photos";
+import DropPrompt, { DashedEdge, fullMessage } from "./DropPrompt";
 import { FieldError } from "./Field";
 
 type Photo = { file: File; preview: string };
@@ -57,31 +58,80 @@ export default function PhotoPicker({
   error,
 }: PhotoPickerProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
   const messages = error ? [error, ...problems] : problems;
+  const room = MAX_PHOTOS - photos.length;
+  const locked = preparing || room === 0;
+
+  // A photo dropped beside the box would open in place of the page, and the
+  // answers would be lost.
+  useEffect(() => {
+    function ignoreMiss(event: DragEvent) {
+      if (event.target === inputRef.current) return;
+      if (!event.dataTransfer?.types.includes("Files")) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "none";
+    }
+    window.addEventListener("dragover", ignoreMiss);
+    window.addEventListener("drop", ignoreMiss);
+    return () => {
+      window.removeEventListener("dragover", ignoreMiss);
+      window.removeEventListener("drop", ignoreMiss);
+    };
+  }, []);
 
   return (
     <div>
       <label htmlFor="photos" className="text-[0.8125rem] text-cyan">
         Photos <span className="text-mist">(optional)</span>
       </label>
+      <p id="photos-hint" className="mt-1 text-[0.9375rem] text-mist">
+        Up to {MAX_PHOTOS}. References, or where on your body you want it.
+      </p>
 
-      <div className="relative mt-3 grid min-h-24 place-items-center rounded-sm border border-dashed border-cyan/50 px-4 py-5 text-center text-mist focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-moon hover:border-cyan">
-        <span id="photos-hint">
-          {preparing
-            ? "Preparing photos…"
-            : `Add up to ${MAX_PHOTOS}: references, or where you want it`}
-        </span>
-        {/* Covers the whole box, so tapping or dropping anywhere works. */}
+      <div
+        className={`group relative mt-4 grid place-items-center rounded-sm px-4 text-center transition-colors duration-300 ease-out-expo focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-moon ${
+          photos.length ? "min-h-20 py-4" : "min-h-52 py-8"
+        } ${
+          dragging && !locked
+            ? "bg-ultramarine/30 text-moon"
+            : `bg-deep/45 ${error ? "text-star" : "text-cyan/70"} ${locked ? "" : "hover:bg-deep/70 hover:text-cyan"}`
+        }`}
+      >
+        {room > 0 && <DashedEdge />}
+        <DropPrompt
+          preparing={preparing}
+          dragging={dragging}
+          added={photos.length}
+          room={room}
+        />
+        {/* Covers the whole box, so tapping or dropping anywhere works. It is
+            never `disabled`, which would lose keyboard focus. */}
         <input
           ref={inputRef}
           id="photos"
           type="file"
           accept="image/*"
           multiple
-          disabled={preparing}
+          aria-disabled={locked}
           aria-invalid={Boolean(error)}
           aria-describedby="photos-hint photos-problems"
-          className="absolute inset-0 cursor-pointer opacity-0 disabled:cursor-wait"
+          className={`absolute inset-0 size-full scroll-mt-32 opacity-0 ${
+            preparing
+              ? "cursor-wait"
+              : locked
+                ? "cursor-default"
+                : "cursor-pointer file:cursor-pointer"
+          }`}
+          onClick={(event) => {
+            if (locked) event.preventDefault();
+          }}
+          onDragEnter={() => setDragging(true)}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(event) => {
+            setDragging(false);
+            if (locked) event.preventDefault();
+          }}
           onChange={(event) => {
             const files = Array.from(event.target.files ?? []);
             // Lets the same photo be chosen again after removing it.
@@ -93,6 +143,7 @@ export default function PhotoPicker({
 
       <div id="photos-problems" role="status">
         {preparing && <span className="sr-only">Preparing photos…</span>}
+        {room === 0 && <span className="sr-only">{fullMessage}</span>}
         {messages.map((message) => (
           <FieldError key={message}>{message}</FieldError>
         ))}

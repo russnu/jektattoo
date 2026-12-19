@@ -44,7 +44,7 @@ export const sections = [
 export const bookingSteps = [
   {
     title: "Inquire",
-    body: "Send your idea, placement, size and reference images through the inquiry form.",
+    body: "Send your idea, placement, size and reference images on Instagram or through the inquiry form.",
   },
   {
     title: "Review and quote",

@@ -92,6 +92,29 @@ export const HERO_QUERY = defineQuery(`
   }
 `);
 
+export const INQUIRE_PIECE_QUERY = defineQuery(`
+  coalesce(
+    *[_id == "siteSettings"][0].inquirePiece->,
+    *[
+      _type == "portfolioItem"
+      && defined(images[0].asset)
+      && _id != *[_id == "siteSettings"][0].heroPiece._ref
+    ] | order(coalesce(date, _createdAt) desc)[0]
+  ){
+    title,
+    "image": coalesce(
+      images[asset->metadata.hasAlpha == true && asset->metadata.isOpaque != true][0],
+      images[0]
+    ){
+      alt,
+      asset,
+      crop,
+      hotspot,
+      "isCutout": asset->metadata.hasAlpha == true && asset->metadata.isOpaque != true
+    }
+  }
+`);
+
 export const PIECE_QUERY = defineQuery(`
   *[_type == "portfolioItem" && slug.current == $slug][0]{
     title,

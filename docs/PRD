@@ -18,7 +18,7 @@ The website should provide a cohesive customer experience while delegating busin
 - **Public Portfolio:** Showcase tattoo designs, styles, featured works, and individual portfolio entries.
 - **Artist Information:** Present the artist's biography, location, social links, and contact information.
 - **Services & Pricing:** Display available tattoo services, descriptions, estimated durations, and starting prices where applicable.
-- **Inquiry Submission:** Collect tattoo requirements, client information, and reference images through an integrated inquiry form.
+- **Inquiry Submission:** Invite clients to message the artist on Instagram first, and collect tattoo requirements, client information, and reference images through an integrated inquiry form as the alternative.
 - **FAQ & Aftercare:** Provide information about booking policies, preparation, and post-tattoo care.
 - **Content Management:** Allow the artist to manage portfolio entries, services, artist information, and other website content through Sanity CMS.
 - **Appointment Coordination:** Support the manual coordination of appointment dates and times through Google Calendar.
@@ -53,12 +53,12 @@ Features may be reconsidered if future business requirements justify additional 
   - Redirect legacy addresses permanently: `/gallery` → `/work`, `/about` → `/artist`, `/contact` → `/artist#contact`, `/services` → `/booking`.
   - Display consistent branding, navigation, and footer elements. Every navigation and footer link must resolve to a real page or external profile.
   - Include prominent inquiry calls-to-action, reachable within one tap on every page (a pinned inquire bar on mobile).
-  - Label calls-to-action "Inquire" or "Start an inquiry"; never "Book now", because an inquiry does not create an appointment.
+  - Label calls-to-action "Inquire" or "Start an inquiry", and "Message on Instagram" on the Inquire page; never "Book now", because an inquiry does not create an appointment.
   - Support responsive layouts across mobile, tablet, and desktop.
   - Provide appropriate page metadata and social sharing previews.
 - **Acceptance Criteria:**
   - Visitors can navigate between all public pages.
-  - Inquiry calls-to-action direct visitors to the inquiry form.
+  - Inquiry calls-to-action direct visitors to the Inquire page, which offers Instagram first and the inquiry form second.
   - Navigation remains usable across supported screen sizes.
   - Public pages display their respective content and metadata.
 
@@ -95,17 +95,21 @@ Features may be reconsidered if future business requirements justify additional 
   - Services display their applicable pricing and descriptions.
   - Unpublished or unavailable content is handled appropriately.
 
-### 3.4 Tattoo Inquiry Form
+### 3.4 Tattoo Inquiries
 
-- **Description:** Collect structured tattoo requests from prospective clients through the website's own inquiry form. Full design: `docs/superpowers/specs/2026-12-19-inquiry-form-design.md`.
+- **Description:** Let prospective clients message the artist on Instagram, the preferred route, or send a structured request through the website's own inquiry form. Full design: `docs/superpowers/specs/2026-12-19-inquiry-form-design.md`.
 - **Requirements:**
   - Provide a prominent inquiry entry point.
+  - Present Instagram first on the Inquire page, in its own section above the form: the Instagram logo, a short heading, what to send (idea, placement, rough size, reference photos), a "Message on Instagram" button and the artist's handle.
+  - Open a chat with the artist (`ig.me/m/<handle>`), using the Instagram link in Sanity.
+  - Separate the two routes with a quiet line, "Or send an inquiry through the form". Without an Instagram link in Sanity, show only the form.
   - Build the form into the website; visitors never leave the site or sign in to send it.
   - Collect relevant information, including:
     - Name
     - Email
     - Optional phone number
-    - Tattoo concept or idea
+    - Optional Instagram handle
+    - Tattoo idea, with any preferences or questions (one field; there is no separate message field)
     - Optional preferred tattoo style
     - Body placement
     - Approximate size
@@ -114,16 +118,15 @@ Features may be reconsidered if future business requirements justify additional 
     - Optional photos, up to four (references or the placement)
     - Confirmation that the client is 18 or older
     - Consent to use their details for the inquiry
-  - Do not ask for an Instagram handle.
   - Validate required fields in the browser and again on the server.
   - Save each inquiry as a row in the artist's Google Sheet, and email the artist with the photos attached and replies addressed to the client. Photos are kept only in the email.
   - Confirm that an inquiry was sent only after its row is saved.
   - Reduce spam with a hidden trap field and rate limiting.
-  - Offer Instagram below the form for quick questions.
   - Ensure the form remains usable on mobile devices.
   - Present the form on a dedicated Inquire page (`/inquire`), alongside a short "before you start" checklist (reference images, a photo of the placement, rough size and budget) and a "what happens next" sequence that states an inquiry is not a booking.
   - If sending fails, keep the visitor's answers on screen and show the artist's email and Instagram as fallbacks.
 - **Acceptance Criteria:**
+  - The Instagram button opens a chat with the artist on phones and desktop.
   - Visitors can access and submit the inquiry form.
   - Required information is validated before submission.
   - Up to four photos can be sent, shrunk in the browser to fit the hosting request limit.
@@ -134,7 +137,8 @@ Features may be reconsidered if future business requirements justify additional 
 
 - **Description:** Allow the artist to review inquiries and communicate with prospective clients through familiar communication channels.
 - **Requirements:**
-  - Use the artist's Google Sheet as the inquiry list, with a status the artist updates: New, Replied, Deposit sent, Confirmed or Declined.
+  - Instagram inquiries stay in the artist's Instagram messages; they do not reach the Google Sheet or go through the form's age and consent checks.
+  - Use the artist's Google Sheet as the list of form inquiries, with a status the artist updates: New, Replied, Deposit sent, Confirmed or Declined.
   - Use Gmail or existing communication channels for discussions.
   - The artist reviews requests before providing quotations or confirming appointments.
   - Communication may take place through email, Instagram, WhatsApp, or Messenger.
@@ -407,7 +411,7 @@ There is no centralized application database.
 - **Booking:** services with descriptions, estimated durations and starting prices ("From ₱X", with a note that final quotes depend on size, placement and detail); the four-step booking process; deposit and cancellation policies; and the FAQ as an accordion.
 - **Artist:** portrait, biography, studio location with a map link, email and social links. Replaces the separate About and Contact pages.
 - **Aftercare:** time-ordered care instructions, readable on a phone as a standalone link the artist sends after a session.
-- **Inquire:** checklist, "what happens next" sequence, the inquiry form in the site's own design, an Instagram link for quick questions, and an email fallback.
+- **Inquire:** checklist, "what happens next" sequence, an Instagram section first, then an "or" divider, the inquiry form in the site's own design, and an email fallback.
 - **Not found:** a branded 404 linking to Work and Home.
 
 ### Homepage Structure
@@ -534,7 +538,7 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - The artist will verify deposits before confirming appointments.
 - The artist will provide the initial website content, portfolio images, service information, and business details.
 - Sanity will be the primary source of truth for public website content.
-- The Google Sheet will be the primary source of truth for submitted inquiries.
+- The Google Sheet will be the primary source of truth for inquiries submitted through the form.
 
 ### Open Questions
 

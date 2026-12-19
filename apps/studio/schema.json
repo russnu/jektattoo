@@ -643,6 +643,14 @@
         },
         "optional": true
       },
+      "inquirePiece": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "portfolioItem.reference"
+        },
+        "optional": true
+      },
       "tagline": {
         "type": "objectAttribute",
         "value": {

@@ -14,14 +14,13 @@ const HEADERS = [
   "Style",
   "Budget",
   "Preferred dates",
-  "Message",
   "Photos",
   "Alert",
   "Notes",
 ];
 
 // Column numbers start at 1 in Google Sheets, not 0.
-const COLUMN = { reference: 2, status: 3, alert: 16 };
+const COLUMN = { reference: 2, status: 3, alert: 15 };
 
 const STATUSES = ["New", "Replied", "Deposit sent", "Confirmed", "Declined"];
 const MAX_PER_VISITOR_PER_HOUR = 5;
@@ -107,7 +106,6 @@ function addRow(sheet, { submissionId, inquiry, photos = [] }) {
     asText(inquiry.style),
     asText(inquiry.budget),
     asText(inquiry.dates),
-    asText(inquiry.message),
     photos.length,
     "Email failed", // Becomes "Sent" once the email goes out.
     "",
@@ -189,7 +187,6 @@ function answers(inquiry) {
     ["Style", inquiry.style],
     ["Budget", inquiry.budget],
     ["Preferred dates", inquiry.dates],
-    ["Message", inquiry.message],
   ].map(([label, value]) => [label, value || "Not given"]);
 }
 

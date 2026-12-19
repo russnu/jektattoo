@@ -25,7 +25,6 @@ test("accepts an inquiry with only the required fields", () => {
   assert.deepEqual(errors, {});
   assert.equal(fields.name, "Ana Cruz");
   assert.equal(fields.instagram, "");
-  assert.equal(fields.message, "");
 });
 
 test("reports each missing required field on its own", () => {
@@ -44,15 +43,13 @@ test("checks that the email can be replied to", () => {
   assert.deepEqual(check({ email: "ana+tattoo@email.com.ph" }).errors, {});
 });
 
-test("keeps line breaks only in the long fields", () => {
+test("keeps line breaks only in the idea", () => {
   const { fields } = check({
     name: "Ana\r\nCruz",
     idea: "A moon\r\nwith peonies",
-    message: "Hi\r\nthere",
   });
   assert.equal(fields.name, "Ana Cruz");
   assert.equal(fields.idea, "A moon\nwith peonies");
-  assert.equal(fields.message, "Hi\nthere");
 });
 
 test("limits the length of each field", () => {

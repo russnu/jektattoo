@@ -27,6 +27,18 @@ from this account.
    - `INQUIRY_SCRIPT_URL`: the `/exec` address
    - `INQUIRY_SCRIPT_SECRET`: the same value as `SECRET`
 
+## Test the script
+
+In the Google editor, choose `testInquiry` and click **Run**. It adds a sample
+inquiry to the Sheet, checks that every answer is in the right column and emails
+the artist. Look for "Passed" in the execution log, check the email, then delete
+the test row.
+
+It runs the code saved in the editor, not the live version, and sends no photos.
+After deploying, also send an inquiry with a photo from the website.
+
+Each run counts towards the inquiry limits.
+
 ## Change the script
 
 1. Edit `Code.js` here and run `pnpm test`.
@@ -39,7 +51,7 @@ Saving alone does not update the live script.
 ## Keep in mind
 
 - Never share the Sheet publicly. It holds clients' personal details.
-- Don't move, add or remove columns A to Q. The script relies on their order.
+- Don't move, add or remove columns A to P. The script relies on their order.
 - Only change the **Status** and **Notes** columns by hand.
 - Photos are only in the emails. If **Alert** says "Email failed", ask the
   client to send their photos again.
