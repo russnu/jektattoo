@@ -30,6 +30,10 @@ export type WorkAsset = {
   title?: string;
   style?: string;
   placement?: string;
+  /** CSS object-position that keeps the hotspot in view. */
+  position?: string;
+  /** The piece's own page. */
+  href?: string;
 };
 
 export const assets = {

@@ -15,7 +15,7 @@ type CutoutProps = {
   className?: string;
 };
 
-const PIECES = [
+export const PIECES = [
   "M200 22c96 8 164 86 158 196-5 100 34 176-26 236-58 54-176 48-238 0-62-50-56-148-46-232C60 120 108 14 200 22Z",
   "M212 30c106-8 168 108 130 218-28 82 22 168-58 218-78 50-196 14-226-74-24-78 30-132 22-210-8-88 40-144 132-152Z",
   "M194 12c70 0 106 70 98 150-7 70 48 128 30 216-18 90-80 116-140 110-70-8-110-74-92-158 14-62-12-128 8-198 16-70 46-120 96-120Z",
@@ -44,7 +44,10 @@ export default function Cutout({
 
   if (asset.src) {
     return (
-      <div className={`relative w-full ${className || ""}`} style={{ aspectRatio: ratio }}>
+      <div
+        className={`relative w-full ${className || ""}`}
+        style={{ aspectRatio: ratio }}
+      >
         <Image
           src={asset.src}
           alt={asset.alt}
@@ -67,7 +70,11 @@ export default function Cutout({
       className={`fade-in relative w-full ${className || ""}`}
       style={{ aspectRatio: ratio }}
     >
-      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" className="absolute inset-0 size-full overflow-visible">
+      <svg
+        viewBox="0 0 400 500"
+        preserveAspectRatio="xMidYMax meet"
+        className="absolute inset-0 size-full overflow-visible"
+      >
         <defs>
           <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0.3" y2="1">
             <stop offset="0" stopColor="var(--ultramarine)" />
@@ -78,9 +85,18 @@ export default function Cutout({
             <path d={shape} />
           </clipPath>
         </defs>
-        <path d={shape} fill={`url(#${id}-fill)`} style={{ filter: "drop-shadow(0 30px 36px rgb(3 6 24 / 0.55))" }} />
+        <path
+          d={shape}
+          fill={`url(#${id}-fill)`}
+          style={{ filter: "drop-shadow(0 30px 36px rgb(3 6 24 / 0.55))" }}
+        />
         {/* Painted hatching inside the silhouette. */}
-        <g clipPath={`url(#${id}-clip)`} fill="none" strokeLinecap="round" opacity="0.5">
+        <g
+          clipPath={`url(#${id}-clip)`}
+          fill="none"
+          strokeLinecap="round"
+          opacity="0.5"
+        >
           {Array.from({ length: 9 }, (_, i) => (
             <path
               key={i}
@@ -91,18 +107,41 @@ export default function Cutout({
             />
           ))}
         </g>
-        <path d={shape} fill="none" stroke="var(--cyan)" strokeWidth="1.5" strokeDasharray="2 7" strokeLinecap="round" opacity="0.8" />
+        <path
+          d={shape}
+          fill="none"
+          stroke="var(--cyan)"
+          strokeWidth="1.5"
+          strokeDasharray="2 7"
+          strokeLinecap="round"
+          opacity="0.8"
+        />
         {kind === "piece" && (
-          <g transform="translate(200 230)" fill="none" stroke="var(--moon)" strokeWidth="2" strokeLinecap="round" opacity="0.85">
+          <g
+            transform="translate(200 230)"
+            fill="none"
+            stroke="var(--moon)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity="0.85"
+          >
             <path d="M18-52a56 56 0 1 0 34 92 46 46 0 1 1-34-92Z" />
-            <path d="M-6-14c.5 7 4 10.5 11 11-7 .5-10.5 4-11 11-.5-7-4-10.5-11-11 7-.5 10.5-4 11-11Z" fill="var(--moon)" stroke="none" />
+            <path
+              d="M-6-14c.5 7 4 10.5 11 11-7 .5-10.5 4-11 11-.5-7-4-10.5-11-11 7-.5 10.5-4 11-11Z"
+              fill="var(--moon)"
+              stroke="none"
+            />
           </g>
         )}
       </svg>
       {label && (
         <span className="absolute inset-x-0 bottom-[6%] flex justify-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-midnight/70 px-3 py-1.5 text-[0.75rem] tracking-[0.02em] text-mist">
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-2.5 fill-moon">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-2.5 fill-moon"
+            >
               <path d="M12 0c.7 6.4 5 11 12 12-7 1-11.3 5.6-12 12-.7-6.4-5-11-12-12C7 11 11.3 6.4 12 0Z" />
             </svg>
             {label}

@@ -80,11 +80,102 @@ export type Service = {
   startingPrice?: number;
 };
 
+export type TattooStyle = {
+  _id: string;
+  _type: "tattooStyle";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  description?: string;
+  slug?: Slug;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
+export type PortfolioItemReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "portfolioItem";
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type SiteSettings = {
+  _id: string;
+  _type: "siteSettings";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  siteName?: string;
+  headline?: string;
+  heroPiece?: PortfolioItemReference;
+  tagline?: string;
+  logo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  favicon?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  email?: string;
+  location?: {
+    city?: string;
+    address?: string;
+    mapUrl?: string;
+  };
+  bookingPolicies?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  footerText?: string;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
 };
 
 export type TattooStyleReference = {
@@ -122,64 +213,6 @@ export type PortfolioItem = {
   tags?: Array<string>;
   date?: string;
   featured?: boolean;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
-};
-
-export type TattooStyle = {
-  _id: string;
-  _type: "tattooStyle";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  description?: string;
-  slug?: Slug;
-};
-
-export type SiteSettings = {
-  _id: string;
-  _type: "siteSettings";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  siteName?: string;
-  headline?: string;
-  tagline?: string;
-  logo?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  email?: string;
-  location?: {
-    city?: string;
-    address?: string;
-    mapUrl?: string;
-  };
-  footerText?: string;
 };
 
 export type Artist = {
@@ -363,14 +396,15 @@ export type AllSanitySchemaTypes =
   | Aftercare
   | Faq
   | Service
+  | TattooStyle
+  | Slug
+  | PortfolioItemReference
   | SanityImageAssetReference
-  | TattooStyleReference
-  | PortfolioItem
+  | SiteSettings
   | SanityImageCrop
   | SanityImageHotspot
-  | Slug
-  | TattooStyle
-  | SiteSettings
+  | TattooStyleReference
+  | PortfolioItem
   | Artist
   | SanityReleaseMetadata
   | SystemRelease
@@ -385,10 +419,11 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: PORTFOLIO_QUERY
-// Query: *[_type == "portfolioItem" && defined(images[0].asset)]    | order(coalesce(date, _createdAt) desc) {      _id,      title,      placement,      "styles": style[]->name,      "cover": images[0]{        alt,        asset,        crop,        hotspot,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height,        "hasAlpha": asset->metadata.hasAlpha      }    }
+// Query: *[_type == "portfolioItem" && defined(images[0].asset)]    | order(coalesce(date, _createdAt) desc) {      _id,      title,      "slug": slug.current,      placement,      "styles": style[]->name,      "cover": images[0]{        alt,        asset,        crop,        hotspot,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height,        "hasAlpha": asset->metadata.hasAlpha      }    }
 export type PORTFOLIO_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
+  slug: string | null;
   placement:
     | "Arm"
     | "Back"
@@ -413,7 +448,7 @@ export type PORTFOLIO_QUERY_RESULT = Array<{
 
 // Source: ../web/src/sanity/queries.ts
 // Variable: SITE_QUERY
-// Query: {  "settings": *[_id == "siteSettings"][0]{    siteName,    headline,    tagline,    logo{      asset,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height    },    email,    location{ city, address, mapUrl },    footerText  },  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }}
+// Query: {  "settings": *[_id == "siteSettings"][0]{    siteName,    headline,    tagline,    logo{      asset,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height    },    favicon{ asset, crop, hotspot },    email,    location{ city, address, mapUrl },    footerText  },  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }}
 export type SITE_QUERY_RESULT = {
   settings:
     | {
@@ -421,6 +456,7 @@ export type SITE_QUERY_RESULT = {
         headline: null;
         tagline: null;
         logo: null;
+        favicon: null;
         email: null;
         location: null;
         footerText: null;
@@ -433,6 +469,11 @@ export type SITE_QUERY_RESULT = {
           asset: SanityImageAssetReference | null;
           width: number | null;
           height: number | null;
+        } | null;
+        favicon: {
+          asset: SanityImageAssetReference | null;
+          crop: SanityImageCrop | null;
+          hotspot: SanityImageHotspot | null;
         } | null;
         email: string | null;
         location: {
@@ -497,12 +538,146 @@ export type ARTIST_QUERY_RESULT =
     }
   | null;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: SERVICES_QUERY
+// Query: *[_type == "service"] | order(coalesce(startingPrice, 9999999) asc, name asc){    _id, name, description, startingPrice  }
+export type SERVICES_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  description: string | null;
+  startingPrice: number | null;
+}>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: BOOKING_QUERY
+// Query: {  "faqs": *[_type == "faq"] | order(_createdAt asc){ _id, question, answer },  "policies": *[_id == "siteSettings"][0].bookingPolicies}
+export type BOOKING_QUERY_RESULT = {
+  faqs: Array<{
+    _id: string;
+    question: string | null;
+    answer: string | null;
+  }>;
+  policies: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+};
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: AFTERCARE_QUERY
+// Query: *[_type == "aftercare"] | order(_createdAt asc){ _id, title, instructions }
+export type AFTERCARE_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  instructions: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+}>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: TESTIMONIALS_QUERY
+// Query: *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }
+export type TESTIMONIALS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  content: string | null;
+}>;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: HERO_QUERY
+// Query: coalesce(    *[_id == "siteSettings"][0].heroPiece->,    *[_type == "portfolioItem" && defined(images[0].asset)]      | order(coalesce(date, _createdAt) desc)[0]  ){    title,    "slug": slug.current,    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){      alt,      asset,      crop,      hotspot,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hasAlpha": asset->metadata.hasAlpha    }  }
+export type HERO_QUERY_RESULT = {
+  title: string | null;
+  slug: string | null;
+  image: {
+    alt: string | null;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    width: number | null;
+    height: number | null;
+    hasAlpha: boolean | null;
+  } | null;
+} | null;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: PIECE_QUERY
+// Query: *[_type == "portfolioItem" && slug.current == $slug][0]{    title,    description,    placement,    "styles": style[]->name,    "images": images[defined(asset)]{      _key,      alt,      asset,      crop,      hotspot,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hasAlpha": asset->metadata.hasAlpha    }  }
+export type PIECE_QUERY_RESULT = {
+  title: string | null;
+  description: string | null;
+  placement:
+    | "Arm"
+    | "Back"
+    | "Chest"
+    | "Forearm"
+    | "Hand"
+    | "Leg"
+    | "Neck"
+    | "Other"
+    | null;
+  styles: Array<string | null> | null;
+  images: Array<{
+    _key: string;
+    alt: string | null;
+    asset: SanityImageAssetReference;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    width: number | null;
+    height: number | null;
+    hasAlpha: boolean | null;
+  }> | null;
+} | null;
+
+// Source: ../web/src/sanity/queries.ts
+// Variable: PIECE_SLUGS_QUERY
+// Query: *[_type == "portfolioItem" && defined(slug.current)]{ "slug": slug.current }
+export type PIECE_SLUGS_QUERY_RESULT = Array<{
+  slug: string;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
-    '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    headline,\n    tagline,\n    logo{\n      asset,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
+    '\n  *[_type == "portfolioItem" && defined(images[0].asset)]\n    | order(coalesce(date, _createdAt) desc) {\n      _id,\n      title,\n      "slug": slug.current,\n      placement,\n      "styles": style[]->name,\n      "cover": images[0]{\n        alt,\n        asset,\n        crop,\n        hotspot,\n        "width": asset->metadata.dimensions.width,\n        "height": asset->metadata.dimensions.height,\n        "hasAlpha": asset->metadata.hasAlpha\n      }\n    }\n': PORTFOLIO_QUERY_RESULT;
+    '{\n  "settings": *[_id == "siteSettings"][0]{\n    siteName,\n    headline,\n    tagline,\n    logo{\n      asset,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height\n    },\n    favicon{ asset, crop, hotspot },\n    email,\n    location{ city, address, mapUrl },\n    footerText\n  },\n  "social": *[_id == "artist"][0].socialLinks[]{ platform, label, url }\n}': SITE_QUERY_RESULT;
     '\n  *[_id == "artist"][0]{\n    name,\n    bio,\n    "portrait": profileImage{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }': ARTIST_QUERY_RESULT;
+    '\n  *[_type == "service"] | order(coalesce(startingPrice, 9999999) asc, name asc){\n    _id, name, description, startingPrice\n  }\n': SERVICES_QUERY_RESULT;
+    '{\n  "faqs": *[_type == "faq"] | order(_createdAt asc){ _id, question, answer },\n  "policies": *[_id == "siteSettings"][0].bookingPolicies\n}': BOOKING_QUERY_RESULT;
+    '\n  *[_type == "aftercare"] | order(_createdAt asc){ _id, title, instructions }\n': AFTERCARE_QUERY_RESULT;
+    '\n  *[_type == "testimonial"] | order(_createdAt desc)[0...3]{ _id, name, content }\n': TESTIMONIALS_QUERY_RESULT;
+    '\n  coalesce(\n    *[_id == "siteSettings"][0].heroPiece->,\n    *[_type == "portfolioItem" && defined(images[0].asset)]\n      | order(coalesce(date, _createdAt) desc)[0]\n  ){\n    title,\n    "slug": slug.current,\n    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': HERO_QUERY_RESULT;
+    '\n  *[_type == "portfolioItem" && slug.current == $slug][0]{\n    title,\n    description,\n    placement,\n    "styles": style[]->name,\n    "images": images[defined(asset)]{\n      _key,\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': PIECE_QUERY_RESULT;
+    '\n  *[_type == "portfolioItem" && defined(slug.current)]{ "slug": slug.current }\n': PIECE_SLUGS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

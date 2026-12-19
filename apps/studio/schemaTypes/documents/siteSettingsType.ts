@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import {CogIcon} from '@sanity/icons/Cog'
 
 export const siteSettingsType = defineType({
@@ -19,6 +19,15 @@ export const siteSettingsType = defineType({
       validation: (rule) => rule.max(40).warning('Shorter headlines are set larger.'),
     }),
     defineField({
+      name: 'heroPiece',
+      title: 'Featured piece',
+      type: 'reference',
+      to: [{type: 'portfolioItem'}],
+      options: {filter: 'defined(images[0].asset)'},
+      description:
+        'The tattoo beside the headline on the home page. Leave empty to show the newest piece. A transparent PNG in the piece is used first.',
+    }),
+    defineField({
       name: 'tagline',
       type: 'string',
       description: 'One sentence about the studio. Shown on the home page and in search results.',
@@ -29,7 +38,14 @@ export const siteSettingsType = defineType({
       type: 'image',
       description:
         'Symbol shown beside the studio name. Use a light logo on a transparent background, cropped close. Leave empty to show the moon.',
-      options: {accept: 'image/svg+xml,image/png,image/webp'},
+      options: {accept: 'image/svg+xml,image/png,image/webp,image/jpeg'},
+    }),
+    defineField({
+      name: 'favicon',
+      type: 'image',
+      description:
+        'Small icon for browser tabs. Use a simple, square symbol. Leave empty to use the logo.',
+      options: {hotspot: true, accept: 'image/png,image/webp,image/jpeg'},
     }),
     defineField({
       name: 'email',
@@ -54,6 +70,14 @@ export const siteSettingsType = defineType({
           description: 'Google Maps link to the studio',
         }),
       ],
+    }),
+    defineField({
+      name: 'bookingPolicies',
+      title: 'Deposits and policies',
+      type: 'array',
+      of: [defineArrayMember({type: 'block'})],
+      description:
+        'Deposit amount, what it secures, rescheduling and cancellation. Leave empty to hide this section on the Booking page.',
     }),
     defineField({name: 'footerText', type: 'text', rows: 3}),
   ],
