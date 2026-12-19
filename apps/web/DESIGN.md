@@ -223,7 +223,7 @@ The system is lit rather than lifted. Depth comes from radial ultramarine glows 
 
 ### Named Rules
 
-**The Pebble Rule.** Work sits in a pebble with a dotted edge, a photo of the artist sits in an arch, and a cutout on a halo has no frame at all. No rounded-corner cards.
+**The Pebble Rule.** Work in a grid sits in a pebble with a dotted edge, a piece's own page shows its photos whole and unframed, a photo of the artist sits in an arch, and a cutout on a halo has no frame at all. No rounded-corner cards.
 
 ## Components
 
@@ -255,6 +255,18 @@ The reusable composition: a cutout standing in front of a `MoonHalo` (a soft rad
 ### Plate and WorkGrid (signature)
 
 One piece of work as a plate in the atlas, in one of the three pebbles. Photos fill the frame (`object-cover`) with a faint indigo tint gathered at the edges, never over the middle of the piece; `cutout` items float on an indigo field with an ultramarine glow and break out of its top edge by 10 percent. Each plate carries a caption: title in Gloock 1.25rem with style and placement in a mist caption, or "Title and style to come" in cyan. `WorkGrid` hangs plates in the salon placements described under Layout, adds a twinkling star beside every fourth plate, and lets each plate rise 56px into place as it scrolls in where scroll-driven animation is supported.
+
+### Gallery filters
+
+`GalleryFilters` sits above the work: a row of outlined style pills (44px tall, ink border at 35 percent) over a quieter row of mist placement links. Each row takes one choice. The active option turns moon with a small star, as an outline and never a fill. Styles with the most pieces come first, and only options with pieces are offered; choosing a style resets the placement. Both rows scroll sideways on phones and wrap from lg. The choice lives in the URL (`/gallery?style=realism&placement=leg`), so a view can be shared. A filtered view replaces the salon with one `CollectionGrid` under a title naming the choice, with the style's description from Sanity when there is one.
+
+### PhotoCarousel
+
+A piece with several photos shows them on one swipeable track, whole and never cropped, with square thumbnails below (64px, 80px from lg). The current thumbnail has a moon border; the others sit at 60 percent opacity. The first photo sets the frame, and from lg its height is limited so the thumbnails stay on screen. A single photo has no controls.
+
+### Related pieces
+
+The row under a piece shows up to four others under a title that is true of all of them: "More in Fine Line" for a shared style, else "More on the leg" for a shared placement, else "More from the gallery". A short row stays short; it is never filled with unrelated pieces.
 
 ### Placeholders
 

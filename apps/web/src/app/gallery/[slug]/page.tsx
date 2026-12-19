@@ -6,7 +6,13 @@ import Button from "@/components/ui/Button";
 import CollectionGrid from "@/components/ui/CollectionGrid";
 import Container from "@/components/ui/Container";
 import { leadClass, pageTitleClass, titleClass } from "@/lib/typography";
-import { getPiece, getPieceSlugs, getPortfolio } from "@/sanity/portfolio";
+import {
+  getPiece,
+  getPieceSlugs,
+  getPortfolio,
+  getRelated,
+} from "@/sanity/portfolio";
+import PhotoCarousel from "@/components/image/PhotoCarousel";
 
 /** Builds every published piece ahead of time; new ones are built on their first visit. */
 export function generateStaticParams() {
@@ -36,12 +42,7 @@ export default async function Piece({ params }: PageProps<"/gallery/[slug]">) {
   const [piece, work] = await Promise.all([getPiece(slug), getPortfolio()]);
   if (!piece) notFound();
 
-  // The four pieces that follow this one, starting over at the end.
-  const current = work.findIndex((item) => item.href === `/gallery/${slug}`);
-  const more = [
-    ...work.slice(current + 1),
-    ...work.slice(0, Math.max(current, 0)),
-  ].slice(0, 4);
+  const related = getRelated(work, slug);
 
   const details = [
     { label: "Style", value: piece.style },
@@ -55,19 +56,23 @@ export default async function Piece({ params }: PageProps<"/gallery/[slug]">) {
       </Link>
 
       <article className="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-7 lg:space-y-8">
-          {piece.photos.map((photo, i) => (
-            <Image
-              key={photo.key}
-              src={photo.src ?? ""}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              priority={i === 0}
-              sizes="(min-width: 1024px) 56vw, 92vw"
-              className="fade-in h-auto w-full"
-            />
-          ))}
+        <div className="min-w-0 lg:col-span-7">
+          {piece.photos.length > 1 ? (
+            <PhotoCarousel photos={piece.photos} label={piece.title} />
+          ) : (
+            piece.photos.map((photo) => (
+              <Image
+                key={photo.key}
+                src={photo.src ?? ""}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                priority
+                sizes="(min-width: 1024px) 56vw, 92vw"
+                className="fade-in h-auto w-full"
+              />
+            ))
+          )}
         </div>
 
         <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)] lg:col-span-4 lg:col-start-9 lg:self-start">
@@ -96,15 +101,15 @@ export default async function Piece({ params }: PageProps<"/gallery/[slug]">) {
         </div>
       </article>
 
-      {more.length > 0 && (
+      {related.items.length > 0 && (
         <section
           aria-labelledby="more-heading"
           className="mt-28 border-t border-ink/10 pt-14 lg:mt-40 lg:pt-20"
         >
           <h2 id="more-heading" className={titleClass}>
-            More from the gallery
+            {related.title}
           </h2>
-          <CollectionGrid items={more} className="mt-12 lg:mt-16" />
+          <CollectionGrid items={related.items} className="mt-12 lg:mt-16" />
         </section>
       )}
     </Container>

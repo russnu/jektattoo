@@ -7,7 +7,7 @@ export const PORTFOLIO_QUERY = defineQuery(`
       title,
       "slug": slug.current,
       placement,
-      "styles": style[]->name,
+      "styles": style[]->{ name, "slug": slug.current, description },
       "cover": images[0]{
         alt,
         asset,

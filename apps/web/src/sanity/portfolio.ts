@@ -12,15 +12,31 @@ import {
 export async function getPortfolio(): Promise<WorkAsset[]> {
   const { data } = await sanityFetch({ query: PORTFOLIO_QUERY });
 
-  return data.map(({ title, slug, placement, styles, cover }) => ({
-    ...(cover
-      ? toPhoto(cover, title || "Tattoo")
-      : { src: null, alt: title || "Tattoo", kind: "photo" as const }),
-    title: title ?? undefined,
-    style: styles?.filter(Boolean).join(", ") || undefined,
-    placement: placement ?? undefined,
-    href: slug ? `/gallery/${slug}` : undefined,
-  }));
+  return data.map(({ title, slug, placement, styles, cover }) => {
+    // Skips a style that was deleted or has no slug.
+    const workStyles = (styles ?? []).flatMap((style) =>
+      style?.name && style.slug
+        ? [
+            {
+              name: style.name,
+              slug: style.slug,
+              description: style.description ?? undefined,
+            },
+          ]
+        : [],
+    );
+
+    return {
+      ...(cover
+        ? toPhoto(cover, title || "Tattoo")
+        : { src: null, alt: title || "Tattoo", kind: "photo" as const }),
+      title: title ?? undefined,
+      style: workStyles.map((style) => style.name).join(", ") || undefined,
+      styles: workStyles,
+      placement: placement ?? undefined,
+      href: slug ? `/gallery/${slug}` : undefined,
+    };
+  });
 }
 
 /** One piece with all its photos, or null when the slug doesn't exist. */
@@ -78,4 +94,46 @@ export async function getHeroPiece() {
     isPhoto,
     href: data?.slug ? `/gallery/${data.slug}` : undefined,
   };
+}
+
+/** How many pieces the row under a piece shows. */
+const RELATED_COUNT = 4;
+
+/**
+ * The row under a piece, with a title that is true of everything in it:
+ * pieces sharing one style, else the same placement, else the ones that follow.
+ */
+export function getRelated(work: WorkAsset[], slug: string) {
+  const current = work.findIndex((item) => item.href === `/gallery/${slug}`);
+  const piece = work[current];
+  // Every other piece, beginning after this one and starting over at the end.
+  const others = [
+    ...work.slice(current + 1),
+    ...work.slice(0, Math.max(current, 0)),
+  ];
+
+  // A piece can have several styles; use the one with the most other pieces.
+  const [byStyle] = (piece?.styles ?? [])
+    .map((style) => ({
+      title: `More in ${style.name}`,
+      items: others.filter((item) =>
+        item.styles?.some((other) => other.slug === style.slug),
+      ),
+    }))
+    .sort((a, b) => b.items.length - a.items.length);
+
+  // "Other" is not a place, so it can't relate two pieces.
+  const placement = piece?.placement === "Other" ? undefined : piece?.placement;
+  const byPlacement = {
+    title: `More on the ${placement?.toLowerCase()}`,
+    items: placement
+      ? others.filter((item) => item.placement === placement)
+      : [],
+  };
+
+  const { title, items } = [byStyle, byPlacement].find(
+    (match) => match?.items.length,
+  ) ?? { title: "More from the gallery", items: others };
+
+  return { title, items: items.slice(0, RELATED_COUNT) };
 }
