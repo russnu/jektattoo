@@ -97,45 +97,50 @@ Features may be reconsidered if future business requirements justify additional 
 
 ### 3.4 Tattoo Inquiry Form
 
-- **Description:** Collect structured tattoo requests from prospective clients through an embedded Tally form.
+- **Description:** Collect structured tattoo requests from prospective clients through the website's own inquiry form. Full design: `docs/superpowers/specs/2026-12-19-inquiry-form-design.md`.
 - **Requirements:**
   - Provide a prominent inquiry entry point.
-  - Embed or integrate the Tally form within the website.
+  - Build the form into the website; visitors never leave the site or sign in to send it.
   - Collect relevant information, including:
     - Name
     - Email
-    - Phone number
+    - Optional phone number
     - Tattoo concept or idea
-    - Preferred tattoo style
+    - Optional preferred tattoo style
     - Body placement
     - Approximate size
-    - Preferred date
-    - Alternative date
+    - Optional preferred dates
     - Optional budget
-    - Reference images
-    - Additional notes
-  - Provide appropriate required-field validation through Tally.
+    - Optional photos, up to four (references or the placement)
+    - Confirmation that the client is 18 or older
+    - Consent to use their details for the inquiry
+  - Do not ask for an Instagram handle.
+  - Validate required fields in the browser and again on the server.
+  - Save each inquiry as a row in the artist's Google Sheet, and email the artist with the photos attached and replies addressed to the client. Photos are kept only in the email.
+  - Confirm that an inquiry was sent only after its row is saved.
+  - Reduce spam with a hidden trap field and rate limiting.
+  - Offer Instagram below the form for quick questions.
   - Ensure the form remains usable on mobile devices.
   - Present the form on a dedicated Inquire page (`/inquire`), alongside a short "before you start" checklist (reference images, a photo of the placement, rough size and budget) and a "what happens next" sequence that states an inquiry is not a booking.
-  - Show the artist's email as a fallback if the embedded form fails to load.
+  - If sending fails, keep the visitor's answers on screen and show the artist's email and Instagram as fallbacks.
 - **Acceptance Criteria:**
   - Visitors can access and submit the inquiry form.
   - Required information is validated before submission.
-  - Reference image uploads are supported according to Tally's configured limits.
-  - Submitted inquiries are stored and accessible through Tally.
-  - The artist receives inquiry notifications through the configured notification channel.
+  - Up to four photos can be sent, shrunk in the browser to fit the hosting request limit.
+  - Submitted inquiry details are stored in the artist's Google Sheet; photos arrive in the email.
+  - The artist receives an email for each inquiry, and replying to it writes to the client.
 
 ### 3.5 Inquiry Handling & Communication
 
 - **Description:** Allow the artist to review inquiries and communicate with prospective clients through familiar communication channels.
 - **Requirements:**
-  - Use Tally as the inquiry collection service.
+  - Use the artist's Google Sheet as the inquiry list, with a status the artist updates: New, Replied, Deposit sent, Confirmed or Declined.
   - Use Gmail or existing communication channels for discussions.
   - The artist reviews requests before providing quotations or confirming appointments.
   - Communication may take place through email, Instagram, WhatsApp, or Messenger.
   - Do not implement custom messaging functionality.
 - **Acceptance Criteria:**
-  - The artist can access submitted inquiry information through Tally.
+  - The artist can access submitted inquiry information by email and in the Google Sheet.
   - The artist can contact clients using their provided contact information.
   - An inquiry does not automatically create an appointment.
   - The artist retains control over whether to accept or decline a request.
@@ -264,7 +269,7 @@ The artist will maintain accounts for:
 - Gmail / Google Workspace — Client communication.
 - Google Calendar — Appointment scheduling.
 - PayMongo — Payment requests and transaction monitoring.
-- Tally — Inquiry submissions and responses.
+- Google Sheets — Inquiry list (same Google account).
 
 No custom application authentication or role-based access control is required initially.
 
@@ -272,13 +277,13 @@ No custom application authentication or role-based access control is required in
 
 - **Frontend:** Next.js, React, TypeScript.
 - **Styling:** Tailwind CSS.
-- **Backend:** None initially. Use Next.js primarily as the frontend framework, with its rendering, routing, and image optimization capabilities.
+- **Backend:** No separate backend. Next.js handles rendering, routing and image optimization, plus one server-side step that validates and forwards inquiries.
 - **Database:** None. External services act as the source of truth for their respective data.
 - **Authentication:** No custom authentication. Administrative access is handled through the authentication mechanisms of individual third-party platforms.
 - **Storage:** Sanity image storage and CDN.
 - **Deployment:** Vercel.
 - **CMS:** Sanity.
-- **Inquiry:** Tally.
+- **Inquiry:** Custom form in Next.js with a Google Apps Script attached to a Google Sheet.
 - **Communication:** Gmail / Google Workspace.
 - **Scheduling:** Google Calendar.
 - **Payments:** PayMongo Payment Links.
@@ -297,7 +302,7 @@ No custom application authentication or role-based access control is required in
 
 - **Public Website:** Displays artist information, portfolio, services, FAQs, aftercare, and inquiry entry points.
 - **Sanity CMS:** Stores and manages public website content and portfolio images.
-- **Tally:** Collects tattoo inquiries and reference images.
+- **Google Apps Script and Sheets:** Receives inquiries from the website, stores their details, and emails the artist with any photos attached.
 - **Gmail:** Handles customer communication and appointment correspondence.
 - **Google Calendar:** Stores and manages agreed appointment schedules.
 - **PayMongo:** Processes deposits and manages payment transactions.
@@ -311,7 +316,7 @@ Artist → Sanity CMS → Next.js Website → Public Visitors
 
 **Inquiry**
 
-Visitor → Website → Tally → Artist Notification → Artist Review
+Visitor → Website Form → Next.js Server → Google Apps Script → Google Sheet → Email to Artist → Artist Review
 
 **Communication**
 
@@ -343,7 +348,7 @@ Sanity manages the following content entities:
 
 Operational records remain within their respective external services:
 
-- Inquiry submissions — Tally
+- Inquiry submissions — Google Sheets, with photos in Gmail
 - Email conversations — Gmail
 - Appointments — Google Calendar
 - Transactions — PayMongo
@@ -353,7 +358,7 @@ There is no centralized application database.
 ### Integrations
 
 - **Sanity:** Content querying, management, and image delivery.
-- **Tally:** Embedded inquiry form and submission handling.
+- **Google Apps Script:** Inquiry storage in Sheets, and email alerts with photos through Gmail.
 - **Google Workspace:** Business email and Google Calendar.
 - **PayMongo:** Hosted payment links and payment processing.
 - **Vercel:** Hosting and deployment.
@@ -402,7 +407,7 @@ There is no centralized application database.
 - **Booking:** services with descriptions, estimated durations and starting prices ("From ₱X", with a note that final quotes depend on size, placement and detail); the four-step booking process; deposit and cancellation policies; and the FAQ as an accordion.
 - **Artist:** portrait, biography, studio location with a map link, email and social links. Replaces the separate About and Contact pages.
 - **Aftercare:** time-ordered care instructions, readable on a phone as a standalone link the artist sends after a session.
-- **Inquire:** checklist, "what happens next" sequence, the embedded Tally form styled to match the site, and an email fallback.
+- **Inquire:** checklist, "what happens next" sequence, the inquiry form in the site's own design, an Instagram link for quick questions, and an email fallback.
 - **Not found:** a branded 404 linking to Work and Home.
 
 ### Homepage Structure
@@ -427,7 +432,7 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - Service and starting-price rows.
 - Numbered booking-process steps.
 - FAQ accordion.
-- Inquiry form frame for the Tally embed.
+- Inquiry form with photo picker and sending, sent, invalid and failed states.
 - Footer with sections, social links and contact details.
 - Reusable primary and secondary buttons, typography and layout components.
 
@@ -448,7 +453,7 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - Motion only responds to visitor actions: photos fade in once loaded, hover states change colour and scrims, the menu and FAQ open with short transitions. Nothing animates on its own, and reduced-motion preferences make all changes instant.
 - Prioritize tattoo photography over decorative graphics; nothing is overlaid on the tattoo itself.
 - Maintain clear visual hierarchy and readable content.
-- Ensure the website feels cohesive even when embedded third-party services are used; style the inquiry experience to blend naturally with the website.
+- Style the inquiry form as a natural part of the website.
 - Loading, empty and error states use plain sentences and always offer the email fallback.
 
 ### References
@@ -468,7 +473,7 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - Use official integration mechanisms provided by third-party services.
 - Rely on the respective platforms' authentication and access controls.
 - Avoid collecting unnecessary personal information.
-- Ensure inquiry information and uploaded reference images are handled according to the selected service's privacy and access settings.
+- Keep the inquiry Sheet private to the artist's Google account, and keep inquiry contents out of logs.
 
 ### Performance
 
@@ -494,9 +499,9 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 
 - Handle unavailable external services gracefully.
 - Provide appropriate loading, error, and empty states.
-- Ensure third-party embedded forms remain usable on mobile.
+- Ensure the inquiry form works on mobile, including inside Instagram's built-in browser.
 - Avoid presenting unverified payment or appointment statuses as confirmed.
-- Provide clear fallback contact information if an embedded service becomes unavailable.
+- Provide clear fallback contact information if an inquiry cannot be sent.
 
 ### Maintainability
 
@@ -521,7 +526,7 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 
 ### Assumptions
 
-- The artist has or can create accounts for Sanity, Tally, Google Workspace, and PayMongo.
+- The artist has or can create accounts for Sanity, Google, and PayMongo.
 - The artist has access to a Google Calendar account.
 - The artist will manually review inquiries and communicate with clients.
 - The artist will manually coordinate appointments and create calendar events.
@@ -529,7 +534,7 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - The artist will verify deposits before confirming appointments.
 - The artist will provide the initial website content, portfolio images, service information, and business details.
 - Sanity will be the primary source of truth for public website content.
-- Tally will be the primary source of truth for submitted inquiries.
+- The Google Sheet will be the primary source of truth for submitted inquiries.
 
 ### Open Questions
 
@@ -542,12 +547,17 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - What are the final domain and business email addresses?
 - Which PayMongo payment methods will be enabled?
 - Should the artist have a separate business email for inquiries?
+- How long should inquiries and client photos be kept?
 
 **Resolved (2026-12-17):**
 
 - Testimonials appear only once real client testimonials exist; none are shown at launch otherwise.
-- The inquiry form is embedded in a dedicated Inquire page (`/inquire`).
+- The inquiry form lives on a dedicated Inquire page (`/inquire`).
 - Visual direction and page structure: see Section 7 and `apps/web/DESIGN.md`.
+
+**Resolved (2026-12-19):**
+
+- The inquiry form is custom-built and uses Google Apps Script, replacing Tally. See `docs/superpowers/specs/2026-12-19-inquiry-form-design.md`.
 
 ## 10. Definition of Done
 
@@ -556,7 +566,7 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - Portfolio entries and detail pages retrieve content from Sanity.
 - Artist information, services, FAQs, and aftercare content are manageable through Sanity CMS.
 - Portfolio images are optimized for responsive delivery.
-- Tally inquiry form is integrated and successfully accepts submissions.
+- The inquiry form accepts submissions, and each one reaches the Google Sheet and the artist's inbox.
 - Inquiry submissions and reference image uploads are accessible to the artist.
 - The artist can manage agreed appointments through Google Calendar.
 - PayMongo Payment Links can be generated and used to collect deposits.

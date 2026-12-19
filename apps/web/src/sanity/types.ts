@@ -669,6 +669,11 @@ export type PIECE_SLUGS_QUERY_RESULT = Array<{
   slug: string;
 }>;
 
+// Source: ../web/src/sanity/queries.ts
+// Variable: STYLE_NAMES_QUERY
+// Query: *[_type == "tattooStyle" && defined(name)] | order(name asc).name
+export type STYLE_NAMES_QUERY_RESULT = Array<string>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -682,6 +687,7 @@ declare global {
     '\n  coalesce(\n    *[_id == "siteSettings"][0].heroPiece->,\n    *[_type == "portfolioItem" && defined(images[0].asset)]\n      | order(coalesce(date, _createdAt) desc)[0]\n  ){\n    title,\n    "slug": slug.current,\n    "image": coalesce(images[asset->metadata.hasAlpha == true][0], images[0]){\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': HERO_QUERY_RESULT;
     '\n  *[_type == "portfolioItem" && slug.current == $slug][0]{\n    title,\n    description,\n    placement,\n    "styles": style[]->name,\n    "images": images[defined(asset)]{\n      _key,\n      alt,\n      asset,\n      crop,\n      hotspot,\n      "width": asset->metadata.dimensions.width,\n      "height": asset->metadata.dimensions.height,\n      "hasAlpha": asset->metadata.hasAlpha\n    }\n  }\n': PIECE_QUERY_RESULT;
     '\n  *[_type == "portfolioItem" && defined(slug.current)]{ "slug": slug.current }\n': PIECE_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "tattooStyle" && defined(name)] | order(name asc).name\n': STYLE_NAMES_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

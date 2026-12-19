@@ -282,7 +282,7 @@ Every empty slot is visibly marked as to come, and still looks finished.
 - **Placeholder** (image): indigo-to-midnight field with an ultramarine glow, one dashed cyan spiral, and a moon star with a caption naming the image.
 - **TextPlaceholder:** a cyan caption with a moon star naming the copy to come, above rounded ghost lines (cyan at 14 percent) that hold the measure.
 - **PriceList:** a menu row with dotted cyan leaders ("Services ... from —") and a note that services, durations and starting prices are to come. No prices are invented.
-- **Inquiry form slot:** an arched indigo panel with a 20 percent cyan border, ghost field lines, a dashed drop zone, and a caption naming the Tally form to come, followed by an email fallback.
+- **Inquiry form slot:** an arched indigo panel with a 20 percent cyan border, ghost field lines, a dashed drop zone, and a caption naming the form to come, followed by an email fallback. The custom inquiry form (`docs/superpowers/specs/2026-12-19-inquiry-form-design.md`) will replace it.
 
 ### Sequences
 

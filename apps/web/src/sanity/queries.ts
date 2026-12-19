@@ -114,3 +114,7 @@ export const PIECE_QUERY = defineQuery(`
 export const PIECE_SLUGS_QUERY = defineQuery(`
   *[_type == "portfolioItem" && defined(slug.current)]{ "slug": slug.current }
 `);
+
+export const STYLE_NAMES_QUERY = defineQuery(`
+  *[_type == "tattooStyle" && defined(name)] | order(name asc).name
+`);

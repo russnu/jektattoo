@@ -14,6 +14,7 @@ type ButtonProps = {
   variant?: ButtonVariant;
   /** When set, renders a link styled as a button instead of a `<button>`. */
   href?: string;
+  disabled?: boolean;
 };
 
 const pill =
@@ -28,14 +29,22 @@ const variants: Record<ButtonVariant, string> = {
 function Glyph({ variant }: { variant: ButtonVariant }) {
   if (variant === "primary") {
     return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3 fill-current transition-transform duration-500 ease-out-expo group-hover:rotate-90">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-3 fill-current transition-transform duration-500 ease-out-expo group-hover:rotate-90"
+      >
         <path d="M12 0c.7 6.4 5 11 12 12-7 1-11.3 5.6-12 12-.7-6.4-5-11-12-12C7 11 11.3 6.4 12 0Z" />
       </svg>
     );
   }
   if (variant === "text") {
     return (
-      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 fill-none stroke-current transition-transform duration-300 ease-out-expo group-hover:translate-x-1">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        className="size-3.5 fill-none stroke-current transition-transform duration-300 ease-out-expo group-hover:translate-x-1"
+      >
         <path d="M1 8h13M9 3l5 5-5 5" strokeWidth="1.4" />
       </svg>
     );
@@ -50,6 +59,7 @@ export default function Button({
   onClick,
   variant = "secondary",
   href,
+  disabled,
 }: ButtonProps) {
   const classes = `${variants[variant]} ${variant === "text" ? "group" : ""} ${className || ""}`;
   const content = (
@@ -69,7 +79,12 @@ export default function Button({
   }
 
   return (
-    <button type={type || "button"} className={classes} onClick={onClick}>
+    <button
+      type={type || "button"}
+      className={classes}
+      onClick={onClick}
+      disabled={disabled}
+    >
       {content}
     </button>
   );
