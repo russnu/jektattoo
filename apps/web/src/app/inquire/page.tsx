@@ -15,9 +15,10 @@ import CurveEdge from "@/components/sky/CurveEdge";
 import OrDivider from "@/components/ui/OrDivider";
 
 export const metadata: Metadata = {
-  title: "Start an inquiry",
+  title: "Start a Tattoo Inquiry",
   description:
-    "Tell the artist about your tattoo idea, placement and references.",
+    "Tell the artist at Kuro Tattoo about your tattoo idea, placement and references.",
+  alternates: { canonical: "/inquire" },
 };
 
 const prepare = [

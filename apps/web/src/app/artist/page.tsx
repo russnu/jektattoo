@@ -17,9 +17,10 @@ import Star from "@/components/ui/Star";
 import { leadClass, pageTitleClass, titleClass } from "@/lib/typography";
 
 export const metadata: Metadata = {
-  title: "Artist",
+  title: "Tattoo Artist in Pasig City",
   description:
-    "The artist behind Kuro Tattoo, the studio location and how to get in touch.",
+    "Meet the artist behind Kuro Tattoo, find the studio in Pasig City and get in touch.",
+  alternates: { canonical: "/artist" },
 };
 
 export default async function Artist() {

@@ -13,6 +13,7 @@ import {
   getRelated,
 } from "@/sanity/portfolio";
 import PhotoCarousel from "@/components/image/PhotoCarousel";
+import { getSite } from "@/sanity/site";
 
 /** Builds every published piece ahead of time; new ones are built on their first visit. */
 export function generateStaticParams() {
@@ -23,15 +24,19 @@ export async function generateMetadata({
   params,
 }: PageProps<"/gallery/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const piece = await getPiece(slug);
+  const [piece, site] = await Promise.all([getPiece(slug), getSite()]);
   if (!piece) return {};
 
   return {
     title: piece.title,
-    description: piece.description,
+    description:
+      piece.description ||
+      `${piece.title}, a custom tattoo by ${site.name} in ${site.location.area}.`,
+    alternates: { canonical: `/gallery/${slug}` },
     openGraph: {
-      title: piece.title,
-      description: piece.description,
+      siteName: site.name,
+      type: "article",
+      locale: "en_PH",
       images: piece.shareImage,
     },
   };

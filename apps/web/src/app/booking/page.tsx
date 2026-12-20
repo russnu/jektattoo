@@ -12,9 +12,10 @@ import { getBooking } from "@/sanity/content";
 import { leadClass, titleClass } from "@/lib/typography";
 
 export const metadata: Metadata = {
-  title: "Booking",
+  title: "Tattoo Prices and Booking",
   description:
-    "Services, starting prices, how booking works, deposits and frequently asked questions.",
+    "Tattoo services and starting prices at Kuro Tattoo in Pasig City, plus how booking and deposits work and frequently asked questions.",
+  alternates: { canonical: "/booking" },
 };
 
 export default async function Booking() {
