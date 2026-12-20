@@ -206,7 +206,8 @@ function Sent() {
         Inquiry sent
       </h2>
       <p className="mt-4 leading-relaxed text-mist">
-        This is not a booking yet. The artist will reply by email.
+        Watch your email for the artist's reply. If you shared your Instagram
+        handle, check your message requests too.
       </p>
     </div>
   );
