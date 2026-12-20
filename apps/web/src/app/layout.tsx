@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import MobileInquireBar from "@/components/layout/MobileInquireBar";
 import { getSite } from "@/sanity/site";
 import { SanityLive } from "@/sanity/live";
+import { siteUrl } from "@/lib/url";
 
 const gloock = Gloock({
   variable: "--font-gloock",
@@ -21,8 +22,13 @@ const jost = Jost({
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
   return {
-    title: { default: site.name, template: `%s | ${site.name}` },
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: `${site.name} | Custom Tattoos in ${site.location.area}`,
+      template: `%s | ${site.name}`,
+    },
     description: site.tagline,
+    openGraph: { siteName: site.name, type: "website", locale: "en_PH" },
     icons: { icon: site.icon ?? "/favicon.ico", apple: site.icon },
   };
 }

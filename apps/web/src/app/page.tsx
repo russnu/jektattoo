@@ -27,6 +27,13 @@ import OpeningHeading from "@/components/ui/OpeningHeading";
 
 import Testimonials from "@/components/ui/Testimonials";
 
+import type { Metadata } from "next";
+import StudioJsonLd from "@/components/seo/StudioJsonLd";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 /*
  * Home: five movements. Content slots are placeholders until Sanity is
  * connected. Testimonials join between "How booking works" and the close
@@ -52,6 +59,7 @@ export default async function Home() {
   );
   return (
     <>
+      <StudioJsonLd site={site} />
       {/* 1. Opening: the name set across the sky, a piece standing on the moon. */}
       <section
         aria-labelledby="opening-heading"

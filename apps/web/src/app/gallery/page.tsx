@@ -9,11 +9,11 @@ import { getPortfolio } from "@/sanity/portfolio";
 import GalleryFilters from "@/components/ui/GalleryFilters";
 
 export const metadata: Metadata = {
-  title: "Gallery",
+  title: "Custom Tattoo Gallery",
   description:
-    "Completed custom tattoos by Kuro Tattoo, across styles and placements.",
+    "Browse completed custom tattoos by Kuro Tattoo in Pasig City, across styles and placements.",
+  alternates: { canonical: "/gallery" },
 };
-
 /** The newest pieces hang on the salon wall; placeholders fill it until there are this many. */
 const SALON_PLATES = 10;
 

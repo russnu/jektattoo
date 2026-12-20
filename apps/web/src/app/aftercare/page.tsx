@@ -8,9 +8,10 @@ import { getSite } from "@/sanity/site";
 import { subtitleClass, titleClass } from "@/lib/typography";
 
 export const metadata: Metadata = {
-  title: "Aftercare",
+  title: "Tattoo Aftercare Guide",
   description:
     "How to care for your new tattoo so it heals well and stays sharp.",
+  alternates: { canonical: "/aftercare" },
 };
 
 const phases = [0.25, 0.5, 1] as const;
