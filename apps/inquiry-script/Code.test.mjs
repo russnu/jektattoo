@@ -233,7 +233,7 @@ test("formats the email without letting client text act as HTML", () => {
     },
   });
   const { htmlBody } = emails[0];
-  assert.ok(htmlBody.includes("<p><b>Placement</b><br>inner forearm</p>"));
+  assert.ok(htmlBody.includes(">inner forearm</td>"));
   assert.ok(
     htmlBody.includes(
       'A moon<br>&lt;a href="https://bad.example"&gt;&amp; stars&lt;/a&gt;',

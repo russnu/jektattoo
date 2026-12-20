@@ -161,8 +161,8 @@ function sendAlert(sheet, row, { inquiry, photos = [] }) {
       replyTo: inquiry.email,
       name: `${inquiry.name} via Kuro Tattoo`,
       subject: `New inquiry: ${inquiry.name}, ${inquiry.placement}`,
-      body: alertText(inquiry),
-      htmlBody: alertHtml(inquiry),
+      body: alertText(inquiry, photos.length),
+      htmlBody: alertHtml(inquiry, photos.length),
       attachments: photos.map(({ name, data }) =>
         Utilities.newBlob(Utilities.base64Decode(data), "image/jpeg", name),
       ),
@@ -174,32 +174,89 @@ function sendAlert(sheet, row, { inquiry, photos = [] }) {
   }
 }
 
-/** The client's answers with their labels, in the order the email shows them. */
-function answers(inquiry) {
+/** The client's answers in titled groups, in the order the email shows them. */
+function sections(inquiry) {
   return [
-    ["Name", inquiry.name],
-    ["Email", inquiry.email],
-    ["Phone", inquiry.phone],
-    ["Instagram", inquiry.instagram],
-    ["Idea", inquiry.idea],
-    ["Placement", inquiry.placement],
-    ["Size", inquiry.size],
-    ["Style", inquiry.style],
-    ["Budget", inquiry.budget],
-    ["Preferred dates", inquiry.dates],
-  ].map(([label, value]) => [label, value || "Not given"]);
+    {
+      title: "Tattoo",
+      rows: [
+        ["Idea", inquiry.idea],
+        ["Placement", inquiry.placement],
+        ["Size", inquiry.size],
+        ["Style", inquiry.style],
+      ],
+    },
+    {
+      title: "Booking",
+      rows: [
+        ["Budget", inquiry.budget],
+        ["Preferred dates", inquiry.dates],
+      ],
+    },
+    {
+      title: "Contact",
+      rows: [
+        ["Name", inquiry.name],
+        ["Email", inquiry.email],
+        ["Phone", inquiry.phone],
+        ["Instagram", inquiry.instagram],
+      ],
+    },
+  ];
 }
 
-function alertText(inquiry) {
-  return answers(inquiry)
-    .map(([label, value]) => `${label}: ${value}`)
-    .join("\n\n");
+/** Photos are only in the email, so the artist needs to know to keep them. */
+function photoNote(count) {
+  if (!count) return "No photos were sent.";
+  return `${count} ${count === 1 ? "photo" : "photos"} attached. Keep this email: photos are not saved in the Sheet.`;
 }
 
-function alertHtml(inquiry) {
-  return answers(inquiry)
-    .map(([label, value]) => `<p><b>${label}</b><br>${escapeHtml(value)}</p>`)
+function alertText(inquiry, photoCount) {
+  const groups = sections(inquiry).map(({ title, rows }) => {
+    const lines = rows.map(
+      ([label, value]) => `${label}: ${value || "Not given"}`,
+    );
+    return [title.toUpperCase(), ...lines].join("\n");
+  });
+
+  return [
+    `New inquiry from ${inquiry.name}`,
+    ...groups,
+    photoNote(photoCount),
+    "Reply to this email to answer the client directly.",
+  ].join("\n\n");
+}
+
+/** Styles are inline because many email apps ignore <style> tags. */
+function alertHtml(inquiry, photoCount) {
+  const groups = sections(inquiry)
+    .map(
+      ({ title, rows }) => `
+        <h2 style="margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid #d9dce8;font-size:16px;color:#1d2a6e">${title}</h2>
+        <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse">
+          ${rows.map(([label, value]) => rowHtml(label, value)).join("")}
+        </table>`,
+    )
     .join("");
+
+  return `
+    <div style="max-width:600px;margin:0 auto;padding:24px;background:#ffffff;color:#222222;font-family:Arial,sans-serif;font-size:15px;line-height:1.5">
+      <h1 style="margin:0 0 4px;font-size:22px;line-height:1.3;color:#0a1030">New inquiry from ${escapeHtml(inquiry.name)}</h1>
+      <p style="margin:0;color:#5b6275">Reply to this email to answer the client directly.</p>
+      ${groups}
+      <p style="margin:28px 0 0;padding:12px 16px;background:#f3f4fa;border-left:3px solid #3552b0">${photoNote(photoCount)}</p>
+    </div>`;
+}
+
+function rowHtml(label, value) {
+  const answer = value
+    ? escapeHtml(value)
+    : '<span style="color:#6b7280">Not given</span>';
+
+  return `<tr>
+    <td style="width:130px;padding:6px 12px 6px 0;vertical-align:top;color:#5b6275">${label}</td>
+    <td style="padding:6px 0;vertical-align:top">${answer}</td>
+  </tr>`;
 }
 
 /** Shows what a client typed as text, so it can never act as HTML. */
