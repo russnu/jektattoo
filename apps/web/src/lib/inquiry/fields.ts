@@ -16,7 +16,6 @@ export const limits = {
   style: 100,
   budget: 100,
   dates: 300,
-  message: 3000,
 } as const;
 
 export type FieldName = keyof typeof limits;
@@ -66,12 +65,12 @@ export function validateInquiry(form: FormData) {
   return { fields, errors };
 }
 
-/** Only the two long fields keep their line breaks. */
+/** Only the idea keeps its line breaks. */
 function readText(form: FormData, name: FieldName) {
   const value = form.get(name);
   if (typeof value !== "string") return "";
 
-  return name === "idea" || name === "message"
+  return name === "idea"
     ? value.replace(/\r\n?/g, "\n").trim()
     : value.replace(/\s+/g, " ").trim();
 }

@@ -18,7 +18,7 @@ Prospective clients, mostly on phones and arriving from Instagram, need one plac
 ## Non-goals for this version
 
 - Automatic receipts to clients, unanswered-inquiry reminders, calendar events, payment links.
-- Asking for an Instagram handle, or sending or receiving Instagram messages through code.
+- Sending or receiving Instagram messages through code.
 - A database, accounts, or an admin screen.
 - Saving photos to Google Drive or anywhere else outside the email (owner's decision, 2026-12-19).
 
@@ -46,7 +46,8 @@ The form replaces the placeholder panel on `/inquire`. The "Before you start" an
 | Name | Yes | |
 | Email | Yes | The artist's reply goes here |
 | Phone | No | |
-| Your idea | Yes | Long text |
+| Instagram | No | The client's handle |
+| Describe your idea | Yes | Long text. Also takes preferences, things to avoid and questions, so there is no separate message field |
 | Placement | Yes | Free text **(call)** |
 | Approximate size | Yes | Free text, such as "about 10 cm" **(call)** |
 | Style | No | Styles already in Sanity, plus "Not sure yet" **(call)** |
@@ -57,6 +58,8 @@ The form replaces the placeholder panel on `/inquire`. The "Before you start" an
 | I agree to my details being used for this inquiry | Yes | Checkbox |
 
 The separate alternative-date and additional-notes fields in the old PRD are dropped: preferred dates and the idea field cover them.
+
+**Superseded 2026-12-19:** Instagram is now the preferred route, in its own section above the form, so the link below the button is gone. See `docs/PRD` §3.4. The original decision was:
 
 Below the button: "Just have a quick question? Message me on Instagram". The link uses the Instagram entry in Sanity's social links and stays hidden until one exists **(call)**.
 
@@ -81,7 +84,7 @@ Subject:   New inquiry: Ana Cruz, inner forearm
 
 The body lists the answers; unanswered optional fields say "Not given". Photos are attached.
 
-**Sheet row:** received date, reference, status, name, email, phone, idea, placement, size, style, budget, preferred dates, photo count, alert, notes.
+**Sheet row:** received date, reference, status, name, email, phone, Instagram, idea, placement, size, style, budget, preferred dates, photo count, alert, notes.
 
 - **Status** is a dropdown: New, Replied, Deposit sent, Confirmed, Declined. It starts as New and only the artist changes it.
 - **Alert** is "Sent" or "Email failed" **(call: its own column, so it never overwrites the status)**.

@@ -108,6 +108,18 @@
     );
   }
 
+  /* Scoops a circle out of each corner. Used by AtlasPlate, which sets --corner. */
+  .plate-scoop {
+    --r: calc(var(--corner) * 32 / 41);
+    --cut: transparent var(--r), #000 calc(var(--r) + 0.5px);
+    mask:
+      radial-gradient(circle at 0 0, var(--cut)),
+      radial-gradient(circle at 100% 0, var(--cut)),
+      radial-gradient(circle at 0 100%, var(--cut)),
+      radial-gradient(circle at 100% 100%, var(--cut));
+    mask-composite: intersect;
+  }
+
   /* A link inside reading text. */
   .text-link {
     color: var(--ink);

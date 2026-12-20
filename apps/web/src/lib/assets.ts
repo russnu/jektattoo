@@ -57,7 +57,7 @@ export const assets = {
     height: 1500,
   } satisfies CutoutAsset,
 
-  /** Small cutout beside the inquiry form (a sketch, a machine, a piece). */
+  /** Beside the inquiry form, until a portfolio piece is available. Sets the 4:5 slot. */
   inquire: {
     src: null,
     alt: "",

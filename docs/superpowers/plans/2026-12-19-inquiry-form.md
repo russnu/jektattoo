@@ -14,7 +14,7 @@
 
 - No new packages. Tests use `node:test`, which runs TypeScript directly on the installed Node 24.
 - Files loaded by tests use relative imports ending in `.ts`, not `@/`, because Node does not resolve the alias.
-- Required: name, email, idea, placement, size, 18+ confirmation, consent. Optional: phone, style, budget, preferred dates, photos. Never ask for an Instagram handle.
+- Required: name, email, idea, placement, size, 18+ confirmation, consent. Optional: phone, Instagram handle, style, budget, preferred dates, photos.
 - At most 4 photos, 768 KB each after shrinking (3 MB total), JPEG only once they leave the browser.
 - Calls to action never say "Book now". Nothing implies that an inquiry is a booking.
 - "Inquiry sent" appears only after the script's response body contains `saved: true`.
