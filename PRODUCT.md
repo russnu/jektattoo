@@ -27,7 +27,7 @@ Undecided. The artist's identity, signature styles and approach have not been co
 - Inquiry, alternative → the site's own form, sent through a Google Apps Script to the artist's Google Sheet (inquiry details) and inbox (email alert with photos attached). Design: `docs/superpowers/specs/2026-12-19-inquiry-form-design.md`.
 - Review and conversation → Gmail, Instagram, WhatsApp or Messenger.
 - Appointments → Google Calendar, created manually by the artist after agreeing on a date.
-- Deposits → PayMongo Payment Links (GCash, Maya, cards as enabled), created manually after agreement.
+- Deposits → the artist's own bank or e-wallet, by QR code or transfer. He sends the details personally by email or Instagram after agreement; they never appear on the site or in Sanity.
 - Confirmation → sent manually by the artist via Gmail after verifying the deposit.
 - Content → Sanity (Artist, Portfolio Item, Tattoo Style, Service, FAQ, Aftercare, Testimonial, Social Link, Site Settings). Sanity holds website content only, never operational records.
 - Hosted on Vercel. Studio location: Rosario, Pasig City, Philippines.
@@ -44,7 +44,7 @@ Undecided. The artist's identity, signature styles and approach have not been co
 - Low operating cost and simplicity outweigh features; integrations stay isolated and replaceable.
 - **Terminology (decided):** the portfolio is the "Gallery" (renamed from "Work" 2026-12-18 for a museum feel; /work redirects); FAQ lives inside Booking; there is no separate Contact page.
 - **Inquiry form (decided 2026-12-19):** custom form on `/inquire` with Google Apps Script, replacing Tally.
-- **Open:** how long to keep inquiries and client photos, deposit amount and cancellation/refund policy, whether testimonials ship at launch, final domain and business email, enabled PayMongo methods.
+- **Open:** how long to keep inquiries and client photos, deposit amount and cancellation/refund policy, whether testimonials ship at launch, final domain and business email, which bank and e-wallet QR codes to offer.
 
 ## Brand Commitments
 

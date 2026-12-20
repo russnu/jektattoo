@@ -22,7 +22,7 @@ The website should provide a cohesive customer experience while delegating busin
 - **FAQ & Aftercare:** Provide information about booking policies, preparation, and post-tattoo care.
 - **Content Management:** Allow the artist to manage portfolio entries, services, artist information, and other website content through Sanity CMS.
 - **Appointment Coordination:** Support the manual coordination of appointment dates and times through Google Calendar.
-- **Deposit Collection:** Allow the artist to request deposits through PayMongo Payment Links.
+- **Deposit Collection:** Allow the artist to request deposits by personally sending his bank or e-wallet QR code to the client by email or Instagram.
 - **Confirmation & Communication:** Use Gmail and existing communication channels for appointment coordination and customer correspondence.
 
 ### Out of Scope
@@ -166,34 +166,34 @@ Features may be reconsidered if future business requirements justify additional 
 
 ### 3.7 Deposit & Payment
 
-- **Description:** Provide a professional deposit collection process through PayMongo.
+- **Description:** Let the artist collect deposits directly into his own bank or e-wallet account, without a payment gateway or business registration.
 - **Requirements:**
-  - Use PayMongo Payment Links.
-  - The artist manually creates a payment request after agreeing on appointment details.
-  - Payment requests should indicate the deposit amount and relevant transaction description.
-  - Clients complete payment through PayMongo's hosted payment experience.
-  - Support payment methods made available by the artist's PayMongo account, such as GCash, Maya, and cards.
-  - Do not implement a custom checkout or payment processing backend.
+  - After agreeing on appointment details, the artist personally sends a payment request by email or Instagram.
+  - Each request includes the artist's QR code, the account name the client should see, the deposit amount, the payment deadline, and what the deposit is for.
+  - Use QR codes from the artist's own accounts, such as GCash, Maya, or a traditional bank. Offer an account number for a bank transfer when a client cannot scan a QR code.
+  - The client pays from their own banking or e-wallet app and sends the artist the transfer reference number.
+  - The artist checks that the money has arrived in his own account. A screenshot from the client is not proof of payment.
+  - Do not publish QR codes or account numbers on the website or store them in Sanity.
+  - Do not implement a payment gateway, checkout, or payment processing backend.
 - **Acceptance Criteria:**
-  - The artist can generate and share a PayMongo Payment Link.
-  - Clients can access the hosted payment page.
-  - Successful payments are processed by PayMongo.
-  - Payment confirmations and receipts are handled by PayMongo.
-  - The artist can monitor transactions through the PayMongo dashboard.
+  - The artist can send a complete payment request by email or Instagram.
+  - Clients can pay by QR code or bank transfer without using the website.
+  - Deposits arrive directly in the artist's own account.
+  - The artist can verify each deposit in his bank or e-wallet transaction history.
 
 ### 3.8 Confirmation & Appointment Communication
 
 - **Description:** Provide clear communication after payment and appointment coordination.
 - **Requirements:**
-  - Use PayMongo for payment confirmation and receipts.
+  - The artist personally acknowledges each deposit after verifying it in his bank or e-wallet account.
   - Use Gmail for appointment correspondence and manual confirmations.
   - The artist sends appointment confirmation after verifying the required deposit.
   - Confirmation details may include service description, appointment date, time, deposit status, and location.
 - **Acceptance Criteria:**
-  - Payment confirmation is handled by PayMongo.
+  - The client receives a personal acknowledgement once the deposit is verified.
   - The artist can send appointment confirmation through Gmail.
   - Appointment confirmation is not automatically triggered by an inquiry submission.
-  - The artist can verify payment through the PayMongo dashboard before confirming the appointment.
+  - The artist can verify payment in his bank or e-wallet account before confirming the appointment.
 
 ### 3.9 Content Management System
 
@@ -272,7 +272,7 @@ The artist will maintain accounts for:
 - Sanity — Website content management.
 - Gmail / Google Workspace — Client communication.
 - Google Calendar — Appointment scheduling.
-- PayMongo — Payment requests and transaction monitoring.
+- Bank or e-wallet, such as GCash or Maya — Receiving and verifying deposits.
 - Google Sheets — Inquiry list (same Google account).
 
 No custom application authentication or role-based access control is required initially.
@@ -290,7 +290,7 @@ No custom application authentication or role-based access control is required in
 - **Inquiry:** Custom form in Next.js with a Google Apps Script attached to a Google Sheet.
 - **Communication:** Gmail / Google Workspace.
 - **Scheduling:** Google Calendar.
-- **Payments:** PayMongo Payment Links.
+- **Payments:** None in the application. Deposits go directly to the artist's bank or e-wallet by QR code or transfer.
 - **SEO:** Next.js metadata and sitemap capabilities.
 
 ## 6. Architecture & Data
@@ -309,7 +309,7 @@ No custom application authentication or role-based access control is required in
 - **Google Apps Script and Sheets:** Receives inquiries from the website, stores their details, and emails the artist with any photos attached.
 - **Gmail:** Handles customer communication and appointment correspondence.
 - **Google Calendar:** Stores and manages agreed appointment schedules.
-- **PayMongo:** Processes deposits and manages payment transactions.
+- **Artist's bank or e-wallet:** Receives deposits and keeps the transaction history. Not connected to the website.
 - **Vercel:** Hosts and deploys the Next.js application.
 
 ### Data Flow
@@ -332,11 +332,11 @@ Artist and Client Agree on Schedule → Google Calendar → Appointment Invitati
 
 **Payment**
 
-Artist → PayMongo Payment Link → Client Payment → PayMongo Confirmation / Receipt
+Artist → QR Code by Email or Instagram → Client Pays from Their Own App → Artist's Bank or E-wallet
 
 **Appointment Confirmation**
 
-Artist Verifies Payment → Gmail → Client Receives Appointment Confirmation
+Artist Verifies Payment in His Account → Gmail → Client Receives Appointment Confirmation
 
 ### Data Models
 
@@ -355,7 +355,7 @@ Operational records remain within their respective external services:
 - Inquiry submissions — Google Sheets, with photos in Gmail
 - Email conversations — Gmail
 - Appointments — Google Calendar
-- Transactions — PayMongo
+- Transactions — Artist's bank or e-wallet
 
 There is no centralized application database.
 
@@ -364,7 +364,6 @@ There is no centralized application database.
 - **Sanity:** Content querying, management, and image delivery.
 - **Google Apps Script:** Inquiry storage in Sheets, and email alerts with photos through Gmail.
 - **Google Workspace:** Business email and Google Calendar.
-- **PayMongo:** Hosted payment links and payment processing.
 - **Vercel:** Hosting and deployment.
 
 ### Key Constraints
@@ -421,7 +420,7 @@ Required section order:
 1. Opening: a full-bleed photo of a featured piece, the headline, tagline, Inquire and See the Work.
 2. Recent work: nine featured pieces in the square grid, linking to Work.
 3. The artist: portrait, short biography, location and social links.
-4. How booking works: the four steps (Inquire → Review and quote → Deposit via payment link → Session confirmed) and up to three services with starting prices, linking to Booking.
+4. How booking works: the four steps (Inquire → Review and quote → Deposit by QR code or bank transfer → Session confirmed) and up to three services with starting prices, linking to Booking.
 5. Testimonials — only once real client testimonials exist; never shown with placeholder content.
 6. Closing inquiry call-to-action with the email address as a fallback.
 
@@ -525,16 +524,17 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - The artist should not need technical knowledge to manage website content.
 - The application will rely on external services for inquiry collection, communication, scheduling, and payments.
 - Third-party service availability, pricing, API permissions, and usage limits may affect functionality.
-- PayMongo availability depends on the artist's account eligibility and enabled payment methods.
+- The artist is a freelancer without DTI or BIR registration, so payment options that require a registered business are unavailable.
+- Deposits are subject to the transfer limits and fees of the artist's and client's banks or e-wallets.
 - Instagram integration is not part of the initial implementation.
 
 ### Assumptions
 
-- The artist has or can create accounts for Sanity, Google, and PayMongo.
+- The artist has or can create accounts for Sanity and Google, and a bank or e-wallet account that can receive QR payments.
 - The artist has access to a Google Calendar account.
 - The artist will manually review inquiries and communicate with clients.
 - The artist will manually coordinate appointments and create calendar events.
-- The artist will manually generate and send payment links.
+- The artist will personally send payment QR codes by email or Instagram.
 - The artist will verify deposits before confirming appointments.
 - The artist will provide the initial website content, portfolio images, service information, and business details.
 - Sanity will be the primary source of truth for public website content.
@@ -549,7 +549,7 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - Which services and pricing information should be published?
 - What is the artist's deposit amount and cancellation/refund policy?
 - What are the final domain and business email addresses?
-- Which PayMongo payment methods will be enabled?
+- Which bank and e-wallet QR codes will the artist offer?
 - Should the artist have a separate business email for inquiries?
 - How long should inquiries and client photos be kept?
 
@@ -563,6 +563,10 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 
 - The inquiry form is custom-built and uses Google Apps Script, replacing Tally. See `docs/superpowers/specs/2026-12-19-inquiry-form-design.md`.
 
+**Resolved (2026-12-20):**
+
+- Deposits are paid directly to the artist's bank or e-wallet through QR codes he sends personally, replacing PayMongo Payment Links. PayMongo disables accounts that are not upgraded to a registered business within 30 days. Reconsider a payment gateway if the artist registers.
+
 ## 10. Definition of Done
 
 - Public website pages are implemented and responsive.
@@ -573,8 +577,8 @@ The FAQ and Aftercare previews and the separate Tattoo Styles section from the e
 - The inquiry form accepts submissions, and each one reaches the Google Sheet and the artist's inbox.
 - Inquiry submissions and reference image uploads are accessible to the artist.
 - The artist can manage agreed appointments through Google Calendar.
-- PayMongo Payment Links can be generated and used to collect deposits.
-- Payment confirmations are handled by PayMongo.
+- The artist's QR codes have been tested with a real payment and can be sent by email and Instagram.
+- The artist can verify deposits in his bank or e-wallet account.
 - The artist can manually communicate appointment confirmations through Gmail.
 - Website metadata, sitemap, robots.txt, and basic SEO requirements are implemented.
 - UI follows the approved "Black Book" design direction specified in `apps/web/DESIGN.md`.

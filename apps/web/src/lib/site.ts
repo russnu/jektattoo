@@ -52,7 +52,7 @@ export const bookingSteps = [
   },
   {
     title: "Deposit",
-    body: "Once you agree on the details, you receive a secure payment link for the deposit.",
+    body: "Once you agree on the details, the artist personally sends you a QR code for the deposit.",
   },
   {
     title: "Session confirmed",
